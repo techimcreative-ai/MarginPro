@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro Web App v2.1.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
+  <meta name="description" content="MarginPro Web App v2.2.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
   <title>MarginPro App — Invoice Margin &amp; Auto Sale Price Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -101,10 +101,30 @@
       top: 28px;
       left: 0;
       right: 0;
-      height: 50px;
+      height: 16px;
       z-index: 95;
       background: transparent;
       pointer-events: auto;
+    }
+
+    .card-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .btn-calc-inline {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border: 1px solid #34d399;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-calc-inline:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.38);
     }
 
     body.mode-mobile .header-hover-zone {
@@ -224,7 +244,7 @@
     .view-btn.active { background: #2563eb; color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45); }
 
     .workspace {
-      width: 100%; max-width: 1280px; margin: 84px auto 0;
+      width: 100%; max-width: 1280px; margin: 44px auto 0;
       padding: 0 18px 28px; transition: all 0.25s ease; flex: 1;
     }
 
@@ -588,7 +608,7 @@
     /* Auto-adjust for Portrait Tablets, iPhones & Android Phones */
     @media (max-width: 767px) {
       .workspace {
-        margin-top: 80px;
+        margin-top: 40px;
         padding: 0 10px 14px;
       }
       .desktop-grid,
@@ -970,7 +990,7 @@
     }
 
   
-    /* === MarginPro v2.1.0 Modern Animated UI & Tactile Hover Polish === */
+    /* === MarginPro v2.2.0 Modern Animated UI & Tactile Hover Polish === */
     @keyframes appFadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1273,12 +1293,7 @@
   <!-- Invisible Top Hover Zone (moves header into view when hovering top edge / empty space) -->
   <div class="header-hover-zone" id="headerHoverZone" aria-hidden="true"></div>
 
-  <!-- Pinned Mini Calc Button (Top Center — never overlaps Reset button; hovering this does NOT unhide header) -->
-  <div class="pinned-quick-bar" id="pinnedQuickBar">
-    <button type="button" class="nav-pill calc-pill" id="pinnedCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator" style="border-radius:999px;padding:6px 14px;">
-      &#129518; Mini Calc <span class="calc-dot"></span>
-    </button>
-  </div>
+
 
   <header class="topbar" id="mainTopbar">
     <div class="topbar-inner">
@@ -1287,7 +1302,7 @@
         <div>
           <div class="brand-title">
             MarginPro
-            <span class="version-chip">v2.1.0</span>
+            <span class="version-chip">v2.2.0</span>
           </div>
           <div class="brand-sub">Invoice Margin &amp; Auto Sale Price Calculator</div>
         </div>
@@ -1312,7 +1327,12 @@
       <section class="card">
         <div class="card-header">
           <span class="card-title">Item Margin Calculator</span>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="resetForm()">Reset</button>
+          <div class="card-header-actions">
+            <button type="button" class="btn btn-sm btn-calc-inline" id="pinnedCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator">
+              &#129518; Mini Calc <span class="calc-dot"></span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="resetForm()">Reset</button>
+          </div>
         </div>
         <div class="card-body">
           <div class="preset-row">
@@ -1493,7 +1513,7 @@
     <div class="app-footer-inner">
       <div class="footer-brand">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 2.1.0</span>
+        <span class="footer-ver">Version 2.2.0</span>
         <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
       <div class="footer-copy">
@@ -1563,7 +1583,7 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const APP_VERSION = 'v2.1.0';
+    const APP_VERSION = 'v2.2.0';
     const DEFAULT_DEPT_PCT = 35;
     const DEFAULT_COMP_PCT = 15;
     const STORAGE_KEY = 'marginpro_invoice_items_v1';
@@ -2296,12 +2316,11 @@
        ===================================================================== */
     (function initAutoHideHeader() {
       const hoverZone = document.getElementById('headerHoverZone');
+      const statusBar = document.getElementById('realStatusBar');
       const topbar = document.getElementById('mainTopbar');
-      const pinnedBar = document.getElementById('pinnedQuickBar');
       let hideTimer = null;
 
       function showHeader() {
-        if (document.body.classList.contains('mode-mobile')) return;
         clearTimeout(hideTimer);
         document.body.classList.add('header-revealed');
       }
@@ -2313,21 +2332,18 @@
         }, 260);
       }
 
-      hoverZone.addEventListener('mouseenter', showHeader);
-      hoverZone.addEventListener('mousemove', (e) => {
-        if (!e.target.closest('#pinnedQuickBar')) {
-          showHeader();
-        }
-      });
-
-      // Strictly prevent pinned Mini Calc / Mobile View buttons from triggering header reveal
-      pinnedBar.addEventListener('mouseenter', (e) => {
-        e.stopPropagation();
-        clearTimeout(hideTimer);
-      });
-
-      topbar.addEventListener('mouseenter', showHeader);
-      topbar.addEventListener('mouseleave', scheduleHideHeader);
+      if (hoverZone) {
+        hoverZone.addEventListener('mouseenter', showHeader);
+        hoverZone.addEventListener('mouseleave', scheduleHideHeader);
+      }
+      if (statusBar) {
+        statusBar.addEventListener('mouseenter', showHeader);
+        statusBar.addEventListener('mouseleave', scheduleHideHeader);
+      }
+      if (topbar) {
+        topbar.addEventListener('mouseenter', showHeader);
+        topbar.addEventListener('mouseleave', scheduleHideHeader);
+      }
     })();
 
   
@@ -2400,21 +2416,79 @@
     (function initMiniCalcKeyboardAndKeypad() {
       const popup = document.getElementById('miniCalcPopup');
       const valInput = document.getElementById('mcValue');
+      const keysWrap = popup.querySelector('.mini-calc-keys');
+      let mcKeypadActive = false;
+
+      function keepKeypadFocused() {
+        if (!mcKeypadActive || !popup.classList.contains('open')) return;
+        try {
+          valInput.focus({ preventScroll: true });
+          const len = valInput.value.length;
+          if (valInput.setSelectionRange) {
+            valInput.setSelectionRange(len, len);
+          }
+        } catch (err) {}
+      }
+
+      valInput.addEventListener('focus', () => {
+        mcKeypadActive = true;
+      });
+
+      // Reset keypad-active flag only when user taps outside the Mini Calc popup
+      document.addEventListener('pointerdown', (e) => {
+        if (!e.target.closest('#miniCalcPopup')) {
+          mcKeypadActive = false;
+        }
+      }, true);
+
+      // Prevent Mini Calc buttons from stealing focus & dismissing mobile virtual keypad
+      if (keysWrap) {
+        keysWrap.addEventListener('mousedown', (e) => {
+          if (e.target.closest('.mc-key')) {
+            e.preventDefault();
+          }
+        });
+
+        keysWrap.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('.mc-key') && mcKeypadActive) {
+            e.preventDefault();
+          }
+        });
+
+        // After button click runs its calculation, synchronously restore focus if keypad was open
+        keysWrap.addEventListener('click', (e) => {
+          if (e.target.closest('.mc-key')) {
+            keepKeypadFocused();
+          }
+        });
+      }
+
+      // Close/Minimize buttons should dismiss keypad cleanly
+      popup.querySelectorAll('.mc-win-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mcKeypadActive = false;
+          valInput.blur();
+        });
+      });
 
       // 1. Direct input inside #mcValue (handles Mobile Virtual Keypad & Focused PC Typing)
       valInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === '=') {
           e.preventDefault();
           mcEquals();
+          keepKeypadFocused();
         } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
           e.preventDefault();
           mcOp(e.key);
+          keepKeypadFocused();
         } else if (e.key === '%') {
           e.preventDefault();
           mcPercent();
+          keepKeypadFocused();
         } else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
           e.preventDefault();
           mcClear();
+          keepKeypadFocused();
         }
       });
 
@@ -2429,18 +2503,21 @@
             const numPart = raw.slice(0, -1).replace(/[^0-9.\-]/g, '');
             if (numPart && numPart !== '-') mcCurrent = numPart;
             mcOp(opMap[lastCh]);
+            keepKeypadFocused();
             return;
           }
           if (lastCh === '%') {
             const numPart = raw.slice(0, -1).replace(/[^0-9.\-]/g, '');
             if (numPart && numPart !== '-') mcCurrent = numPart;
             mcPercent();
+            keepKeypadFocused();
             return;
           }
           if (lastCh === '=') {
             const numPart = raw.slice(0, -1).replace(/[^0-9.\-]/g, '');
             if (numPart && numPart !== '-') mcCurrent = numPart;
             mcEquals();
+            keepKeypadFocused();
             return;
           }
         }
@@ -2480,7 +2557,6 @@
       document.addEventListener('keydown', (e) => {
         if (!popup.classList.contains('open')) return;
         const active = document.activeElement;
-        // Skip if typing inside #mcValue (handled above) or inside main calculator inputs/selects
         if (active === valInput) return;
         if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
         if (e.ctrlKey || e.metaKey || e.altKey) return;

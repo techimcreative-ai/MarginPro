@@ -1,12 +1,15 @@
 # MarginPro — Invoice Margin & Auto Sale Price Calculator
 
-![Version](https://img.shields.io/badge/Version-v2.1.0-2563eb?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v2.2.0-2563eb?style=flat-square)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages%20Free-059669?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Offline%20Ready)-0f172a?style=flat-square)
 
 > **Created by IM Creative**
 
-## What's New in v2.1.0
+## What's New in v2.2.0
+
+- **Bug Fix — Mobile Keypad Persistence in Mini Calc:** Tapping `+`, `−`, `×`, `÷`, `=`, `%`, `C`, or digits inside the Mini Calculator no longer dismisses the mobile virtual keypad once opened.
+- **Bug Fix — Clean Mini Calc Placement:** Moved the **Mini Calc** button directly to the left of the **Reset** button inside the calculator card so it never triggers or collides with the auto-hide top header.
 
 - **Optional Item Qty Beside Item Name (Default `1`):** Increase or decrease quantity with `−` / `+` buttons or manual typing; **Lending Price** and **Auto Sale Price** automatically scale with quantity (`Unit Lending × Qty`).
 - **Tactile `−` / `+` Stepper Buttons on Qty, Lending Price & Sale Price:** Quickly adjust numbers up or down by `1` on desktop or mobile without re-typing.
@@ -58,5 +61,5 @@ All files in this package sit directly in the repository root so **Settings → 
 
 ---
 
-**MarginPro v2.1.0** — Created by **IM Creative**
+**MarginPro v2.2.0** — Created by **IM Creative**
 &copy; 2026 Akshar Enterprises. All rights reserved.
