@@ -1,7 +1,7 @@
 {
   "name": "MarginPro \u2014 Invoice Margin & Auto Sale Price Calculator",
   "short_name": "MarginPro",
-  "version": "1.8.0",
+  "version": "2.1.0",
   "description": "Free offline-ready Invoice Margin, Auto Sale Price, Portable Floating Mini Calculator, 18% GST Basic Split, and Grand Total Calculator by IM Creative.",
   "start_url": "./app.html",
   "display": "standalone",

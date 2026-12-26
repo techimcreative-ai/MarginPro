@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro Web App v1.8.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
+  <meta name="description" content="MarginPro Web App v2.1.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
   <title>MarginPro App — Invoice Margin &amp; Auto Sale Price Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -36,9 +36,7 @@
 
     html {
       width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
+      scroll-behavior: smooth;
     }
 
     body {
@@ -47,22 +45,63 @@
       color: var(--text-main);
       line-height: 1.45;
       width: 100%;
-      max-width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
+      overflow-x: clip;
       display: flex;
       flex-direction: column;
     }
 
     /* Top Hover Trigger Zone (reveals hidden desktop header on hover, ignoring pinned buttons) */
-    .header-hover-zone {
+
+    /* Live Device Status Bar (Actual Time, Network & Battery — Always Crisp at Top) */
+    .device-status-bar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 54px;
+      height: 28px;
+      z-index: 150;
+      background: #0b132b;
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #1e293b;
+      letter-spacing: 0.02em;
+    }
+
+    .dsb-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dsb-net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    .dsb-net-dot.offline {
+      background: #ef4444;
+    }
+
+    @media print {
+      .device-status-bar { display: none !important; }
+    }
+
+    .header-hover-zone {
+      position: fixed;
+      top: 28px;
+      left: 0;
+      right: 0;
+      height: 50px;
       z-index: 95;
       background: transparent;
       pointer-events: auto;
@@ -72,29 +111,30 @@
       display: none !important;
     }
 
-    /* Pinned Quick Bar: Always visible in Desktop Web View (Mini Calc + Mobile View only) */
+    /* Pinned Mini Calc Bar: Centered at Top so it never overlaps the Reset button */
     .pinned-quick-bar {
       position: fixed;
-      top: 10px;
-      right: 18px;
+      top: 34px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 140;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
       background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(8px);
-      padding: 6px 8px;
-      border-radius: 12px;
+      -webkit-backdrop-filter: blur(8px);
+      padding: 5px 8px;
+      border-radius: 999px;
       border: 1px solid #334155;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
-    body.header-revealed .pinned-quick-bar,
-    body.mode-mobile .pinned-quick-bar {
+    body.header-revealed .pinned-quick-bar {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(-10px);
+      transform: translate(-50%, -12px);
     }
 
     .topbar {
@@ -102,7 +142,7 @@
       color: #ffffff;
       padding: 12px 20px;
       position: fixed;
-      top: 0;
+      top: 28px;
       left: 0;
       right: 0;
       z-index: 130;
@@ -184,7 +224,7 @@
     .view-btn.active { background: #2563eb; color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45); }
 
     .workspace {
-      width: 100%; max-width: 1280px; margin: 58px auto 0;
+      width: 100%; max-width: 1280px; margin: 84px auto 0;
       padding: 0 18px 28px; transition: all 0.25s ease; flex: 1;
     }
 
@@ -548,7 +588,7 @@
     /* Auto-adjust for Portrait Tablets, iPhones & Android Phones */
     @media (max-width: 767px) {
       .workspace {
-        margin-top: 54px;
+        margin-top: 80px;
         padding: 0 10px 14px;
       }
       .desktop-grid,
@@ -592,10 +632,10 @@
         padding: 10px 12px;
       }
       .pinned-quick-bar {
-        top: 8px;
-        right: 10px;
-        padding: 5px 6px;
-        gap: 6px;
+        top: 33px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 4px 7px;
       }
     }
 
@@ -786,14 +826,36 @@
     }
 
     .mc-value {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: right;
       font-size: 26px;
       font-weight: 800;
       color: #f8fafc;
+      caret-color: #38bdf8;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      margin-top: 2px;
+      padding: 2px 0 0;
+      margin: 0;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .mc-value:focus {
+      box-shadow: none;
+      border: none;
+      transform: none;
+    }
+
+    .mc-kbd-hint {
+      font-size: 9.5px;
+      color: #64748b;
+      text-align: left;
+      margin-top: 3px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .mini-calc-keys {
@@ -908,7 +970,7 @@
     }
 
   
-    /* === MarginPro v1.8.0 Modern Animated UI & Tactile Hover Polish === */
+    /* === MarginPro v2.1.0 Modern Animated UI & Tactile Hover Polish === */
     @keyframes appFadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1091,20 +1153,130 @@
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
     }
 
+  
+    /* Item Name + Optional Qty Side-by-Side Row */
+    .name-qty-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 136px;
+      gap: 10px;
+      align-items: end;
+    }
+
+    /* Unified Tactile - / + Stepper Control (Qty, Lending, Sale) */
+    .stepper-wrap {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      background-color: #ffffff;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .stepper-wrap.highlight-green {
+      background-color: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .stepper-wrap:hover {
+      border-color: #60a5fa;
+    }
+
+    .stepper-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16), 0 6px 14px rgba(37, 99, 235, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .stepper-wrap input[type="number"] {
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+      background: transparent !important;
+      text-align: center;
+      padding: 9px 4px;
+      min-width: 0;
+      flex: 1;
+      -moz-appearance: textfield;
+    }
+
+    .stepper-wrap input[type="number"]::-webkit-outer-spin-button,
+    .stepper-wrap input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .step-btn {
+      width: 34px;
+      flex-shrink: 0;
+      border: none;
+      background: rgba(15, 23, 42, 0.04);
+      color: #1e293b;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .step-btn.minus {
+      border-right: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .step-btn.plus {
+      border-left: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .step-btn:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .step-btn:active {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    @media (max-width: 460px) {
+      .name-qty-row {
+        grid-template-columns: minmax(0, 1fr) 122px;
+        gap: 8px;
+      }
+      .step-btn {
+        width: 30px;
+        font-size: 15px;
+      }
+    }
+
   </style>
 </head>
 <body>
+  <!-- Real Device Status Bar (Live Clock, Actual Network & Battery) -->
+  <div class="device-status-bar" id="realStatusBar">
+    <span id="realClock">--:--</span>
+    <span class="dsb-right">
+      <span class="dsb-net-dot" id="realNetDot"></span>
+      <span id="realNetwork">Online</span>
+      <span id="realBattery" style="display:none;"></span>
+    </span>
+  </div>
+
 
   <!-- Invisible Top Hover Zone (moves header into view when hovering top edge / empty space) -->
   <div class="header-hover-zone" id="headerHoverZone" aria-hidden="true"></div>
 
-  <!-- Pinned Quick Controls (Always visible in Desktop Web View; hovering these does NOT unhide header) -->
+  <!-- Pinned Mini Calc Button (Top Center — never overlaps Reset button; hovering this does NOT unhide header) -->
   <div class="pinned-quick-bar" id="pinnedQuickBar">
-    <button type="button" class="nav-pill calc-pill" id="pinnedCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator">
+    <button type="button" class="nav-pill calc-pill" id="pinnedCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator" style="border-radius:999px;padding:6px 14px;">
       &#129518; Mini Calc <span class="calc-dot"></span>
-    </button>
-    <button type="button" class="nav-pill" style="background:#2563eb;color:#fff;border-color:#60a5fa;" onclick="setViewMode('mobile')" title="Switch to Full-Screen Mobile App View">
-      &#128241; Mobile View
     </button>
   </div>
 
@@ -1115,7 +1287,7 @@
         <div>
           <div class="brand-title">
             MarginPro
-            <span class="version-chip">v1.8.0</span>
+            <span class="version-chip">v2.1.0</span>
           </div>
           <div class="brand-sub">Invoice Margin &amp; Auto Sale Price Calculator</div>
         </div>
@@ -1127,37 +1299,13 @@
         <button type="button" class="nav-pill" onclick="copyShareLink()">&#128279; Share Link</button>
         <button type="button" class="nav-pill calc-pill" id="topCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator">&#129518; Mini Calc <span class="calc-dot"></span></button>
 
-        <div class="view-switcher" role="group" aria-label="Layout Mode Switcher">
-          <button type="button" class="view-btn active" id="btnDesktopView" onclick="setViewMode('desktop')">
-            <span>&#128187;</span> Desktop Web View
-          </button>
-          <button type="button" class="view-btn" id="btnMobileView" onclick="setViewMode('mobile')">
-            <span>&#128241;</span> Mobile APK View
-          </button>
-        </div>
+
       </div>
     </div>
   </header>
 
   <main class="workspace" id="workspaceRoot">
-    <div class="apk-status-bar" id="realStatusBar">
-      <span id="realClock">--:--</span>
-      <span class="apk-status-right">
-        <span id="realNetwork">Checking...</span>
-        <span id="realBattery" style="display:none;"></span>
-      </span>
-    </div>
-    <div class="apk-app-header">
-      <h2>MarginPro <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;">v1.8.0</span></h2>
-      <div class="apk-header-right">
-        <button type="button" class="apk-calc-btn" id="apkCalcBtn" onclick="openMiniCalc()" title="Open Mini Calculator">
-          &#129518; Calc <span class="calc-dot"></span>
-        </button>
-        <button type="button" class="apk-pc-btn" onclick="setViewMode('desktop')" title="Switch back to Desktop Web View">
-          &#128187; PC Mode
-        </button>
-      </div>
-    </div>
+
 
     <div class="desktop-grid">
       <!-- Left Column: Live Auto Sale & Margin Calculator -->
@@ -1175,14 +1323,29 @@
           </div>
 
           <div class="form-grid">
-            <div class="form-group full">
-              <label for="itemName">Item Name / Description <span class="hint">Optional</span></label>
-              <input type="text" id="itemName" placeholder="Enter item name" />
+            <div class="name-qty-row">
+              <div class="form-group">
+                <label for="itemName">Item Name <span class="hint">Optional</span></label>
+                <input type="text" id="itemName" placeholder="Enter item name" />
+              </div>
+
+              <div class="form-group">
+                <label for="itemQty">Qty <span class="hint">Optional</span></label>
+                <div class="stepper-wrap">
+                  <button type="button" class="step-btn minus" onclick="stepQty(-1)" aria-label="Decrease Quantity">&minus;</button>
+                  <input type="number" id="itemQty" min="1" step="1" value="1" oninput="onQtyChanged()" onblur="onQtyBlur()" aria-label="Item Quantity" />
+                  <button type="button" class="step-btn plus" onclick="stepQty(1)" aria-label="Increase Quantity">+</button>
+                </div>
+              </div>
             </div>
 
             <div class="form-group">
-              <label for="lendingPrice">Lending Price <span class="hint">&divide; 1.18 Basic</span></label>
-              <input type="number" id="lendingPrice" class="highlight-green" step="0.01" min="0" value="300" oninput="onAutoInputChanged()" />
+              <label for="lendingPrice">Lending Price <span class="hint" id="lendingHint">&divide; 1.18 Basic</span></label>
+              <div class="stepper-wrap highlight-green">
+                <button type="button" class="step-btn minus" onclick="stepLending(-1)" aria-label="Decrease Lending Price">&minus;</button>
+                <input type="number" id="lendingPrice" step="0.01" min="0" value="300" oninput="onLendingEdited()" aria-label="Lending Price" />
+                <button type="button" class="step-btn plus" onclick="stepLending(1)" aria-label="Increase Lending Price">+</button>
+              </div>
             </div>
 
             <div class="form-group">
@@ -1190,7 +1353,11 @@
                 Sale Price
                 <span class="hint auto-tag" id="saleModeTag">Auto</span>
               </label>
-              <input type="number" id="salePrice" class="highlight-green" step="0.01" min="0" value="600" oninput="onManualSaleEdit()" />
+              <div class="stepper-wrap highlight-green">
+                <button type="button" class="step-btn minus" onclick="stepSale(-1)" aria-label="Decrease Sale Price">&minus;</button>
+                <input type="number" id="salePrice" step="0.01" min="0" value="600" oninput="onManualSaleEdit()" aria-label="Sale Price" />
+                <button type="button" class="step-btn plus" onclick="stepSale(1)" aria-label="Increase Sale Price">+</button>
+              </div>
             </div>
 
             <div class="form-group">
@@ -1272,6 +1439,7 @@
             <thead>
               <tr>
                 <th>Item</th>
+                <th>Qty</th>
                 <th>Lending</th>
                 <th>Lend Basic</th>
                 <th>Sale</th>
@@ -1287,6 +1455,7 @@
             <tfoot id="invoiceTfoot" style="display:none;">
               <tr>
                 <td>TOTAL</td>
+                <td id="sumQty">0</td>
                 <td id="sumLending">0.00</td>
                 <td id="sumLendingBasic">0.00</td>
                 <td id="sumSale">0.00</td>
@@ -1317,24 +1486,14 @@
       </section>
     </div>
 
-    <footer class="app-footer" id="apkFooter" style="display:none;">
-      <div class="app-footer-inner">
-        <div class="footer-brand">
-          <strong>MarginPro</strong>
-          <span class="footer-ver">v1.8.0</span>
-        </div>
-        <div class="footer-copy">
-          Created by <strong>IM Creative</strong> &bull; &copy; <span class="js-year">2026</span> Akshar Enterprises. All rights reserved.
-        </div>
-      </div>
-    </footer>
+
   </main>
 
   <footer class="app-footer" id="desktopFooter">
     <div class="app-footer-inner">
       <div class="footer-brand">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.8.0</span>
+        <span class="footer-ver">Version 2.1.0</span>
         <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
       <div class="footer-copy">
@@ -1357,9 +1516,13 @@
       </div>
     </div>
 
-    <div class="mini-calc-display">
+    <div class="mini-calc-display" onclick="document.getElementById('mcValue').focus()" title="Tap to open mobile keypad or type from keyboard">
       <div class="mc-expr" id="mcExpr"></div>
-      <div class="mc-value" id="mcValue">0</div>
+      <input type="text" id="mcValue" class="mc-value" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" value="0" aria-label="Mini Calculator Display" />
+      <div class="mc-kbd-hint">
+        <span>Tap display for keypad</span>
+        <span>Keys: 0-9 + - * / Enter</span>
+      </div>
     </div>
 
     <div class="mini-calc-keys">
@@ -1400,13 +1563,78 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const APP_VERSION = 'v1.8.0';
+    const APP_VERSION = 'v2.1.0';
     const DEFAULT_DEPT_PCT = 35;
     const DEFAULT_COMP_PCT = 15;
     const STORAGE_KEY = 'marginpro_invoice_items_v1';
     const VIEW_KEY = 'marginpro_view_mode_v1';
     let invoiceItems = [];
     let saleIsAuto = true;
+    let unitLendingPrice = 300;
+
+    function getSafeQty() {
+      const raw = parseInt(document.getElementById('itemQty').value, 10);
+      return (!isNaN(raw) && raw >= 1) ? raw : 1;
+    }
+
+    function updateLendingHint(qty) {
+      const hintEl = document.getElementById('lendingHint');
+      if (!hintEl) return;
+      if (qty > 1 && unitLendingPrice > 0) {
+        hintEl.textContent = `${round2(unitLendingPrice)} × ${qty}`;
+      } else {
+        hintEl.innerHTML = '&divide; 1.18 Basic';
+      }
+    }
+
+    function onLendingEdited() {
+      const lending = Math.max(0, parseFloat(document.getElementById('lendingPrice').value) || 0);
+      const qty = getSafeQty();
+      unitLendingPrice = qty > 0 ? (lending / qty) : lending;
+      updateLendingHint(qty);
+      onAutoInputChanged();
+    }
+
+    function onQtyChanged() {
+      const qtyInput = document.getElementById('itemQty');
+      const rawStr = qtyInput.value.trim();
+      const qty = (rawStr === '') ? 1 : Math.max(1, parseInt(rawStr, 10) || 1);
+      const newLending = round2(unitLendingPrice * qty);
+      document.getElementById('lendingPrice').value = newLending > 0 ? String(newLending) : '0';
+      updateLendingHint(qty);
+      onAutoInputChanged();
+    }
+
+    function onQtyBlur() {
+      const qtyInput = document.getElementById('itemQty');
+      const qty = getSafeQty();
+      qtyInput.value = String(qty);
+      updateLendingHint(qty);
+    }
+
+    function stepQty(delta) {
+      const qtyInput = document.getElementById('itemQty');
+      const current = getSafeQty();
+      const next = Math.max(1, current + delta);
+      qtyInput.value = String(next);
+      onQtyChanged();
+    }
+
+    function stepLending(delta) {
+      const inp = document.getElementById('lendingPrice');
+      const current = Math.max(0, parseFloat(inp.value) || 0);
+      const next = round2(Math.max(0, current + delta));
+      inp.value = String(next);
+      onLendingEdited();
+    }
+
+    function stepSale(delta) {
+      const inp = document.getElementById('salePrice');
+      const current = Math.max(0, parseFloat(inp.value) || 0);
+      const next = round2(Math.max(0, current + delta));
+      inp.value = next.toFixed(2);
+      onManualSaleEdit();
+    }
 
     function populatePercentageDropdown(selectId, defaultVal) {
       const sel = document.getElementById(selectId);
@@ -1450,16 +1678,7 @@
       }
     }
 
-    function setViewMode(mode) {
-      const isMobile = mode === 'mobile';
-      document.body.classList.toggle('mode-mobile', isMobile);
-      if (isMobile) document.body.classList.remove('header-revealed');
-      document.getElementById('btnDesktopView').classList.toggle('active', !isMobile);
-      document.getElementById('btnMobileView').classList.toggle('active', isMobile);
-      document.getElementById('desktopFooter').style.display = isMobile ? 'none' : '';
-      document.getElementById('apkFooter').style.display = isMobile ? '' : 'none';
-      try { localStorage.setItem(VIEW_KEY, mode); } catch (e) {}
-    }
+
 
     function setSaleModeBadge(isAuto) {
       saleIsAuto = isAuto;
@@ -1545,8 +1764,13 @@
       const compAmt = round2(saleBasic * (compPct / 100));
       const finallyAmt = round2(totalMargin - deptAmt - compAmt);
 
+      const qty = getSafeQty();
+      const unitLending = qty > 0 ? round2(lending / qty) : round2(lending);
+
       return {
         name: nameRaw || ('Item #' + (invoiceItems.length + 1)),
+        qty,
+        unitLending,
         lending: round2(lending),
         lendingBasic,
         sale: round2(sale),
@@ -1601,19 +1825,25 @@
 
     function loadExample(lending, deptPct, compPct, title) {
       document.getElementById('itemName').value = title;
+      document.getElementById('itemQty').value = '1';
+      unitLendingPrice = lending;
       document.getElementById('lendingPrice').value = lending;
       document.getElementById('deptPct').value = String(deptPct);
       document.getElementById('compPct').value = String(compPct);
+      updateLendingHint(1);
       onAutoInputChanged();
       showToast('Loaded: ' + title);
     }
 
     function resetForm() {
       document.getElementById('itemName').value = '';
+      document.getElementById('itemQty').value = '1';
+      unitLendingPrice = 0;
       document.getElementById('lendingPrice').value = '0';
       document.getElementById('salePrice').value = '0';
       document.getElementById('deptPct').value = String(DEFAULT_DEPT_PCT);
       document.getElementById('compPct').value = String(DEFAULT_COMP_PCT);
+      updateLendingHint(1);
       setSaleModeBadge(true);
       calculateLive();
     }
@@ -1665,7 +1895,7 @@
       if (scrollHint) scrollHint.classList.toggle('show', invoiceItems.length > 2);
       tbody.innerHTML = '';
 
-      let tLending = 0, tLendingBasic = 0, tSale = 0, tSaleBasic = 0;
+      let tQty = 0, tLending = 0, tLendingBasic = 0, tSale = 0, tSaleBasic = 0;
       let tMargin = 0, tDept = 0, tComp = 0, tFinally = 0;
 
       if (invoiceItems.length === 0) {
@@ -1676,6 +1906,8 @@
         emptyState.style.display = 'none';
 
         invoiceItems.forEach((item) => {
+          const itemQty = item.qty || 1;
+          tQty += itemQty;
           tLending = round2(tLending + item.lending);
           tLendingBasic = round2(tLendingBasic + item.lendingBasic);
           tSale = round2(tSale + item.sale);
@@ -1691,6 +1923,7 @@
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td class="item-col" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</td>
+            <td style="font-weight:700;">${itemQty}</td>
             <td>${fmt(item.lending)}</td>
             <td>${fmt(item.lendingBasic)}</td>
             <td>${fmt(item.sale)}</td>
@@ -1705,6 +1938,7 @@
         });
       }
 
+      document.getElementById('sumQty').textContent = String(tQty);
       document.getElementById('sumLending').textContent = fmt(tLending);
       document.getElementById('sumLendingBasic').textContent = fmt(tLendingBasic);
       document.getElementById('sumSale').textContent = fmt(tSale);
@@ -1753,7 +1987,9 @@
 
       const headers = [
         'Item Name',
-        'Lending',
+        'Qty',
+        'Unit Lending',
+        'Total Lending',
         'Department %',
         'Company %',
         'Lending Basic',
@@ -1768,18 +2004,24 @@
       const rows = itemsToExport.map((item, idx) => {
         const r = idx + 2; // Excel row number (Row 1 is header)
         const safeName = '"' + String(item.name).replace(/"/g, '""') + '"';
-        // Live Excel formulas: changing Lending (B), Dept % (C), or Company % (D) auto-updates Sale Price (F) & all totals
-        const fLendBasic = `"=ROUND(B${r}/1.18,2)"`;
-        const fSaleAuto  = `"=IF((C${r}+D${r})<100,ROUND(B${r}/((100-(C${r}+D${r}))/100),2),0)"`;
-        const fSaleBasic = `"=ROUND(F${r}/1.18,2)"`;
-        const fMargin    = `"=ROUND(G${r}-E${r},2)"`;
-        const fDeptAmt   = `"=ROUND(G${r}*(C${r}/100),2)"`;
-        const fCompAmt   = `"=ROUND(G${r}*(D${r}/100),2)"`;
-        const fFinally   = `"=ROUND(H${r}-I${r}-J${r},2)"`;
+        const q = item.qty || 1;
+        const unitL = (typeof item.unitLending === 'number') ? item.unitLending : round2(item.lending / q);
+
+        // Live Excel formulas: changing Qty (B), Unit Lending (C), Dept % (E), or Company % (F) auto-updates Total Lending (D), Sale Price (H) & all totals
+        const fTotLend   = `"=ROUND(B${r}*C${r},2)"`;
+        const fLendBasic = `"=ROUND(D${r}/1.18,2)"`;
+        const fSaleAuto  = `"=IF((E${r}+F${r})<100,ROUND(D${r}/((100-(E${r}+F${r}))/100),2),0)"`;
+        const fSaleBasic = `"=ROUND(H${r}/1.18,2)"`;
+        const fMargin    = `"=ROUND(I${r}-G${r},2)"`;
+        const fDeptAmt   = `"=ROUND(I${r}*(E${r}/100),2)"`;
+        const fCompAmt   = `"=ROUND(I${r}*(F${r}/100),2)"`;
+        const fFinally   = `"=ROUND(J${r}-K${r}-L${r},2)"`;
 
         return [
           safeName,
-          item.lending.toFixed(2),
+          q,
+          unitL.toFixed(2),
+          fTotLend,
           item.deptPct,
           item.compPct,
           fLendBasic,
@@ -1797,17 +2039,18 @@
         '"GRAND TOTAL"',
         `"=SUM(B2:B${lastDataRow})"`,
         '',
+        `"=SUM(D2:D${lastDataRow})"`,
         '',
-        `"=SUM(E2:E${lastDataRow})"`,
-        `"=SUM(F2:F${lastDataRow})"`,
+        '',
         `"=SUM(G2:G${lastDataRow})"`,
         `"=SUM(H2:H${lastDataRow})"`,
         `"=SUM(I2:I${lastDataRow})"`,
         `"=SUM(J2:J${lastDataRow})"`,
-        `"=SUM(K2:K${lastDataRow})"`
+        `"=SUM(K2:K${lastDataRow})"`,
+        `"=SUM(L2:L${lastDataRow})"`,
+        `"=SUM(M2:M${lastDataRow})"`
       ].join(','));
 
-      // UTF-8 BOM helps Excel on Windows & mobile open CSV cleanly
       const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -1831,16 +2074,7 @@
         if (Array.isArray(savedItems)) invoiceItems = savedItems;
       } catch (e) {}
 
-      const params = new URLSearchParams(window.location.search);
-      const urlView = params.get('view');
-      if (urlView === 'mobile' || urlView === 'desktop') {
-        setViewMode(urlView);
-      } else {
-        try {
-          const savedView = localStorage.getItem(VIEW_KEY);
-          if (savedView === 'mobile' || savedView === 'desktop') setViewMode(savedView);
-        } catch (e) {}
-      }
+
 
       onAutoInputChanged();
       renderInvoiceTable();
@@ -1855,11 +2089,14 @@
     let mcResetNext = false;
     let mcMinimized = false;
 
+    let mcLastRendered = '0';
+
     function mcUpdateUI() {
       const valEl = document.getElementById('mcValue');
       const exprEl = document.getElementById('mcExpr');
       const dockVal = document.getElementById('mcDockVal');
-      valEl.textContent = mcCurrent;
+      valEl.value = mcCurrent;
+      mcLastRendered = mcCurrent;
       dockVal.textContent = mcCurrent;
 
       const opSymbol = { '+': '+', '-': '−', '*': '×', '/': '÷' };
@@ -1990,7 +2227,8 @@
       mcPrev = null;
       mcOperator = null;
       mcResetNext = true;
-      document.getElementById('mcValue').textContent = mcCurrent;
+      document.getElementById('mcValue').value = mcCurrent;
+      mcLastRendered = mcCurrent;
       document.getElementById('mcDockVal').textContent = mcCurrent;
     }
 
@@ -2053,11 +2291,53 @@
 
   
     /* =====================================================================
+       DESKTOP AUTO-HIDE HEADER (Unhides on top hover / empty side area only;
+       hovering Mini Calc or Mobile View buttons does NOT unhide header)
+       ===================================================================== */
+    (function initAutoHideHeader() {
+      const hoverZone = document.getElementById('headerHoverZone');
+      const topbar = document.getElementById('mainTopbar');
+      const pinnedBar = document.getElementById('pinnedQuickBar');
+      let hideTimer = null;
+
+      function showHeader() {
+        if (document.body.classList.contains('mode-mobile')) return;
+        clearTimeout(hideTimer);
+        document.body.classList.add('header-revealed');
+      }
+
+      function scheduleHideHeader() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          document.body.classList.remove('header-revealed');
+        }, 260);
+      }
+
+      hoverZone.addEventListener('mouseenter', showHeader);
+      hoverZone.addEventListener('mousemove', (e) => {
+        if (!e.target.closest('#pinnedQuickBar')) {
+          showHeader();
+        }
+      });
+
+      // Strictly prevent pinned Mini Calc / Mobile View buttons from triggering header reveal
+      pinnedBar.addEventListener('mouseenter', (e) => {
+        e.stopPropagation();
+        clearTimeout(hideTimer);
+      });
+
+      topbar.addEventListener('mouseenter', showHeader);
+      topbar.addEventListener('mouseleave', scheduleHideHeader);
+    })();
+
+  
+    /* =====================================================================
        REAL DEVICE STATUS BAR (Live Time, Real Network Status, Real Battery)
        ===================================================================== */
     (function initRealDeviceStatus() {
       const clockEl = document.getElementById('realClock');
       const netEl = document.getElementById('realNetwork');
+      const netDot = document.getElementById('realNetDot');
       const batEl = document.getElementById('realBattery');
 
       function updateClock() {
@@ -2071,9 +2351,11 @@
         if (!navigator.onLine) {
           netEl.textContent = 'Offline';
           netEl.style.color = '#fca5a5';
+          if (netDot) netDot.classList.add('offline');
           return;
         }
         netEl.style.color = '#86efac';
+        if (netDot) netDot.classList.remove('offline');
         const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
         if (conn) {
           if (conn.type === 'wifi') {
@@ -2113,43 +2395,117 @@
     })();
 
     /* =====================================================================
-       DESKTOP AUTO-HIDE HEADER (Unhides on top hover / empty side area only;
-       hovering Mini Calc or Mobile View buttons does NOT unhide header)
+       MINI CALCULATOR: FULL PC KEYBOARD / NUMPAD + MOBILE KEYPAD INPUT
        ===================================================================== */
-    (function initAutoHideHeader() {
-      const hoverZone = document.getElementById('headerHoverZone');
-      const topbar = document.getElementById('mainTopbar');
-      const pinnedBar = document.getElementById('pinnedQuickBar');
-      let hideTimer = null;
+    (function initMiniCalcKeyboardAndKeypad() {
+      const popup = document.getElementById('miniCalcPopup');
+      const valInput = document.getElementById('mcValue');
 
-      function showHeader() {
-        if (document.body.classList.contains('mode-mobile')) return;
-        clearTimeout(hideTimer);
-        document.body.classList.add('header-revealed');
-      }
-
-      function scheduleHideHeader() {
-        clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-          document.body.classList.remove('header-revealed');
-        }, 260);
-      }
-
-      hoverZone.addEventListener('mouseenter', showHeader);
-      hoverZone.addEventListener('mousemove', (e) => {
-        if (!e.target.closest('#pinnedQuickBar')) {
-          showHeader();
+      // 1. Direct input inside #mcValue (handles Mobile Virtual Keypad & Focused PC Typing)
+      valInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === '=') {
+          e.preventDefault();
+          mcEquals();
+        } else if (e.key === '+' || e.key === '-' || e.key === '*' || e.key === '/') {
+          e.preventDefault();
+          mcOp(e.key);
+        } else if (e.key === '%') {
+          e.preventDefault();
+          mcPercent();
+        } else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
+          e.preventDefault();
+          mcClear();
         }
       });
 
-      // Strictly prevent pinned Mini Calc / Mobile View buttons from triggering header reveal
-      pinnedBar.addEventListener('mouseenter', (e) => {
-        e.stopPropagation();
-        clearTimeout(hideTimer);
+      valInput.addEventListener('input', () => {
+        let raw = valInput.value;
+
+        // Check if mobile keypad inserted an operator character
+        if (raw.length > 0) {
+          const lastCh = raw.slice(-1);
+          const opMap = { '+': '+', '-': '-', '−': '-', '*': '*', '×': '*', 'x': '*', 'X': '*', '/': '/', '÷': '/' };
+          if (opMap[lastCh] && !(raw === '-' && mcCurrent === '0')) {
+            const numPart = raw.slice(0, -1).replace(/[^0-9.\-]/g, '');
+            if (numPart && numPart !== '-') mcCurrent = numPart;
+            mcOp(opMap[lastCh]);
+            return;
+          }
+          if (lastCh === '%') {
+            const numPart = raw.slice(0, -1).replace(/[^0-9.\-]/g, '');
+            if (numPart && numPart !== '-') mcCurrent = numPart;
+            mcPercent();
+            return;
+          }
+          if (lastCh === '=') {
+            const numPart = raw.slice(0, -1).replace(/[^0-9.\-]/g, '');
+            if (numPart && numPart !== '-') mcCurrent = numPart;
+            mcEquals();
+            return;
+          }
+        }
+
+        // If starting a fresh number right after operator/equals
+        if (mcResetNext && raw.startsWith(mcLastRendered) && raw.length === mcLastRendered.length + 1) {
+          const typedCh = raw.slice(-1);
+          if ((typedCh >= '0' && typedCh <= '9') || typedCh === '.') {
+            mcCurrent = (typedCh === '.') ? '0.' : typedCh;
+            mcResetNext = false;
+            mcUpdateUI();
+            return;
+          }
+        }
+
+        // Sanitize numeric value (allow digits, optional leading minus, single decimal)
+        let cleaned = raw.replace(/[^0-9.\-]/g, '');
+        const isNeg = cleaned.startsWith('-');
+        cleaned = cleaned.replace(/-/g, '');
+        const parts = cleaned.split('.');
+        if (parts.length > 2) {
+          cleaned = parts[0] + '.' + parts.slice(1).join('');
+        }
+        if (cleaned.length > 1 && cleaned.startsWith('0') && !cleaned.startsWith('0.')) {
+          cleaned = cleaned.replace(/^0+/, '') || '0';
+        }
+        if (cleaned === '.') cleaned = '0.';
+        if (cleaned === '') cleaned = '0';
+        if (isNeg && cleaned !== '0') cleaned = '-' + cleaned;
+
+        mcCurrent = cleaned.slice(0, 15);
+        mcResetNext = false;
+        mcUpdateUI();
       });
 
-      topbar.addEventListener('mouseenter', showHeader);
-      topbar.addEventListener('mouseleave', scheduleHideHeader);
+      // 2. Global PC / Laptop Keyboard & Numpad Listener when Mini Calc popup is open
+      document.addEventListener('keydown', (e) => {
+        if (!popup.classList.contains('open')) return;
+        const active = document.activeElement;
+        // Skip if typing inside #mcValue (handled above) or inside main calculator inputs/selects
+        if (active === valInput) return;
+        if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        const k = e.key;
+        if ((k >= '0' && k <= '9') || k === '.') {
+          e.preventDefault();
+          mcDigit(k);
+        } else if (k === '+' || k === '-' || k === '*' || k === '/') {
+          e.preventDefault();
+          mcOp(k);
+        } else if (k === '%') {
+          e.preventDefault();
+          mcPercent();
+        } else if (k === 'Enter' || k === '=') {
+          e.preventDefault();
+          mcEquals();
+        } else if (k === 'Backspace') {
+          e.preventDefault();
+          mcBackspace();
+        } else if (k === 'Escape' || k === 'Delete' || k === 'c' || k === 'C') {
+          e.preventDefault();
+          mcClear();
+        }
+      });
     })();
 
   </script>

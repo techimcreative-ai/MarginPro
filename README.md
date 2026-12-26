@@ -1,12 +1,23 @@
 # MarginPro — Invoice Margin & Auto Sale Price Calculator
 
-![Version](https://img.shields.io/badge/Version-v1.8.0-2563eb?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v2.1.0-2563eb?style=flat-square)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages%20Free-059669?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Offline%20Ready)-0f172a?style=flat-square)
 
 > **Created by IM Creative**
 
-## What's New in v1.8.0
+## What's New in v2.1.0
+
+- **Optional Item Qty Beside Item Name (Default `1`):** Increase or decrease quantity with `−` / `+` buttons or manual typing; **Lending Price** and **Auto Sale Price** automatically scale with quantity (`Unit Lending × Qty`).
+- **Tactile `−` / `+` Stepper Buttons on Qty, Lending Price & Sale Price:** Quickly adjust numbers up or down by `1` on desktop or mobile without re-typing.
+- **Qty Support in Invoice Table & Live Excel CSV:** Includes `Qty`, `Unit Lending`, and auto-calculated `Total Lending` formulas in exported CSV reports.
+
+- **Live Real Device Status Bar:** Shows actual device clock, real network status (`Wi-Fi` / `4G` / `Online` / `Offline`), and real battery percentage at the top of the app.
+- **Full Keyboard, Numpad & Mobile Keypad Mini Calculator:** Use the Mini Calculator directly from your PC/laptop keyboard or Numpad (`0–9`, `+`, `-`, `*`, `/`, `%`, `Enter`, `Backspace`, `Esc`), or tap the calculator display on mobile to open your phone's numeric keypad.
+
+- **Unified Single Responsive View:** Removed the separate Mobile APK mode and standardized on the clean responsive Web View that works smoothly across both PC and mobile browsers.
+- **Smooth Full-Page Scrolling Restored:** Fixed the mobile vertical scroll lock while keeping internal table scrolling after 2 invoice items.
+- **Top-Center Mini Calc Button:** Repositioned the floating **Mini Calc** button to the top center so it never overlaps the **Reset** button.
 
 - **Auto-Responsive Mobile & PC Layout Fix:** Fixed horizontal overflow and left-aligned narrow cards in Mobile View across PC browsers, Android phones, and iPhones (portrait & landscape) using `minmax(0, 1fr)` CSS Grid and `100dvh` safe-area sizing.
 - **No Scroll Past Footer:** Eliminated blank bottom overscroll on mobile browsers and added iPhone/Android gesture-bar safe-area padding.
@@ -47,5 +58,5 @@ All files in this package sit directly in the repository root so **Settings → 
 
 ---
 
-**MarginPro v1.8.0** — Created by **IM Creative**
+**MarginPro v2.1.0** — Created by **IM Creative**
 &copy; 2026 Akshar Enterprises. All rights reserved.
