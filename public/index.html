@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="MarginPro by IM Creative — Free online Invoice 18% GST Basic Split, Department &amp; Company Share (1%–100%), and Net Profit Calculator." />
+  <title>MarginPro — Invoice GST &amp; Net Profit Calculator | IM Creative</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --dark-2: #1e293b;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    .nav {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid #1e293b;
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+    }
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ver-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(59, 130, 246, 0.22);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: #cbd5e1;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff !important;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%);
+      color: #fff;
+      padding: 68px 20px 64px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    /* Live Shareable Web Link Box */
+    .link-card {
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px 18px;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .link-card-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin-bottom: 10px;
+    }
+    .link-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .link-input {
+      flex: 1;
+      min-width: 220px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .btn-copy {
+      background: #10b981;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #059669; }
+
+    /* Sections */
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 54px 20px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .section-head h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .feature-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Formula Table */
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    code {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .cta-box h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .cta-box p { color: #dbeafe; margin-bottom: 22px; font-size: 15.5px; }
+
+    /* Footer */
+    .footer {
+      background: var(--dark);
+      color: #cbd5e1;
+      border-top: 1px solid #1e293b;
+      padding: 20px;
+      margin-top: auto;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer strong { color: #fff; }
+    .footer-ver {
+      background: #1e293b;
+      color: #93c5fd;
+      border: 1px solid #334155;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-logo">MP</div>
+        <div class="brand-name">MarginPro <span class="ver-pill">v1.2.0</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#formula">Formula</a>
+        <a href="./guide.html">User Guide</a>
+        <a href="./app.html" class="btn btn-primary btn-sm">Open Web App &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">100% Free &bull; Offline-Ready &bull; Desktop &amp; Mobile APK View</div>
+      <h1>Invoice GST &amp; Net Profit Calculator</h1>
+      <p>
+        Instantly remove 18% inclusive GST, calculate customizable Department &amp; Company percentage shares (1%&ndash;100%), and track multi-item Grand Total net profit or loss right from your browser.
+      </p>
+      <div class="hero-actions">
+        <a href="./app.html" class="btn btn-primary">&#128187; Launch MarginPro Web App</a>
+        <a href="./app.html?view=mobile" class="btn btn-outline-light">&#128241; Open Mobile APK View</a>
+        <a href="./guide.html" class="btn btn-outline-light">&#128214; User Guide</a>
+      </div>
+
+      <div class="link-card">
+        <div class="link-card-title">Direct Online App Web Link (Share with Anyone)</div>
+        <div class="link-row">
+          <input type="text" id="directAppUrl" class="link-input" readonly value="./app.html" />
+          <button type="button" class="btn-copy" id="copyUrlBtn" onclick="copyAppLink()">Copy App Link</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>Built for Fast Invoice Data Entry</h2>
+      <p>Clean, accurate, and zero-dependency — works smoothly on desktop browsers and mobile WebView APKs.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="feature-icon">&divide;</div>
+        <h3>Exact 18% GST Basic Split</h3>
+        <p>Converts gross Lending and Sale prices to pre-GST basic values using the exact <strong>&divide; 1.18</strong> divisor with 2-decimal precision.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">%</div>
+        <h3>1% to 100% Share Dropdowns</h3>
+        <p>Customizable dropdown selectors for <strong>Department %</strong> (default 35%) and <strong>Company %</strong> (default 15%) calculated on Sale Basic.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#931;</div>
+        <h3>Multi-Item Invoice Grand Total</h3>
+        <p>Add unlimited items to an invoice table and immediately view column-wise totals plus a color-coded <strong>GRAND TOTAL (FINALLY)</strong> banner.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128241;</div>
+        <h3>Dual Layout Switcher</h3>
+        <p>Toggle effortlessly between wide <strong>Desktop Web View</strong> and centered <strong>Mobile APK View</strong> without losing your entered numbers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128196;</div>
+        <h3>CSV Export &amp; Print Ready</h3>
+        <p>Download clean Excel-ready <code>.csv</code> reports including the Grand Total row, or print formatted invoice sheets in one click.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128274;</div>
+        <h3>100% Private &amp; Auto-Saved</h3>
+        <p>All calculations run locally in your browser with automatic local save. No business data is ever uploaded to any external server.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula" style="padding-top: 10px;">
+    <div class="section-head">
+      <h2>Exact Calculation Formula</h2>
+      <p>Verified against your invoice spreadsheet logic down to the exact decimal.</p>
+    </div>
+    <div class="formula-box">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Field</th>
+              <th>Formula</th>
+              <th>Example (200 / 400)</th>
+              <th>Example (500 / 1,500)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Lending Basic</strong></td><td><code>Lending &divide; 1.18</code></td><td>169.49</td><td>423.73</td></tr>
+            <tr><td>2</td><td><strong>Sale Basic</strong></td><td><code>Sale &divide; 1.18</code></td><td>338.98</td><td>1,271.19</td></tr>
+            <tr><td>3</td><td><strong>Total Margin</strong></td><td><code>Sale Basic &minus; Lending Basic</code></td><td>169.49</td><td>847.46</td></tr>
+            <tr><td>4</td><td><strong>Department (35%)</strong></td><td><code>Sale Basic &times; Dept %</code></td><td>118.64</td><td>444.92</td></tr>
+            <tr><td>5</td><td><strong>Company (15%)</strong></td><td><code>Sale Basic &times; Company %</code></td><td>50.85</td><td>190.68</td></tr>
+            <tr style="background:#ecfdf5;"><td>6</td><td><strong>FINALLY (Net)</strong></td><td><code>Total Margin &minus; Dept &minus; Company</code></td><td><strong>0.00</strong></td><td><strong style="color:#059669;">+211.86</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta-box" style="margin-top: 40px;">
+      <h2>Ready to Calculate Your Invoice Margins?</h2>
+      <p>Open MarginPro directly in your browser — no login, no installation, and 100% free.</p>
+      <a href="./app.html" class="btn" style="background:#fff;color:#1e3a8a;">Launch MarginPro App Now &rarr;</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <strong>MarginPro</strong>
+        <span class="footer-ver">Version 1.2.0</span>
+        <span>&mdash; Invoice GST &amp; Net Profit Calculator</span>
+      </div>
+      <div>
+        Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yr = new Date().getFullYear();
+      document.querySelectorAll('.js-year').forEach(el => el.textContent = yr);
+
+      const urlInput = document.getElementById('directAppUrl');
+      try {
+        const resolved = new URL('app.html', window.location.href).href;
+        urlInput.value = resolved;
+      } catch (e) {
+        urlInput.value = './app.html';
+      }
+    })();
+
+    function copyAppLink() {
+      const inp = document.getElementById('directAppUrl');
+      const btn = document.getElementById('copyUrlBtn');
+      const val = inp.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy App Link', 2000);
+        });
+      } else {
+        inp.select();
+        document.execCommand('copy');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy App Link', 2000);
+      }
+    }
+  </script>
+</body>
+</html>
