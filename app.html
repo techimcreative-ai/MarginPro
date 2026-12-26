@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro Web App v1.3.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
+  <meta name="description" content="MarginPro Web App v1.4.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
   <title>MarginPro App — Invoice Margin &amp; Auto Sale Price Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -390,6 +390,283 @@
       .app-footer { background: #fff !important; color: #334155 !important; border-top: 1px solid #cbd5e1 !important; }
       .footer-brand strong, .footer-copy strong { color: #0f172a !important; }
     }
+  
+    /* Floating Portable Mini Calculator */
+    .apk-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .apk-calc-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .apk-calc-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .nav-pill.calc-pill {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: #34d399;
+    }
+
+    .nav-pill.calc-pill:hover {
+      filter: brightness(1.08);
+    }
+
+    .calc-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fde047;
+      box-shadow: 0 0 6px #fde047;
+    }
+
+    .has-minimized .calc-dot {
+      display: inline-block;
+    }
+
+    .mini-calc-popup {
+      position: fixed;
+      top: 86px;
+      right: 26px;
+      width: 276px;
+      background: #0f172a;
+      color: #ffffff;
+      border-radius: 16px;
+      border: 1.5px solid #334155;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .mini-calc-popup.open {
+      display: flex;
+    }
+
+    .mini-calc-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+      cursor: move;
+      touch-action: none;
+    }
+
+    .mini-calc-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-calc-drag-hint {
+      font-size: 10px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .mini-calc-winbtns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mc-win-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+
+    .mc-win-btn.min {
+      background: #334155;
+      color: #fde047;
+    }
+
+    .mc-win-btn.min:hover {
+      background: #475569;
+    }
+
+    .mc-win-btn.close {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fca5a5;
+    }
+
+    .mc-win-btn.close:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .mini-calc-display {
+      background: #020617;
+      padding: 12px 14px 10px;
+      text-align: right;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .mc-expr {
+      min-height: 16px;
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .mc-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .mini-calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px;
+      background: #0f172a;
+    }
+
+    .mc-key {
+      border: 1px solid #1e293b;
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: 9px;
+      padding: 11px 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.14s;
+    }
+
+    .mc-key:hover {
+      background: #334155;
+    }
+
+    .mc-key:active {
+      transform: scale(0.95);
+    }
+
+    .mc-key.op {
+      background: #1e3a8a;
+      color: #93c5fd;
+      border-color: #1d4ed8;
+    }
+
+    .mc-key.op:hover {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .mc-key.fn {
+      background: #334155;
+      color: #e2e8f0;
+    }
+
+    .mc-key.clear {
+      background: rgba(220, 38, 38, 0.2);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+
+    .mc-key.clear:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .mc-key.eq {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: #34d399;
+    }
+
+    .mc-key.eq:hover {
+      filter: brightness(1.08);
+    }
+
+    .mc-key.copy-btn-key {
+      grid-column: span 2;
+      background: #1e293b;
+      color: #6ee7b7;
+      border-color: #065f46;
+      font-size: 12px;
+    }
+
+    .mc-key.copy-btn-key:hover {
+      background: #065f46;
+      color: #ffffff;
+    }
+
+    /* Minimized Floating Restore Pill */
+    .mini-calc-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 940;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #3b82f6;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.38);
+      cursor: pointer;
+    }
+
+    .mini-calc-dock.show {
+      display: inline-flex;
+    }
+
+    .mini-calc-dock .dock-val {
+      color: #6ee7b7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media print {
+      .mini-calc-popup, .mini-calc-dock, .apk-calc-btn, .calc-pill { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -401,7 +678,7 @@
         <div>
           <div class="brand-title">
             MarginPro
-            <span class="version-chip">v1.3.0</span>
+            <span class="version-chip">v1.4.0</span>
           </div>
           <div class="brand-sub">Invoice Margin &amp; Auto Sale Price Calculator</div>
         </div>
@@ -411,6 +688,7 @@
         <a href="./index.html" class="nav-pill">&#127968; Home</a>
         <a href="./guide.html" class="nav-pill">&#128214; Guide</a>
         <button type="button" class="nav-pill" onclick="copyShareLink()">&#128279; Share Link</button>
+        <button type="button" class="nav-pill calc-pill" id="topCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator">&#129518; Mini Calc <span class="calc-dot"></span></button>
 
         <div class="view-switcher" role="group" aria-label="Layout Mode Switcher">
           <button type="button" class="view-btn active" id="btnDesktopView" onclick="setViewMode('desktop')">
@@ -430,8 +708,13 @@
       <span>5G &bull; 100%</span>
     </div>
     <div class="apk-app-header">
-      <h2>MarginPro v1.3.0</h2>
-      <span>APK Mode</span>
+      <h2>MarginPro v1.4.0</h2>
+      <div class="apk-header-right">
+        <button type="button" class="apk-calc-btn" id="apkCalcBtn" onclick="openMiniCalc()" title="Open Mini Calculator">
+          &#129518; Calc <span class="calc-dot"></span>
+        </button>
+        <span>APK Mode</span>
+      </div>
     </div>
 
     <div class="desktop-grid">
@@ -596,7 +879,7 @@
       <div class="app-footer-inner">
         <div class="footer-brand">
           <strong>MarginPro</strong>
-          <span class="footer-ver">v1.3.0</span>
+          <span class="footer-ver">v1.4.0</span>
         </div>
         <div class="footer-copy">
           Created by <strong>IM Creative</strong> &bull; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
@@ -609,7 +892,7 @@
     <div class="app-footer-inner">
       <div class="footer-brand">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.3.0</span>
+        <span class="footer-ver">Version 1.4.0</span>
         <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
       <div class="footer-copy">
@@ -618,10 +901,64 @@
     </div>
   </footer>
 
+  
+  <!-- Portable Floating Mini Calculator Popup -->
+  <div class="mini-calc-popup" id="miniCalcPopup" role="dialog" aria-label="Portable Mini Calculator">
+    <div class="mini-calc-header" id="miniCalcDragBar" title="Drag to move anywhere on screen">
+      <div class="mini-calc-title">
+        <span>&#129518; Mini Calc</span>
+        <span class="mini-calc-drag-hint">&bull; Drag</span>
+      </div>
+      <div class="mini-calc-winbtns">
+        <button type="button" class="mc-win-btn min" onclick="minimizeMiniCalc()" title="Minimize (Keep Calculation)">&minus;</button>
+        <button type="button" class="mc-win-btn close" onclick="closeMiniCalc()" title="Close &amp; Clear Calculation">&times;</button>
+      </div>
+    </div>
+
+    <div class="mini-calc-display">
+      <div class="mc-expr" id="mcExpr"></div>
+      <div class="mc-value" id="mcValue">0</div>
+    </div>
+
+    <div class="mini-calc-keys">
+      <button type="button" class="mc-key clear" onclick="mcClear()">C</button>
+      <button type="button" class="mc-key fn" onclick="mcBackspace()">&#9003;</button>
+      <button type="button" class="mc-key fn" onclick="mcPercent()">%</button>
+      <button type="button" class="mc-key op" onclick="mcOp('/')">&divide;</button>
+
+      <button type="button" class="mc-key" onclick="mcDigit('7')">7</button>
+      <button type="button" class="mc-key" onclick="mcDigit('8')">8</button>
+      <button type="button" class="mc-key" onclick="mcDigit('9')">9</button>
+      <button type="button" class="mc-key op" onclick="mcOp('*')">&times;</button>
+
+      <button type="button" class="mc-key" onclick="mcDigit('4')">4</button>
+      <button type="button" class="mc-key" onclick="mcDigit('5')">5</button>
+      <button type="button" class="mc-key" onclick="mcDigit('6')">6</button>
+      <button type="button" class="mc-key op" onclick="mcOp('-')">&minus;</button>
+
+      <button type="button" class="mc-key" onclick="mcDigit('1')">1</button>
+      <button type="button" class="mc-key" onclick="mcDigit('2')">2</button>
+      <button type="button" class="mc-key" onclick="mcDigit('3')">3</button>
+      <button type="button" class="mc-key op" onclick="mcOp('+')">+</button>
+
+      <button type="button" class="mc-key" onclick="mcDigit('0')">0</button>
+      <button type="button" class="mc-key" onclick="mcDigit('.')">.</button>
+      <button type="button" class="mc-key copy-btn-key" onclick="mcCopyResult()" title="Copy result to clipboard">Copy</button>
+
+      <button type="button" class="mc-key eq" style="grid-column: span 4;" onclick="mcEquals()">=</button>
+    </div>
+  </div>
+
+  <!-- Floating Restore Pill when Mini Calculator is Minimized -->
+  <button type="button" class="mini-calc-dock" id="miniCalcDock" onclick="openMiniCalc()" title="Restore Minimized Mini Calculator">
+    <span>&#129518; Mini Calc:</span>
+    <span class="dock-val" id="mcDockVal">0</span>
+  </button>
+
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const APP_VERSION = 'v1.3.0';
+    const APP_VERSION = 'v1.4.0';
     const DEFAULT_DEPT_PCT = 35;
     const DEFAULT_COMP_PCT = 15;
     const STORAGE_KEY = 'marginpro_invoice_items_v1';
@@ -1027,6 +1364,208 @@
       onAutoInputChanged();
       renderInvoiceTable();
     })();
+  
+    /* =====================================================================
+       PORTABLE FLOATING MINI CALCULATOR (Drag + Minimize Preserve + Close Clear)
+       ===================================================================== */
+    let mcCurrent = '0';
+    let mcPrev = null;
+    let mcOperator = null;
+    let mcResetNext = false;
+    let mcMinimized = false;
+
+    function mcUpdateUI() {
+      const valEl = document.getElementById('mcValue');
+      const exprEl = document.getElementById('mcExpr');
+      const dockVal = document.getElementById('mcDockVal');
+      valEl.textContent = mcCurrent;
+      dockVal.textContent = mcCurrent;
+
+      const opSymbol = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+      if (mcPrev !== null && mcOperator) {
+        exprEl.textContent = `${mcPrev} ${opSymbol[mcOperator] || mcOperator}`;
+      } else {
+        exprEl.textContent = '';
+      }
+    }
+
+    function setMinimizedIndicators(isMin) {
+      mcMinimized = isMin;
+      document.getElementById('topCalcBtn').classList.toggle('has-minimized', isMin);
+      document.getElementById('apkCalcBtn').classList.toggle('has-minimized', isMin);
+      document.getElementById('miniCalcDock').classList.toggle('show', isMin);
+    }
+
+    function openMiniCalc() {
+      const popup = document.getElementById('miniCalcPopup');
+      popup.classList.add('open');
+      setMinimizedIndicators(false);
+      // Keep inside viewport on small screens
+      const rect = popup.getBoundingClientRect();
+      if (rect.right > window.innerWidth || rect.left < 0 || rect.bottom > window.innerHeight) {
+        popup.style.left = Math.max(8, (window.innerWidth - popup.offsetWidth) / 2) + 'px';
+        popup.style.top = Math.max(64, Math.min(110, window.innerHeight - popup.offsetHeight - 16)) + 'px';
+        popup.style.right = 'auto';
+      }
+      mcUpdateUI();
+    }
+
+    // Minimize: hides popup but PRESERVES calculation!
+    function minimizeMiniCalc() {
+      document.getElementById('miniCalcPopup').classList.remove('open');
+      setMinimizedIndicators(true);
+      mcUpdateUI();
+      showToast('Mini Calc minimized (calculation saved)');
+    }
+
+    // Close (X): hides popup AND CLEARS calculation!
+    function closeMiniCalc() {
+      document.getElementById('miniCalcPopup').classList.remove('open');
+      setMinimizedIndicators(false);
+      mcClear();
+      showToast('Mini Calc closed & cleared');
+    }
+
+    function mcClear() {
+      mcCurrent = '0';
+      mcPrev = null;
+      mcOperator = null;
+      mcResetNext = false;
+      mcUpdateUI();
+    }
+
+    function mcBackspace() {
+      if (mcResetNext) return;
+      if (mcCurrent.length <= 1 || (mcCurrent.length === 2 && mcCurrent.startsWith('-'))) {
+        mcCurrent = '0';
+      } else {
+        mcCurrent = mcCurrent.slice(0, -1);
+      }
+      mcUpdateUI();
+    }
+
+    function mcDigit(d) {
+      if (mcResetNext) {
+        mcCurrent = (d === '.') ? '0.' : d;
+        mcResetNext = false;
+        mcUpdateUI();
+        return;
+      }
+      if (d === '.') {
+        if (!mcCurrent.includes('.')) mcCurrent += '.';
+      } else {
+        mcCurrent = (mcCurrent === '0') ? d : (mcCurrent.length < 15 ? mcCurrent + d : mcCurrent);
+      }
+      mcUpdateUI();
+    }
+
+    function mcComputePair(a, b, op) {
+      let res = b;
+      if (op === '+') res = a + b;
+      else if (op === '-') res = a - b;
+      else if (op === '*') res = a * b;
+      else if (op === '/') res = (b === 0) ? NaN : (a / b);
+      if (!isFinite(res)) return 'Error';
+      return String(Math.round((res + Number.EPSILON) * 1000000) / 1000000);
+    }
+
+    function mcOp(op) {
+      if (mcCurrent === 'Error') mcCurrent = '0';
+      const num = parseFloat(mcCurrent);
+      if (mcPrev !== null && mcOperator && !mcResetNext) {
+        const res = mcComputePair(mcPrev, num, mcOperator);
+        mcCurrent = res;
+        mcPrev = (res === 'Error') ? null : parseFloat(res);
+      } else {
+        mcPrev = num;
+      }
+      mcOperator = op;
+      mcResetNext = true;
+      mcUpdateUI();
+    }
+
+    function mcPercent() {
+      const num = parseFloat(mcCurrent);
+      if (isNaN(num)) return;
+      if (mcPrev !== null && (mcOperator === '+' || mcOperator === '-')) {
+        mcCurrent = String(Math.round(((mcPrev * num / 100) + Number.EPSILON) * 1000000) / 1000000);
+      } else {
+        mcCurrent = String(Math.round(((num / 100) + Number.EPSILON) * 1000000) / 1000000);
+      }
+      mcUpdateUI();
+    }
+
+    function mcEquals() {
+      if (mcPrev === null || !mcOperator) return;
+      const num = parseFloat(mcCurrent);
+      const res = mcComputePair(mcPrev, num, mcOperator);
+      const opSymbol = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+      document.getElementById('mcExpr').textContent = `${mcPrev} ${opSymbol[mcOperator]} ${num} =`;
+      mcCurrent = res;
+      mcPrev = null;
+      mcOperator = null;
+      mcResetNext = true;
+      document.getElementById('mcValue').textContent = mcCurrent;
+      document.getElementById('mcDockVal').textContent = mcCurrent;
+    }
+
+    function mcCopyResult() {
+      const val = mcCurrent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast('Copied: ' + val));
+      } else {
+        showToast('Result: ' + val);
+      }
+    }
+
+    // Smooth Mouse + Touch Dragging for Portable Mini Calculator
+    (function enableMiniCalcDrag() {
+      const popup = document.getElementById('miniCalcPopup');
+      const handle = document.getElementById('miniCalcDragBar');
+      let dragging = false, offsetX = 0, offsetY = 0;
+
+      function startDrag(clientX, clientY) {
+        const rect = popup.getBoundingClientRect();
+        dragging = true;
+        offsetX = clientX - rect.left;
+        offsetY = clientY - rect.top;
+        popup.style.left = rect.left + 'px';
+        popup.style.top = rect.top + 'px';
+        popup.style.right = 'auto';
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!dragging) return;
+        const maxLeft = Math.max(4, window.innerWidth - popup.offsetWidth - 4);
+        const maxTop = Math.max(4, window.innerHeight - popup.offsetHeight - 4);
+        const newLeft = Math.min(Math.max(4, clientX - offsetX), maxLeft);
+        const newTop = Math.min(Math.max(4, clientY - offsetY), maxTop);
+        popup.style.left = newLeft + 'px';
+        popup.style.top = newTop + 'px';
+      }
+
+      function endDrag() { dragging = false; }
+
+      handle.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        startDrag(e.clientX, e.clientY);
+      });
+      document.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      document.addEventListener('mouseup', endDrag);
+
+      handle.addEventListener('touchstart', (e) => {
+        if (e.target.closest('button')) return;
+        const t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        const t = e.touches[0];
+        moveDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchend', endDrag);
+    })();
+
   </script>
 </body>
 </html>

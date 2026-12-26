@@ -1,4 +1,4 @@
-# MarginPro v1.3.0 — User Guide
+# MarginPro v1.4.0 — User Guide
 
 Welcome to **MarginPro — Invoice Margin & Auto Sale Price Calculator** by **IM Creative**.
 
@@ -14,5 +14,10 @@ Welcome to **MarginPro — Invoice Margin & Auto Sale Price Calculator** by **IM
 - Export to Excel via **Export CSV** or print via **Print**.
 
 ---
-**MarginPro v1.3.0** — Created by **IM Creative**
+**MarginPro v1.4.0** — Created by **IM Creative**
 &copy; 2026 IM Creative. All rights reserved.
+
+## 3. Portable Floating Mini Calculator
+- Click **Mini Calc** (Desktop) or **Calc** (Mobile APK View) to open the floating popup.
+- Drag its top bar to place it anywhere on the screen.
+- Click **− (Minimize)** to hide it without losing your calculation; click **× (Close)** to close and reset it to `0`.
