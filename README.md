@@ -1,12 +1,16 @@
 # MarginPro — Invoice Margin & Auto Sale Price Calculator
 
-![Version](https://img.shields.io/badge/Version-v1.7.0-2563eb?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v1.8.0-2563eb?style=flat-square)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages%20Free-059669?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Offline%20Ready)-0f172a?style=flat-square)
 
 > **Created by IM Creative**
 
-## What's New in v1.7.0
+## What's New in v1.8.0
+
+- **Auto-Responsive Mobile & PC Layout Fix:** Fixed horizontal overflow and left-aligned narrow cards in Mobile View across PC browsers, Android phones, and iPhones (portrait & landscape) using `minmax(0, 1fr)` CSS Grid and `100dvh` safe-area sizing.
+- **No Scroll Past Footer:** Eliminated blank bottom overscroll on mobile browsers and added iPhone/Android gesture-bar safe-area padding.
+- **Internal Card Scroll After 2 Items:** Invoice Items table keeps a compact height for 0–2 items and scrolls smoothly inside its own card (with sticky column headers and sticky TOTAL row) when 3 or more items are added.
 
 - **Live Excel Formula CSV Export:** Exported `.csv` files now include working Excel formulas for `Lending Basic`, `Sale Price (Auto)`, `Sale Basic`, `Total Margin`, `Department Amt`, `Company Amt`, `Finally`, and `GRAND TOTAL`. Change `Lending`, `Department %`, or `Company %` offline in Excel/Sheets on PC or mobile and every column recalculates automatically.
 - **Cleaner Item Name Input:** Removed sample placeholder text for a clean entry box.
@@ -43,5 +47,5 @@ All files in this package sit directly in the repository root so **Settings → 
 
 ---
 
-**MarginPro v1.7.0** — Created by **IM Creative**
+**MarginPro v1.8.0** — Created by **IM Creative**
 &copy; 2026 Akshar Enterprises. All rights reserved.

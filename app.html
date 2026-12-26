@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro Web App v1.7.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
+  <meta name="description" content="MarginPro Web App v1.8.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
   <title>MarginPro App — Invoice Margin &amp; Auto Sale Price Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -34,12 +34,24 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg-page);
       color: var(--text-main);
       line-height: 1.45;
+      width: 100%;
+      max-width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
       display: flex;
       flex-direction: column;
     }
@@ -176,7 +188,14 @@
       padding: 0 18px 28px; transition: all 0.25s ease; flex: 1;
     }
 
-    .desktop-grid { display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }
+    .desktop-grid {
+      display: grid;
+      grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      width: 100%;
+      max-width: 100%;
+    }
 
     body.mode-mobile {
       background: var(--bg-page);
@@ -186,6 +205,7 @@
       max-width: 100%;
       width: 100%;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
       padding: 0;
       background: var(--bg-page);
@@ -195,6 +215,7 @@
       display: flex;
       flex-direction: column;
       flex: 1;
+      overflow-x: hidden;
     }
 
     .apk-status-bar {
@@ -258,17 +279,20 @@
     body.mode-mobile .apk-status-bar, body.mode-mobile .apk-app-header { display: flex; }
 
     body.mode-mobile .desktop-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding: 14px 16px 20px;
+      display: grid;
+      grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+      gap: 16px;
+      padding: 14px 16px 16px;
       width: 100%;
+      max-width: 100%;
+      align-items: start;
       flex: 1;
     }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
       border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden;
+      width: 100%; min-width: 0; max-width: 100%;
     }
 
     .card-header {
@@ -395,9 +419,41 @@
     .btn-danger-soft:hover { background: #fee2e2; }
 
     .toolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table.invoice-table { width: 100%; border-collapse: collapse; min-width: 640px; }
-    body.mode-mobile table.invoice-table { min-width: 540px; }
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: auto;
+      max-height: 176px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    table.invoice-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    body.mode-mobile table.invoice-table { min-width: 560px; }
+    .invoice-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #f1f5f9;
+    }
+    .invoice-table tfoot tr {
+      position: sticky;
+      bottom: 0;
+      z-index: 3;
+    }
+    .scroll-hint-badge {
+      display: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .scroll-hint-badge.show { display: inline-block; }
 
     .invoice-table th {
       background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 700;
@@ -489,11 +545,78 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 900px) { .desktop-grid { grid-template-columns: 1fr; } }
+    /* Auto-adjust for Portrait Tablets, iPhones & Android Phones */
+    @media (max-width: 767px) {
+      .workspace {
+        margin-top: 54px;
+        padding: 0 10px 14px;
+      }
+      .desktop-grid,
+      body.mode-mobile .desktop-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      body.mode-mobile .desktop-grid {
+        padding: 10px 10px 12px;
+      }
+      .card-header {
+        padding: 11px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .card-body {
+        padding: 12px;
+      }
+      .form-grid {
+        gap: 9px;
+      }
+      input[type="text"], input[type="number"], select {
+        padding: 8px 10px;
+        font-size: 13.5px;
+      }
+      .calc-table td {
+        padding: 7px 9px;
+        font-size: 12.5px;
+      }
+      .empty-state {
+        padding: 20px 12px;
+        font-size: 12.5px;
+      }
+      .grand-total-bar {
+        padding: 12px 14px;
+      }
+      .gt-amount {
+        font-size: 20px;
+      }
+      .topbar {
+        padding: 10px 12px;
+      }
+      .pinned-quick-bar {
+        top: 8px;
+        right: 10px;
+        padding: 5px 6px;
+        gap: 6px;
+      }
+    }
 
-    @media (max-width: 460px) {
-      body.mode-mobile .workspace { max-width: 100%; margin: 0; border: none; border-radius: 0; box-shadow: none; }
-      .topbar { padding: 10px 12px; }
+    /* Compact Landscape Support on Mobile Phones */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .desktop-grid,
+      body.mode-mobile .desktop-grid {
+        grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+        gap: 14px;
+      }
+    }
+
+    /* Safe-area padding for iPhone notch / home bar & Android gesture bar */
+    body.mode-mobile .apk-status-bar {
+      padding-top: max(7px, env(safe-area-inset-top));
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+    }
+    body.mode-mobile .app-footer,
+    .app-footer {
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
 
     @media print {
@@ -785,7 +908,7 @@
     }
 
   
-    /* === MarginPro v1.7.0 Modern Animated UI & Tactile Hover Polish === */
+    /* === MarginPro v1.8.0 Modern Animated UI & Tactile Hover Polish === */
     @keyframes appFadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -992,7 +1115,7 @@
         <div>
           <div class="brand-title">
             MarginPro
-            <span class="version-chip">v1.7.0</span>
+            <span class="version-chip">v1.8.0</span>
           </div>
           <div class="brand-sub">Invoice Margin &amp; Auto Sale Price Calculator</div>
         </div>
@@ -1025,7 +1148,7 @@
       </span>
     </div>
     <div class="apk-app-header">
-      <h2>MarginPro <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;">v1.7.0</span></h2>
+      <h2>MarginPro <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;">v1.8.0</span></h2>
       <div class="apk-header-right">
         <button type="button" class="apk-calc-btn" id="apkCalcBtn" onclick="openMiniCalc()" title="Open Mini Calculator">
           &#129518; Calc <span class="calc-dot"></span>
@@ -1136,7 +1259,7 @@
       <!-- Right Column: Invoice Items Ledger & Grand Total -->
       <section class="card">
         <div class="card-header">
-          <span class="card-title">Invoice Items &amp; Grand Total (<span id="itemCountBadge">0</span>)</span>
+          <span class="card-title">Invoice Items &amp; Grand Total (<span id="itemCountBadge">0</span>)<span class="scroll-hint-badge" id="scrollHintBadge">Scroll &#8597;</span></span>
           <div class="toolbar-actions">
             <button type="button" class="btn btn-ghost btn-sm" onclick="exportCSV()">Export CSV</button>
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">Print</button>
@@ -1198,7 +1321,7 @@
       <div class="app-footer-inner">
         <div class="footer-brand">
           <strong>MarginPro</strong>
-          <span class="footer-ver">v1.7.0</span>
+          <span class="footer-ver">v1.8.0</span>
         </div>
         <div class="footer-copy">
           Created by <strong>IM Creative</strong> &bull; &copy; <span class="js-year">2026</span> Akshar Enterprises. All rights reserved.
@@ -1211,7 +1334,7 @@
     <div class="app-footer-inner">
       <div class="footer-brand">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.7.0</span>
+        <span class="footer-ver">Version 1.8.0</span>
         <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
       <div class="footer-copy">
@@ -1277,7 +1400,7 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const APP_VERSION = 'v1.7.0';
+    const APP_VERSION = 'v1.8.0';
     const DEFAULT_DEPT_PCT = 35;
     const DEFAULT_COMP_PCT = 15;
     const STORAGE_KEY = 'marginpro_invoice_items_v1';
@@ -1538,6 +1661,8 @@
       const countBadge = document.getElementById('itemCountBadge');
 
       countBadge.textContent = invoiceItems.length;
+      const scrollHint = document.getElementById('scrollHintBadge');
+      if (scrollHint) scrollHint.classList.toggle('show', invoiceItems.length > 2);
       tbody.innerHTML = '';
 
       let tLending = 0, tLendingBasic = 0, tSale = 0, tSaleBasic = 0;
