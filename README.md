@@ -1,12 +1,23 @@
 # MarginPro — Invoice Margin & Auto Sale Price Calculator
 
-![Version](https://img.shields.io/badge/Version-v1.4.0-2563eb?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v1.7.0-2563eb?style=flat-square)
 ![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages%20Free-059669?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Offline%20Ready)-0f172a?style=flat-square)
 
 > **Created by IM Creative**
 
-## What's New in v1.4.0
+## What's New in v1.7.0
+
+- **Live Excel Formula CSV Export:** Exported `.csv` files now include working Excel formulas for `Lending Basic`, `Sale Price (Auto)`, `Sale Basic`, `Total Margin`, `Department Amt`, `Company Amt`, `Finally`, and `GRAND TOTAL`. Change `Lending`, `Department %`, or `Company %` offline in Excel/Sheets on PC or mobile and every column recalculates automatically.
+- **Cleaner Item Name Input:** Removed sample placeholder text for a clean entry box.
+
+- **Modern Animated UI Design:** Frosted white-glass cards, smooth entrance animations, soft floating hero glow, and refined spacing across `index.html`, `app.html`, and `guide.html`.
+- **Glossy 3D Button Hover Effects:** Interactive light-sweep shine, tactile lift, and press feedback on all primary, preset, navigation, and Mini Calculator buttons.
+
+- **Full-Screen Mobile App View:** Edge-to-edge mobile layout with no wasted side margins, hidden desktop header, and a clickable **PC Mode** button to return to Desktop Web View.
+- **Real Device Status Bar:** Displays actual live clock, real network status (`Wi-Fi` / `4G` / `Online` / `Offline`), and real battery percentage where supported by the browser (no fake static values).
+- **Auto-Hide Desktop Header:** Opens clean with only **Mini Calc** and **Mobile View** pinned at top-right; hover the top edge or empty area beside them to reveal the full navigation header.
+- **Updated Footer:** Clean single-brand credit (`Created by IM Creative | © 2026 Akshar Enterprises. All rights reserved.`).
 
 - **Portable Floating Mini Calculator:** Draggable on-screen calculator popup accessible from both **Desktop Web View** (`Mini Calc`) and **Mobile APK View** (`Calc`). Includes top-right **Minimize (`−`)** (hides while preserving your calculation) and **Close (`×`)** (closes and clears calculation), plus 1-click **Copy**.
 
@@ -32,5 +43,5 @@ All files in this package sit directly in the repository root so **Settings → 
 
 ---
 
-**MarginPro v1.4.0** — Created by **IM Creative**
-&copy; 2026 IM Creative. All rights reserved.
+**MarginPro v1.7.0** — Created by **IM Creative**
+&copy; 2026 Akshar Enterprises. All rights reserved.

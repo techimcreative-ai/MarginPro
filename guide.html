@@ -27,12 +27,42 @@
     code { background: #eff6ff; color: #1d4ed8; padding: 2px 6px; border-radius: 5px; font-weight: 700; font-size: 13px; }
     .footer { background: #0f172a; color: #cbd5e1; padding: 16px 20px; font-size: 13px; text-align: center; }
     .footer strong { color: #fff; }
+  
+    @keyframes gFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    body {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+    }
+    .card {
+      border-radius: 18px;
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      animation: gFadeUp 0.45s ease both;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.1);
+    }
+    .btn-launch {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-launch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.45);
+    }
+
   </style>
 </head>
 <body>
   <nav class="nav">
     <div class="nav-inner">
-      <a href="./index.html" style="font-size:17px;font-weight:800;color:#fff;">MarginPro <span style="font-size:11px;color:#93c5fd;">v1.4.0</span></a>
+      <a href="./index.html" style="font-size:17px;font-weight:800;color:#fff;">MarginPro <span style="font-size:11px;color:#93c5fd;">v1.7.0</span></a>
       <div style="display:flex;gap:16px;align-items:center;">
         <a href="./index.html">Home</a>
         <a href="./app.html" class="btn-launch">Open Web App &rarr;</a>
@@ -43,11 +73,11 @@
   <main class="container">
     <div class="card">
       <h1>MarginPro User Guide</h1>
-      <p>Step-by-step operating manual for <strong>MarginPro v1.4.0</strong> by <strong>IM Creative</strong>.</p>
+      <p>Step-by-step operating manual for <strong>MarginPro v1.7.0</strong> by <strong>IM Creative</strong>.</p>
     </div>
 
     <div class="card">
-      <h2>1. Auto Sale Price Calculation (New in v1.4.0)</h2>
+      <h2>1. Auto Sale Price Calculation (New in v1.7.0)</h2>
       <ol>
         <li>Enter your <strong>Lending Price</strong> (e.g., <code>138</code> or <code>300</code>).</li>
         <li>Select <strong>Department %</strong> (<code>0%–100%</code>, default <code>35%</code>) and <strong>Company %</strong> (<code>0%–100%</code>, default <code>15%</code>).</li>
@@ -74,7 +104,7 @@
     </div>
 
     <div class="card">
-      <h2>4. Portable Floating Mini Calculator (New in v1.4.0)</h2>
+      <h2>4. Portable Floating Mini Calculator (New in v1.7.0)</h2>
       <ul>
         <li>Click <strong>Mini Calc</strong> in the top bar (Desktop Web View) or <strong>Calc</strong> in the APK header (Mobile APK View) to open the floating calculator popup.</li>
         <li><strong>Drag Anywhere:</strong> Hold and drag the top bar of the Mini Calculator to move it anywhere on your screen.</li>
@@ -85,7 +115,7 @@
   </main>
 
   <footer class="footer">
-    <strong>MarginPro v1.4.0</strong> &mdash; Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+    <strong>MarginPro v1.7.0</strong> &mdash; Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> Akshar Enterprises. All rights reserved.
   </footer>
   <script>
     const yr = new Date().getFullYear();

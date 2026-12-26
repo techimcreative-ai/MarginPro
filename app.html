@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro Web App v1.4.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
+  <meta name="description" content="MarginPro Web App v1.7.0 — Auto Sale Price, 18% GST Basic Split, 0%–100% Department &amp; Company Share, and Multi-Item Grand Total Calculator by IM Creative." />
   <title>MarginPro App — Invoice Margin &amp; Auto Sale Price Calculator</title>
   <link rel="manifest" href="manifest.json" />
   <style>
@@ -44,14 +44,71 @@
       flex-direction: column;
     }
 
+    /* Top Hover Trigger Zone (reveals hidden desktop header on hover, ignoring pinned buttons) */
+    .header-hover-zone {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      z-index: 95;
+      background: transparent;
+      pointer-events: auto;
+    }
+
+    body.mode-mobile .header-hover-zone {
+      display: none !important;
+    }
+
+    /* Pinned Quick Bar: Always visible in Desktop Web View (Mini Calc + Mobile View only) */
+    .pinned-quick-bar {
+      position: fixed;
+      top: 10px;
+      right: 18px;
+      z-index: 140;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    body.header-revealed .pinned-quick-bar,
+    body.mode-mobile .pinned-quick-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+    }
+
     .topbar {
       background: var(--bg-header);
       color: #ffffff;
       padding: 12px 20px;
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      left: 0;
+      right: 0;
+      z-index: 130;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.24);
+      transform: translateY(-105%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s ease, opacity 0.2s ease;
+    }
+
+    body.header-revealed .topbar {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    body.mode-mobile .topbar {
+      display: none !important;
     }
 
     .topbar-inner {
@@ -115,39 +172,99 @@
     .view-btn.active { background: #2563eb; color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45); }
 
     .workspace {
-      width: 100%; max-width: 1280px; margin: 22px auto 0;
+      width: 100%; max-width: 1280px; margin: 58px auto 0;
       padding: 0 18px 28px; transition: all 0.25s ease; flex: 1;
     }
 
     .desktop-grid { display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }
 
-    body.mode-mobile { background: #1e293b; }
+    body.mode-mobile {
+      background: var(--bg-page);
+    }
 
     body.mode-mobile .workspace {
-      max-width: 412px; margin: 20px auto 32px; padding: 0;
-      background: var(--bg-page); border-radius: 34px; border: 10px solid #0f172a;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45); overflow: hidden; flex: 0 1 auto;
+      max-width: 100%;
+      width: 100%;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .apk-status-bar {
-      display: none; background: #0f172a; color: #e2e8f0;
-      font-size: 11px; font-weight: 600; padding: 8px 18px 6px;
-      justify-content: space-between; align-items: center;
+      display: none;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 16px;
+      justify-content: space-between;
+      align-items: center;
+      letter-spacing: 0.01em;
+    }
+
+    .apk-status-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .apk-app-header {
-      display: none; background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #ffffff; padding: 12px 16px; align-items: center; justify-content: space-between;
+      display: none;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
     }
 
-    .apk-app-header h2 { font-size: 15px; font-weight: 700; }
-    .apk-app-header span {
-      font-size: 10.5px; background: rgba(255, 255, 255, 0.18);
-      padding: 3px 8px; border-radius: 999px; font-weight: 600;
+    .apk-app-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .apk-pc-btn {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+
+    .apk-pc-btn:hover {
+      background: rgba(15, 23, 42, 0.5);
     }
 
     body.mode-mobile .apk-status-bar, body.mode-mobile .apk-app-header { display: flex; }
-    body.mode-mobile .desktop-grid { display: flex; flex-direction: column; gap: 14px; padding: 12px; }
+
+    body.mode-mobile .desktop-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 14px 16px 20px;
+      width: 100%;
+      flex: 1;
+    }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border);
@@ -667,18 +784,215 @@
       .mini-calc-popup, .mini-calc-dock, .apk-calc-btn, .calc-pill { display: none !important; }
     }
 
+  
+    /* === MarginPro v1.7.0 Modern Animated UI & Tactile Hover Polish === */
+    @keyframes appFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popInCalc {
+      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+
+    body {
+      background: radial-gradient(circle at 12% 8%, #dbeafe 0%, #f1f5f9 38%, #e2e8f0 100%);
+    }
+
+    body.mode-mobile {
+      background: linear-gradient(180deg, #eff6ff 0%, #f1f5f9 100%);
+    }
+
+    /* Modern White-Glass Cards with Smooth Entrance & Subtle Hover Depth */
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      animation: appFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .desktop-grid .card:nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .card:hover {
+      border-color: rgba(96, 165, 250, 0.75);
+      box-shadow: 0 18px 38px rgba(37, 99, 235, 0.11), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .card-header {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    /* Glossy Tactile Hover Effects on All Buttons */
+    .btn, .nav-pill, .preset-btn, .view-btn, .apk-calc-btn, .apk-pc-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease, filter 0.2s ease !important;
+    }
+
+    .btn::before, .nav-pill.calc-pill::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+
+    .btn:hover::before, .nav-pill.calc-pill:hover::before {
+      left: 135%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 4px 0 #1e3a8a, 0 10px 22px rgba(37, 99, 235, 0.34);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2.5px) scale(1.01);
+      box-shadow: 0 6px 0 #1e3a8a, 0 16px 28px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1e3a8a;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      border-color: #60a5fa;
+      color: #1d4ed8;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+    }
+
+    .btn-danger-soft:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.18);
+    }
+
+    .preset-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.16);
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.32);
+    }
+
+    .nav-pill.calc-pill {
+      animation: softPulse 2.8s infinite;
+    }
+
+    .apk-calc-btn:hover, .apk-pc-btn:hover {
+      transform: translateY(-1.5px) scale(1.03);
+    }
+
+    /* Modern Input & Select Focus Lift */
+    input[type="text"], input[type="number"], select {
+      border-radius: 11px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    }
+    input[type="text"]:hover, input[type="number"]:hover, select:hover {
+      border-color: #60a5fa;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.16), 0 6px 14px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Smooth Calculation Row Hover & Highlight */
+    .calc-table {
+      border-radius: 12px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .calc-table tr {
+      transition: background-color 0.2s ease;
+    }
+    .calc-table td.val {
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    /* Invoice Table Row Animation */
+    .invoice-table tbody tr {
+      animation: appFadeUp 0.28s ease both;
+      transition: background-color 0.16s ease;
+    }
+    .del-btn {
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .del-btn:hover {
+      transform: scale(1.12);
+    }
+
+    /* Animated Popup Entrance for Mini Calculator */
+    .mini-calc-popup.open {
+      animation: popInCalc 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .mc-key {
+      box-shadow: 0 3px 0 rgba(2, 6, 23, 0.55);
+      transition: transform 0.12s ease, background 0.14s ease, box-shadow 0.12s ease;
+    }
+    .mc-key:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+    }
+    .mc-key:active {
+      transform: translateY(1.5px);
+      box-shadow: 0 1px 0 rgba(2, 6, 23, 0.6);
+    }
+    .mini-calc-dock {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mini-calc-dock:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.38);
+    }
+
+    /* Pinned Quick Bar Subtle Glass Glow */
+    .pinned-quick-bar {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
   </style>
 </head>
 <body>
 
-  <header class="topbar">
+  <!-- Invisible Top Hover Zone (moves header into view when hovering top edge / empty space) -->
+  <div class="header-hover-zone" id="headerHoverZone" aria-hidden="true"></div>
+
+  <!-- Pinned Quick Controls (Always visible in Desktop Web View; hovering these does NOT unhide header) -->
+  <div class="pinned-quick-bar" id="pinnedQuickBar">
+    <button type="button" class="nav-pill calc-pill" id="pinnedCalcBtn" onclick="openMiniCalc()" title="Open Portable Mini Calculator">
+      &#129518; Mini Calc <span class="calc-dot"></span>
+    </button>
+    <button type="button" class="nav-pill" style="background:#2563eb;color:#fff;border-color:#60a5fa;" onclick="setViewMode('mobile')" title="Switch to Full-Screen Mobile App View">
+      &#128241; Mobile View
+    </button>
+  </div>
+
+  <header class="topbar" id="mainTopbar">
     <div class="topbar-inner">
       <a href="./index.html" class="brand" title="Back to MarginPro Home">
         <div class="brand-badge">MP</div>
         <div>
           <div class="brand-title">
             MarginPro
-            <span class="version-chip">v1.4.0</span>
+            <span class="version-chip">v1.7.0</span>
           </div>
           <div class="brand-sub">Invoice Margin &amp; Auto Sale Price Calculator</div>
         </div>
@@ -703,17 +1017,22 @@
   </header>
 
   <main class="workspace" id="workspaceRoot">
-    <div class="apk-status-bar">
-      <span>9:41 AM</span>
-      <span>5G &bull; 100%</span>
+    <div class="apk-status-bar" id="realStatusBar">
+      <span id="realClock">--:--</span>
+      <span class="apk-status-right">
+        <span id="realNetwork">Checking...</span>
+        <span id="realBattery" style="display:none;"></span>
+      </span>
     </div>
     <div class="apk-app-header">
-      <h2>MarginPro v1.4.0</h2>
+      <h2>MarginPro <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:2px 8px;border-radius:999px;">v1.7.0</span></h2>
       <div class="apk-header-right">
         <button type="button" class="apk-calc-btn" id="apkCalcBtn" onclick="openMiniCalc()" title="Open Mini Calculator">
           &#129518; Calc <span class="calc-dot"></span>
         </button>
-        <span>APK Mode</span>
+        <button type="button" class="apk-pc-btn" onclick="setViewMode('desktop')" title="Switch back to Desktop Web View">
+          &#128187; PC Mode
+        </button>
       </div>
     </div>
 
@@ -735,7 +1054,7 @@
           <div class="form-grid">
             <div class="form-group full">
               <label for="itemName">Item Name / Description <span class="hint">Optional</span></label>
-              <input type="text" id="itemName" placeholder="Enter item name (e.g. Network Switch)" />
+              <input type="text" id="itemName" placeholder="Enter item name" />
             </div>
 
             <div class="form-group">
@@ -879,10 +1198,10 @@
       <div class="app-footer-inner">
         <div class="footer-brand">
           <strong>MarginPro</strong>
-          <span class="footer-ver">v1.4.0</span>
+          <span class="footer-ver">v1.7.0</span>
         </div>
         <div class="footer-copy">
-          Created by <strong>IM Creative</strong> &bull; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+          Created by <strong>IM Creative</strong> &bull; &copy; <span class="js-year">2026</span> Akshar Enterprises. All rights reserved.
         </div>
       </div>
     </footer>
@@ -892,11 +1211,11 @@
     <div class="app-footer-inner">
       <div class="footer-brand">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.4.0</span>
+        <span class="footer-ver">Version 1.7.0</span>
         <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
       <div class="footer-copy">
-        Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+        Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> Akshar Enterprises. All rights reserved.
       </div>
     </div>
   </footer>
@@ -958,7 +1277,7 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const APP_VERSION = 'v1.4.0';
+    const APP_VERSION = 'v1.7.0';
     const DEFAULT_DEPT_PCT = 35;
     const DEFAULT_COMP_PCT = 15;
     const STORAGE_KEY = 'marginpro_invoice_items_v1';
@@ -1011,6 +1330,7 @@
     function setViewMode(mode) {
       const isMobile = mode === 'mobile';
       document.body.classList.toggle('mode-mobile', isMobile);
+      if (isMobile) document.body.classList.remove('header-revealed');
       document.getElementById('btnDesktopView').classList.toggle('active', !isMobile);
       document.getElementById('btnMobileView').classList.toggle('active', isMobile);
       document.getElementById('desktopFooter').style.display = isMobile ? 'none' : '';
@@ -1299,45 +1619,81 @@
     }
 
     function exportCSV() {
-      if (invoiceItems.length === 0) {
-        showToast('Add at least one item before exporting CSV');
+      const itemsToExport = invoiceItems.length > 0 ? invoiceItems : [getCurrentMetrics()];
+      const fromLive = invoiceItems.length === 0;
+      if (fromLive && itemsToExport[0].lending === 0 && itemsToExport[0].sale === 0) {
+        showToast('Please enter a Lending Price or add an item before exporting CSV');
         return;
       }
+
       const headers = [
-        'Item Name', 'Lending', 'Lending Basic', 'Sale', 'Sale Basic',
-        'Total Margin', 'Department %', 'Department Amount', 'Company %', 'Company Amount', 'Finally'
+        'Item Name',
+        'Lending',
+        'Department %',
+        'Company %',
+        'Lending Basic',
+        'Sale Price (Auto)',
+        'Sale Basic',
+        'Total Margin',
+        'Department Amt',
+        'Company Amt',
+        'Finally'
       ];
-      let tL = 0, tLB = 0, tS = 0, tSB = 0, tM = 0, tD = 0, tC = 0, tF = 0;
-      const rows = invoiceItems.map(i => {
-        tL = round2(tL + i.lending); tLB = round2(tLB + i.lendingBasic);
-        tS = round2(tS + i.sale); tSB = round2(tSB + i.saleBasic);
-        tM = round2(tM + i.totalMargin); tD = round2(tD + i.deptAmt);
-        tC = round2(tC + i.compAmt); tF = round2(tF + i.finallyAmt);
+
+      const rows = itemsToExport.map((item, idx) => {
+        const r = idx + 2; // Excel row number (Row 1 is header)
+        const safeName = '"' + String(item.name).replace(/"/g, '""') + '"';
+        // Live Excel formulas: changing Lending (B), Dept % (C), or Company % (D) auto-updates Sale Price (F) & all totals
+        const fLendBasic = `"=ROUND(B${r}/1.18,2)"`;
+        const fSaleAuto  = `"=IF((C${r}+D${r})<100,ROUND(B${r}/((100-(C${r}+D${r}))/100),2),0)"`;
+        const fSaleBasic = `"=ROUND(F${r}/1.18,2)"`;
+        const fMargin    = `"=ROUND(G${r}-E${r},2)"`;
+        const fDeptAmt   = `"=ROUND(G${r}*(C${r}/100),2)"`;
+        const fCompAmt   = `"=ROUND(G${r}*(D${r}/100),2)"`;
+        const fFinally   = `"=ROUND(H${r}-I${r}-J${r},2)"`;
+
         return [
-          '"' + i.name.replace(/"/g, '""') + '"',
-          i.lending.toFixed(2), i.lendingBasic.toFixed(2),
-          i.sale.toFixed(2), i.saleBasic.toFixed(2),
-          i.totalMargin.toFixed(2), i.deptPct + '%', i.deptAmt.toFixed(2),
-          i.compPct + '%', i.compAmt.toFixed(2), i.finallyAmt.toFixed(2)
+          safeName,
+          item.lending.toFixed(2),
+          item.deptPct,
+          item.compPct,
+          fLendBasic,
+          fSaleAuto,
+          fSaleBasic,
+          fMargin,
+          fDeptAmt,
+          fCompAmt,
+          fFinally
         ].join(',');
       });
 
+      const lastDataRow = itemsToExport.length + 1;
       rows.push([
         '"GRAND TOTAL"',
-        tL.toFixed(2), tLB.toFixed(2), tS.toFixed(2), tSB.toFixed(2),
-        tM.toFixed(2), '', tD.toFixed(2), '', tC.toFixed(2), tF.toFixed(2)
+        `"=SUM(B2:B${lastDataRow})"`,
+        '',
+        '',
+        `"=SUM(E2:E${lastDataRow})"`,
+        `"=SUM(F2:F${lastDataRow})"`,
+        `"=SUM(G2:G${lastDataRow})"`,
+        `"=SUM(H2:H${lastDataRow})"`,
+        `"=SUM(I2:I${lastDataRow})"`,
+        `"=SUM(J2:J${lastDataRow})"`,
+        `"=SUM(K2:K${lastDataRow})"`
       ].join(','));
 
-      const blob = new Blob([[headers.join(','), ...rows].join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      // UTF-8 BOM helps Excel on Windows & mobile open CSV cleanly
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'MarginPro-invoice-report.csv';
+      a.download = 'MarginPro-formula-report.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('CSV report downloaded');
+      showToast(fromLive ? 'Formula CSV downloaded (current item)' : 'Excel Formula CSV downloaded');
     }
 
     (function init() {
@@ -1391,8 +1747,12 @@
 
     function setMinimizedIndicators(isMin) {
       mcMinimized = isMin;
-      document.getElementById('topCalcBtn').classList.toggle('has-minimized', isMin);
-      document.getElementById('apkCalcBtn').classList.toggle('has-minimized', isMin);
+      const topBtn = document.getElementById('topCalcBtn');
+      const pinBtn = document.getElementById('pinnedCalcBtn');
+      const apkBtn = document.getElementById('apkCalcBtn');
+      if (topBtn) topBtn.classList.toggle('has-minimized', isMin);
+      if (pinBtn) pinBtn.classList.toggle('has-minimized', isMin);
+      if (apkBtn) apkBtn.classList.toggle('has-minimized', isMin);
       document.getElementById('miniCalcDock').classList.toggle('show', isMin);
     }
 
@@ -1564,6 +1924,107 @@
         moveDrag(t.clientX, t.clientY);
       }, { passive: true });
       document.addEventListener('touchend', endDrag);
+    })();
+
+  
+    /* =====================================================================
+       REAL DEVICE STATUS BAR (Live Time, Real Network Status, Real Battery)
+       ===================================================================== */
+    (function initRealDeviceStatus() {
+      const clockEl = document.getElementById('realClock');
+      const netEl = document.getElementById('realNetwork');
+      const batEl = document.getElementById('realBattery');
+
+      function updateClock() {
+        const now = new Date();
+        clockEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+      updateClock();
+      setInterval(updateClock, 10000);
+
+      function updateNetwork() {
+        if (!navigator.onLine) {
+          netEl.textContent = 'Offline';
+          netEl.style.color = '#fca5a5';
+          return;
+        }
+        netEl.style.color = '#86efac';
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) {
+          if (conn.type === 'wifi') {
+            netEl.textContent = 'Wi-Fi';
+          } else if (conn.effectiveType) {
+            netEl.textContent = conn.effectiveType.toUpperCase();
+          } else {
+            netEl.textContent = 'Online';
+          }
+        } else {
+          netEl.textContent = 'Online';
+        }
+      }
+      updateNetwork();
+      window.addEventListener('online', updateNetwork);
+      window.addEventListener('offline', updateNetwork);
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn && conn.addEventListener) {
+        conn.addEventListener('change', updateNetwork);
+      }
+
+      if (navigator.getBattery) {
+        navigator.getBattery().then((battery) => {
+          function updateBattery() {
+            const pct = Math.round(battery.level * 100);
+            const bolt = battery.charging ? ' ⚡' : '';
+            batEl.textContent = `• ${pct}%${bolt}`;
+            batEl.style.display = 'inline';
+          }
+          updateBattery();
+          battery.addEventListener('levelchange', updateBattery);
+          battery.addEventListener('chargingchange', updateBattery);
+        }).catch(() => {
+          batEl.style.display = 'none';
+        });
+      }
+    })();
+
+    /* =====================================================================
+       DESKTOP AUTO-HIDE HEADER (Unhides on top hover / empty side area only;
+       hovering Mini Calc or Mobile View buttons does NOT unhide header)
+       ===================================================================== */
+    (function initAutoHideHeader() {
+      const hoverZone = document.getElementById('headerHoverZone');
+      const topbar = document.getElementById('mainTopbar');
+      const pinnedBar = document.getElementById('pinnedQuickBar');
+      let hideTimer = null;
+
+      function showHeader() {
+        if (document.body.classList.contains('mode-mobile')) return;
+        clearTimeout(hideTimer);
+        document.body.classList.add('header-revealed');
+      }
+
+      function scheduleHideHeader() {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          document.body.classList.remove('header-revealed');
+        }, 260);
+      }
+
+      hoverZone.addEventListener('mouseenter', showHeader);
+      hoverZone.addEventListener('mousemove', (e) => {
+        if (!e.target.closest('#pinnedQuickBar')) {
+          showHeader();
+        }
+      });
+
+      // Strictly prevent pinned Mini Calc / Mobile View buttons from triggering header reveal
+      pinnedBar.addEventListener('mouseenter', (e) => {
+        e.stopPropagation();
+        clearTimeout(hideTimer);
+      });
+
+      topbar.addEventListener('mouseenter', showHeader);
+      topbar.addEventListener('mouseleave', scheduleHideHeader);
     })();
 
   </script>

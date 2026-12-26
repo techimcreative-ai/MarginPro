@@ -172,6 +172,156 @@
       background: #1e293b; color: #93c5fd; border: 1px solid #334155;
       padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
     }
+  
+    /* === MarginPro v1.7.0 Modern Animated UI & Button Hover Polish === */
+    @keyframes mpFadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes mpFloatOrb {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(16px, -14px) scale(1.06); }
+    }
+    @keyframes mpPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+    }
+    @keyframes mpGradFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    body {
+      background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #f1f5f9 100%);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b132b 0%, #172554 48%, #0f172a 100%);
+      background-size: 200% 200%;
+      animation: mpGradFlow 12s ease infinite;
+    }
+
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(55px);
+      opacity: 0.35;
+      animation: mpFloatOrb 9s ease-in-out infinite;
+    }
+    .hero::before {
+      width: 340px; height: 340px; top: -110px; right: -60px;
+      background: #3b82f6;
+    }
+    .hero::after {
+      width: 280px; height: 280px; bottom: -100px; left: -50px;
+      background: #10b981;
+      animation-delay: -4s;
+    }
+    .hero-inner { position: relative; z-index: 2; animation: mpFadeUp 0.65s ease both; }
+
+    .hero-tag {
+      animation: mpPulseGlow 2.4s infinite;
+    }
+
+    /* Modern 3D Glass Buttons with Shine-Sweep Hover */
+    .btn, .btn-copy {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease !important;
+    }
+    .btn::before, .btn-copy::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .btn:hover::before, .btn-copy:hover::before {
+      left: 135%;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      box-shadow: 0 5px 0 #1e3a8a, 0 12px 26px rgba(37, 99, 235, 0.38);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.015);
+      box-shadow: 0 7px 0 #1e3a8a, 0 18px 34px rgba(37, 99, 235, 0.48);
+    }
+    .btn-primary:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #1e3a8a, 0 6px 12px rgba(37, 99, 235, 0.3);
+    }
+    .btn-outline-light {
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
+    }
+    .btn-outline-light:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.35);
+    }
+    .btn-copy {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 4px 0 #047857, 0 8px 18px rgba(16, 185, 129, 0.3);
+    }
+    .btn-copy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #047857, 0 14px 24px rgba(16, 185, 129, 0.42);
+    }
+
+    /* Modern White-Glass Feature Cards with Lift & Icon Bounce */
+    .feature-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(203, 213, 225, 0.8);
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+      animation: mpFadeUp 0.6s ease both;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: #60a5fa;
+      box-shadow: 0 20px 40px rgba(37, 99, 235, 0.14);
+    }
+    .feature-icon {
+      transition: transform 0.26s ease, background 0.26s ease, color 0.26s ease;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+    }
+    .feature-card:hover .feature-icon {
+      transform: scale(1.12) rotate(-4deg);
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      color: #ffffff;
+    }
+
+    .formula-box {
+      border-radius: 18px;
+      border: 1.5px solid rgba(203, 213, 225, 0.85);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.07);
+    }
+    .formula-box tbody tr {
+      transition: background 0.18s ease;
+    }
+    .formula-box tbody tr:hover {
+      background: #f8fafc;
+    }
+    .cta-box {
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
   </style>
 </head>
 <body>
@@ -180,7 +330,7 @@
     <div class="nav-inner">
       <a href="./index.html" class="brand">
         <div class="brand-logo">MP</div>
-        <div class="brand-name">MarginPro <span class="ver-pill">v1.4.0</span></div>
+        <div class="brand-name">MarginPro <span class="ver-pill">v1.7.0</span></div>
       </a>
       <div class="nav-links">
         <a href="#features">Features</a>
@@ -193,7 +343,7 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-tag">New in v1.4.0: Portable Floating Mini Calculator &bull; Auto Sale Price &bull; 0%&ndash;100% Dropdowns</div>
+      <div class="hero-tag">New in v1.7.0: Portable Floating Mini Calculator &bull; Auto Sale Price &bull; 0%&ndash;100% Dropdowns</div>
       <h1>Invoice Margin &amp; Auto Sale Price Calculator</h1>
       <p>
         Enter your Lending Price and select Department &amp; Company percentages (0%&ndash;100%) to auto-calculate the exact Sale Price, remove 18% GST basic value, and track multi-item Grand Total net profit or loss.
@@ -295,11 +445,11 @@
     <div class="footer-inner">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.4.0</span>
+        <span class="footer-ver">Version 1.7.0</span>
         <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
       <div>
-        Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+        Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> Akshar Enterprises. All rights reserved.
       </div>
     </div>
   </footer>
