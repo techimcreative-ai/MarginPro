@@ -1,0 +1,11 @@
+{
+  "name": "MarginPro \u2014 Invoice GST & Net Profit Calculator",
+  "short_name": "MarginPro",
+  "version": "1.1.0",
+  "description": "A fast, offline-ready invoice margin calculator that removes 18% inclusive GST, calculates customizable Department and Company percentage shares (1%\u2013100%), and tracks multi-item Grand Total net profit or loss across Desktop Web and Mobile APK views.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": []
+}
