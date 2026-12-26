@@ -2,1340 +2,337 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro — Invoice GST &amp; Net Profit Calculator by IM Creative. Fast 18% GST basic split, customizable Department &amp; Company share (1%–100%), and multi-item Grand Total tracking." />
-  <title>MarginPro — Invoice GST &amp; Net Profit Calculator</title>
+  <meta name="description" content="MarginPro by IM Creative — Free online Invoice Margin, Auto Sale Price, 18% GST Basic Split, Department &amp; Company Share (0%–100%), and Net Profit Calculator." />
+  <title>MarginPro — Invoice Margin &amp; Auto Sale Price Calculator | IM Creative</title>
   <link rel="manifest" href="manifest.json" />
   <style>
     :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-subtle: #f8fafc;
-      --bg-header: #0f172a;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
       --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text: #0f172a;
+      --muted: #475569;
       --accent: #2563eb;
       --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --green: #059669;
-      --green-soft: #ecfdf5;
-      --green-border: #a7f3d0;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --red-border: #fecaca;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
-      --radius: 14px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.45;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
+    a { text-decoration: none; color: inherit; }
 
-    /* Top Control Bar */
-    .topbar {
-      background: var(--bg-header);
-      color: #ffffff;
-      padding: 12px 20px;
+    .nav {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      border-bottom: 1px solid #1e293b;
     }
-
-    .topbar-inner {
-      max-width: 1280px;
+    .nav-inner {
+      max-width: 1180px;
       margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 10px;
       background: linear-gradient(135deg, #3b82f6, #10b981);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      flex-shrink: 0;
-      letter-spacing: -0.02em;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 16px; color: #fff;
     }
-
-    .brand-title {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .version-chip {
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(59, 130, 246, 0.25);
-      color: #93c5fd;
+    .brand-name { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .ver-pill {
+      font-size: 11px; font-weight: 700;
+      background: rgba(59, 130, 246, 0.22); color: #93c5fd;
       border: 1px solid rgba(147, 197, 253, 0.35);
-      padding: 2px 7px;
-      border-radius: 999px;
+      padding: 2px 8px; border-radius: 999px;
     }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
-
-    /* Two-View Mode Switcher */
-    .view-switcher {
-      display: inline-flex;
-      background: #1e293b;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      gap: 4px;
-    }
-
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s ease;
-    }
-
-    .view-btn:hover {
-      color: #ffffff;
-    }
-
-    .view-btn.active {
-      background: #2563eb;
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
-    }
-
-    /* Desktop Web View Container */
-    .workspace {
-      width: 100%;
-      max-width: 1280px;
-      margin: 22px auto 0;
-      padding: 0 18px 28px;
-      transition: all 0.25s ease;
-      flex: 1;
-    }
-
-    .desktop-grid {
-      display: grid;
-      grid-template-columns: 430px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    /* Mobile APK View Frame */
-    body.mode-mobile {
-      background: #1e293b;
-    }
-
-    body.mode-mobile .workspace {
-      max-width: 412px;
-      margin: 20px auto 32px;
-      padding: 0;
-      background: var(--bg-page);
-      border-radius: 34px;
-      border: 10px solid #0f172a;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      flex: 0 1 auto;
-    }
-
-    .apk-status-bar {
-      display: none;
-      background: #0f172a;
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 8px 18px 6px;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .apk-app-header {
-      display: none;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #ffffff;
-      padding: 12px 16px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .apk-app-header h2 {
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .apk-app-header span {
-      font-size: 10.5px;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-
-    body.mode-mobile .apk-status-bar,
-    body.mode-mobile .apk-app-header {
-      display: flex;
-    }
-
-    body.mode-mobile .desktop-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding: 12px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-    }
-
-    .card-header {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-subtle);
-    }
-
-    .card-title {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .card-body {
-      padding: 16px 18px;
-    }
-
-    /* Preset Pills */
-    .preset-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .preset-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .preset-btn {
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
-      color: var(--text-main);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* Form Fields */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    label .hint {
-      font-weight: 500;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    input[type="text"],
-    input[type="number"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-main);
-      background-color: #ffffff;
-      transition: border-color 0.15s, box-shadow 0.15s;
-    }
-
-    select {
-      cursor: pointer;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      padding-right: 34px;
-    }
-
-    input:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
-    }
-
-    input.highlight-green,
-    select.highlight-green {
-      background-color: #f0fdf4;
-      border-color: #86efac;
-    }
-
-    /* Live Breakdown Table inside Calculator */
-    .calc-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .calc-table td {
-      padding: 9px 12px;
-      font-size: 13px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .calc-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .calc-table td.val {
-      text-align: right;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-
-    .row-sub {
-      background: #f8fafc;
-      color: #475569;
-    }
-
-    .row-margin {
-      background: #eff6ff;
-      color: #1e40af;
-      font-weight: 700;
-    }
-
-    .row-deduct {
-      background: #ffffff;
-      color: #475569;
-    }
-
-    .row-finally {
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .row-finally.profit {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    .row-finally.breakeven {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .row-finally.loss {
-      background: var(--red-soft);
-      color: var(--red);
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 14px;
-    }
+    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .nav-links a { font-size: 14px; font-weight: 600; color: #cbd5e1; transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
 
     .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.16s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-size: 14px; font-weight: 700;
+      cursor: pointer; border: none; transition: all 0.18s ease;
     }
-
     .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      background: var(--accent); color: #fff !important;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.08); color: #fff !important;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+
+    .hero {
+      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%);
+      color: #fff; padding: 68px 20px 64px; text-align: center;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-tag {
+      display: inline-block; background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      padding: 5px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 900;
+      line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .hero p { font-size: 17px; color: #cbd5e1; max-width: 680px; margin: 0 auto 28px; }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+
+    .link-card {
+      background: rgba(30, 41, 59, 0.82); border: 1px solid #334155;
+      border-radius: 14px; padding: 16px 18px; max-width: 680px; margin: 0 auto; text-align: left;
+    }
+    .link-card-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: #93c5fd; margin-bottom: 10px;
+    }
+    .link-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .link-input {
+      flex: 1; min-width: 220px; background: #0f172a; color: #f8fafc;
+      border: 1px solid #334155; border-radius: 8px; padding: 9px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px;
+    }
+    .btn-copy {
+      background: #10b981; color: #fff; border: none; padding: 9px 14px;
+      border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-copy:hover { background: #059669; }
+
+    .section { max-width: 1180px; margin: 0 auto; padding: 54px 20px; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); font-size: 15.5px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .feature-icon {
+      width: 42px; height: 42px; border-radius: 10px; background: #eff6ff; color: #2563eb;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; margin-bottom: 14px;
+    }
+    .feature-card h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 6px; }
+    .feature-card p { font-size: 14px; color: var(--muted); }
+
+    .formula-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    code {
+      background: #eff6ff; color: #1d4ed8; padding: 3px 7px; border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 700; font-size: 13px;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
+    .cta-box {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;
+      border-radius: 18px; padding: 36px 24px; text-align: center; margin-top: 40px;
     }
+    .cta-box h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+    .cta-box p { color: #dbeafe; margin-bottom: 22px; font-size: 15.5px; }
 
-    .btn-ghost {
-      background: var(--bg-subtle);
-      color: #334155;
-      border: 1px solid var(--border-strong);
+    .footer {
+      background: var(--dark); color: #cbd5e1; border-top: 1px solid #1e293b;
+      padding: 20px; margin-top: auto; font-size: 13px;
     }
-
-    .btn-ghost:hover {
-      background: #e2e8f0;
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .btn-danger-soft {
-      background: var(--red-soft);
-      color: var(--red);
-      border: 1px solid var(--red-border);
-    }
-
-    .btn-danger-soft:hover {
-      background: #fee2e2;
-    }
-
-    /* Invoice Table Section */
-    .toolbar-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table.invoice-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-    }
-
-    body.mode-mobile table.invoice-table {
-      min-width: 540px;
-    }
-
-    .invoice-table th {
-      background: #f1f5f9;
-      color: #334155;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      padding: 10px 10px;
-      text-align: right;
-      border-bottom: 1.5px solid var(--border-strong);
-      white-space: nowrap;
-    }
-
-    .invoice-table th:first-child,
-    .invoice-table td:first-child {
-      text-align: left;
-    }
-
-    .invoice-table td {
-      padding: 10px 10px;
-      font-size: 13px;
-      text-align: right;
-      border-bottom: 1px solid var(--border);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      white-space: nowrap;
-    }
-
-    .invoice-table td.item-col {
-      font-family: inherit;
-      font-weight: 600;
-      color: var(--text-main);
-      max-width: 180px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .invoice-table tbody tr:hover {
-      background: #f8fafc;
-    }
-
-    .invoice-table tfoot tr {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 800;
-    }
-
-    .invoice-table tfoot td {
-      padding: 11px 10px;
-      border-bottom: none;
-      font-size: 13px;
-    }
-
-    .del-btn {
-      border: none;
-      background: #fee2e2;
-      color: #dc2626;
-      width: 26px;
-      height: 26px;
-      border-radius: 6px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .del-btn:hover {
-      background: #fecaca;
-    }
-
-    .empty-state {
-      padding: 34px 16px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-
-    /* Prominent Bottom Grand Total Banner */
-    .grand-total-bar {
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      border-top: 2px solid var(--border);
-      background: #f8fafc;
-    }
-
-    .grand-total-bar.profit {
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border-top-color: #6ee7b7;
-    }
-
-    .grand-total-bar.breakeven {
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border-top-color: #fcd34d;
-    }
-
-    .grand-total-bar.loss {
-      background: linear-gradient(135deg, #fef2f2, #fee2e2);
-      border-top-color: #fca5a5;
-    }
-
-    .gt-label {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #334155;
-    }
-
-    .gt-sub {
-      font-size: 12px;
-      color: #475569;
-      margin-top: 2px;
-    }
-
-    .gt-amount-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .gt-amount {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 24px;
-      font-weight: 900;
-    }
-
-    .gt-amount.profit { color: #047857; }
-    .gt-amount.breakeven { color: #b45309; }
-    .gt-amount.loss { color: #b91c1c; }
-
-    .status-pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .status-pill.profit { background: #059669; color: #fff; }
-    .status-pill.breakeven { background: #d97706; color: #fff; }
-    .status-pill.loss { background: #dc2626; color: #fff; }
-
-    /* App Footer */
-    .app-footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      border-top: 1px solid #1e293b;
-      padding: 14px 20px;
-      font-size: 12.5px;
-      margin-top: auto;
-    }
-
-    .app-footer-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .footer-brand strong {
-      color: #ffffff;
-    }
-
+    .footer strong { color: #fff; }
     .footer-ver {
-      background: #1e293b;
-      color: #93c5fd;
-      border: 1px solid #334155;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .footer-copy {
-      color: #94a3b8;
-    }
-
-    .footer-copy strong {
-      color: #e2e8f0;
-    }
-
-    body.mode-mobile .app-footer {
-      padding: 12px 14px;
-      font-size: 11.5px;
-      text-align: center;
-    }
-
-    body.mode-mobile .app-footer-inner {
-      justify-content: center;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 999;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive adjustments on real mobile screens */
-    @media (max-width: 900px) {
-      .desktop-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 460px) {
-      body.mode-mobile .workspace {
-        max-width: 100%;
-        margin: 0;
-        border: none;
-        border-radius: 0;
-        box-shadow: none;
-      }
-      .topbar {
-        padding: 10px 12px;
-      }
-    }
-
-    @media print {
-      .topbar, .preset-row, .btn-row, .toolbar-actions, .del-btn, .apk-status-bar, .apk-app-header {
-        display: none !important;
-      }
-      body, body.mode-mobile, body.mode-mobile .workspace {
-        background: #fff !important;
-        border: none !important;
-        box-shadow: none !important;
-        max-width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .desktop-grid {
-        display: block !important;
-      }
-      .card {
-        box-shadow: none !important;
-        margin-bottom: 16px;
-      }
-      .app-footer {
-        background: #fff !important;
-        color: #334155 !important;
-        border-top: 1px solid #cbd5e1 !important;
-      }
-      .footer-brand strong, .footer-copy strong {
-        color: #0f172a !important;
-      }
+      background: #1e293b; color: #93c5fd; border: 1px solid #334155;
+      padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar with Two-View Mode Switcher -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-badge">MP</div>
-        <div>
-          <div class="brand-title">
-            MarginPro
-            <span class="version-chip">v1.1.0</span>
-          </div>
-          <div class="brand-sub">Invoice GST &amp; Net Profit Calculator</div>
-        </div>
-      </div>
-
-      <div class="view-switcher" role="group" aria-label="Layout Mode Switcher">
-        <button type="button" class="view-btn active" id="btnDesktopView" onclick="setViewMode('desktop')">
-          <span>&#128187;</span> Desktop Web View
-        </button>
-        <button type="button" class="view-btn" id="btnMobileView" onclick="setViewMode('mobile')">
-          <span>&#128241;</span> Mobile APK View
-        </button>
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <div class="brand-logo">MP</div>
+        <div class="brand-name">MarginPro <span class="ver-pill">v1.3.0</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#formula">Auto Formula</a>
+        <a href="./guide.html">User Guide</a>
+        <a href="./app.html" class="btn btn-primary btn-sm">Open Web App &rarr;</a>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <!-- Main Workspace -->
-  <main class="workspace" id="workspaceRoot">
-    <!-- Android APK Status & Header Bar (Visible in Mobile APK View) -->
-    <div class="apk-status-bar">
-      <span>9:41 AM</span>
-      <span>5G &bull; 100%</span>
-    </div>
-    <div class="apk-app-header">
-      <h2>MarginPro v1.1.0</h2>
-      <span>APK Mode</span>
-    </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-tag">New in v1.3.0: Auto Sale Price Calculator &bull; 0%&ndash;100% Share Dropdowns</div>
+      <h1>Invoice Margin &amp; Auto Sale Price Calculator</h1>
+      <p>
+        Enter your Lending Price and select Department &amp; Company percentages (0%&ndash;100%) to auto-calculate the exact Sale Price, remove 18% GST basic value, and track multi-item Grand Total net profit or loss.
+      </p>
+      <div class="hero-actions">
+        <a href="./app.html" class="btn btn-primary">&#128187; Launch MarginPro Web App</a>
+        <a href="./app.html?view=mobile" class="btn btn-outline-light">&#128241; Open Mobile APK View</a>
+        <a href="./guide.html" class="btn btn-outline-light">&#128214; User Guide</a>
+      </div>
 
-    <div class="desktop-grid">
-      <!-- Left Column: Live Margin Calculator -->
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title">Item Margin Calculator</span>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="resetForm()">Reset</button>
-        </div>
-        <div class="card-body">
-          <!-- Quick Examples -->
-          <div class="preset-row">
-            <span class="preset-label">Quick Test:</span>
-            <button type="button" class="preset-btn" onclick="loadExample(200, 400, 'Sample Item A')">200 / 400 (0.00)</button>
-            <button type="button" class="preset-btn" onclick="loadExample(500, 1500, 'Sample Item B')">500 / 1500 (+211.86)</button>
-          </div>
-
-          <div class="form-grid">
-            <div class="form-group full">
-              <label for="itemName">Item Name / Description <span class="hint">Optional</span></label>
-              <input type="text" id="itemName" placeholder="Enter item name (e.g. Network Switch)" />
-            </div>
-
-            <div class="form-group">
-              <label for="lendingPrice">Lending Price <span class="hint">Incl. 18%</span></label>
-              <input type="number" id="lendingPrice" class="highlight-green" step="0.01" min="0" value="200" oninput="calculateLive()" />
-            </div>
-
-            <div class="form-group">
-              <label for="salePrice">Sale Price <span class="hint">Incl. 18%</span></label>
-              <input type="number" id="salePrice" class="highlight-green" step="0.01" min="0" value="400" oninput="calculateLive()" />
-            </div>
-
-            <div class="form-group">
-              <label for="deptPct">Department % <span class="hint">1%–100%</span></label>
-              <select id="deptPct" class="highlight-green" onchange="calculateLive()" aria-label="Department Percentage"></select>
-            </div>
-
-            <div class="form-group">
-              <label for="compPct">Company % <span class="hint">1%–100%</span></label>
-              <select id="compPct" class="highlight-green" onchange="calculateLive()" aria-label="Company Percentage"></select>
-            </div>
-          </div>
-
-          <!-- Live Calculation Output Table -->
-          <table class="calc-table" aria-label="Live Margin Breakdown">
-            <tbody>
-              <tr class="row-sub">
-                <td>Lending Basic <small>(Lending &divide; 1.18)</small></td>
-                <td class="val" id="outLendingBasic">169.49</td>
-              </tr>
-              <tr class="row-sub">
-                <td>Sale Basic <small>(Sale &divide; 1.18)</small></td>
-                <td class="val" id="outSaleBasic">338.98</td>
-              </tr>
-              <tr class="row-margin">
-                <td>Total Margin <small>(Sale Basic &minus; Lending Basic)</small></td>
-                <td class="val" id="outTotalMargin">169.49</td>
-              </tr>
-              <tr class="row-deduct">
-                <td>Department (<span id="lblDeptPct">35</span>%) <small>(Sale Basic &times; %)</small></td>
-                <td class="val" id="outDeptAmt">118.64</td>
-              </tr>
-              <tr class="row-deduct">
-                <td>Company (<span id="lblCompPct">15</span>%) <small>(Sale Basic &times; %)</small></td>
-                <td class="val" id="outCompAmt">50.85</td>
-              </tr>
-              <tr class="row-finally breakeven" id="rowFinally">
-                <td>FINALLY <small>(Net Profit / Loss)</small></td>
-                <td class="val" id="outFinally">0.00</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="btn-row">
-            <button type="button" class="btn btn-primary" onclick="addItemToInvoice()">
-              + Add Item to Invoice
-            </button>
-            <button type="button" class="btn btn-ghost" onclick="doubleLendingToSale()" title="Set Sale Price = 2x Lending Price">
-              2&times; Sale
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Right Column: Invoice Items Ledger & Grand Total -->
-      <section class="card">
-        <div class="card-header">
-          <span class="card-title">Invoice Items &amp; Grand Total (<span id="itemCountBadge">0</span>)</span>
-          <div class="toolbar-actions">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="exportCSV()">Export CSV</button>
-            <button type="button" class="btn btn-ghost btn-sm" onclick="window.print()">Print</button>
-            <button type="button" class="btn btn-danger-soft btn-sm" onclick="clearAllItems()">Clear All</button>
-          </div>
-        </div>
-
-        <div class="table-wrap" id="invoiceTableWrap">
-          <table class="invoice-table" id="invoiceTable">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Lending</th>
-                <th>Lend Basic</th>
-                <th>Sale</th>
-                <th>Sale Basic</th>
-                <th>Margin</th>
-                <th>Dept</th>
-                <th>Company</th>
-                <th>Finally</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="invoiceTbody"></tbody>
-            <tfoot id="invoiceTfoot" style="display:none;">
-              <tr>
-                <td>TOTAL</td>
-                <td id="sumLending">0.00</td>
-                <td id="sumLendingBasic">0.00</td>
-                <td id="sumSale">0.00</td>
-                <td id="sumSaleBasic">0.00</td>
-                <td id="sumMargin">0.00</td>
-                <td id="sumDept">0.00</td>
-                <td id="sumComp">0.00</td>
-                <td id="sumFinally">0.00</td>
-                <td></td>
-              </tr>
-            </tfoot>
-          </table>
-          <div class="empty-state" id="emptyState">
-            No items added yet. Enter Lending &amp; Sale prices on the left and click <strong>+ Add Item to Invoice</strong>.
-          </div>
-        </div>
-
-        <!-- Prominent Bottom Grand Total (Finally) Bar -->
-        <div class="grand-total-bar breakeven" id="grandTotalBar">
-          <div>
-            <div class="gt-label">Grand Total (Finally)</div>
-            <div class="gt-sub" id="gtSummaryText">Combined net profit/loss across all invoice items</div>
-          </div>
-          <div class="gt-amount-wrap">
-            <span class="status-pill breakeven" id="gtStatusBadge">Break-Even</span>
-            <div class="gt-amount breakeven" id="gtFinalAmount">0.00</div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Inside-APK Footer (Visible only in Mobile APK View) -->
-    <footer class="app-footer" id="apkFooter" style="display:none;">
-      <div class="app-footer-inner">
-        <div class="footer-brand">
-          <strong>MarginPro</strong>
-          <span class="footer-ver">v1.1.0</span>
-        </div>
-        <div class="footer-copy">
-          Created by <strong>IM Creative</strong> &bull; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+      <div class="link-card">
+        <div class="link-card-title">Direct Online App Web Link (Share with Anyone)</div>
+        <div class="link-row">
+          <input type="text" id="directAppUrl" class="link-input" readonly value="./app.html" />
+          <button type="button" class="btn-copy" id="copyUrlBtn" onclick="copyAppLink()">Copy App Link</button>
         </div>
       </div>
-    </footer>
-  </main>
+    </div>
+  </section>
 
-  <!-- Desktop Main Footer -->
-  <footer class="app-footer" id="desktopFooter">
-    <div class="app-footer-inner">
-      <div class="footer-brand">
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>Built for Fast Invoice Data Entry</h2>
+      <p>Clean, accurate, and zero-dependency &mdash; works smoothly on desktop browsers and mobile WebView APKs.</p>
+    </div>
+    <div class="grid-3">
+      <div class="feature-card">
+        <div class="feature-icon">&#9889;</div>
+        <h3>Auto Sale Price Engine</h3>
+        <p>Automatically computes the required Sale Price using <code>Lending &divide; ((100 &minus; Dept% &minus; Company%) &divide; 100)</code> the moment you type Lending Price or change percentages.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">%</div>
+        <h3>0% to 100% Share Dropdowns</h3>
+        <p>Flexible dropdown selectors from <strong>0% to 100%</strong> for both Department (default 35%) and Company (default 15%), with built-in overflow guard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&divide;</div>
+        <h3>Exact &divide; 1.18 Basic Split</h3>
+        <p>Removes 18% GST from gross Lending and Sale values using exact <code>&divide; 1.18</code> math with manual Sale Price override to check profit or loss against MRP.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#931;</div>
+        <h3>Multi-Item Grand Total</h3>
+        <p>Add unlimited invoice items and immediately view column totals plus a color-coded <strong>GRAND TOTAL (FINALLY)</strong> banner.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128241;</div>
+        <h3>Desktop &amp; Mobile APK Views</h3>
+        <p>Switch instantly between wide <strong>Desktop Web View</strong> and centered <strong>Mobile APK View</strong> without losing your entered items.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128196;</div>
+        <h3>CSV Export &amp; Print Ready</h3>
+        <p>Export Excel-ready <code>.csv</code> reports including Grand Total, print clean summaries, and keep all data 100% private in local browser storage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formula" style="padding-top: 10px;">
+    <div class="section-head">
+      <h2>Verified Auto Sale Price &amp; Margin Formula</h2>
+      <p>Every step is calculated automatically in real time.</p>
+    </div>
+    <div class="formula-box">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Field</th>
+              <th>Formula</th>
+              <th>Ex 1 (138, 65% / 0%)</th>
+              <th>Ex 2 (15, 17% / 13%)</th>
+              <th>Ex 3 (300, 35% / 15%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Remaining %</strong></td><td><code>100 &minus; (Dept% + Comp%)</code></td><td>35% (0.35)</td><td>70% (0.70)</td><td>50% (0.50)</td></tr>
+            <tr><td>2</td><td><strong>Auto Sale Price</strong></td><td><code>Lending &divide; (Remaining% &divide; 100)</code></td><td><strong>394.29</strong></td><td><strong>21.43</strong></td><td><strong>600.00</strong></td></tr>
+            <tr><td>3</td><td><strong>Lending Basic</strong></td><td><code>Lending &divide; 1.18</code></td><td>116.95</td><td>12.71</td><td>254.24</td></tr>
+            <tr><td>4</td><td><strong>Sale Basic</strong></td><td><code>Sale &divide; 1.18</code></td><td>334.14</td><td>18.16</td><td>508.47</td></tr>
+            <tr><td>5</td><td><strong>Total Margin</strong></td><td><code>Sale Basic &minus; Lending Basic</code></td><td>217.19</td><td>5.45</td><td>254.24</td></tr>
+            <tr><td>6</td><td><strong>Dept / Company</strong></td><td><code>Sale Basic &times; %</code></td><td>217.19 / 0.00</td><td>3.09 / 2.36</td><td>177.97 / 76.27</td></tr>
+            <tr style="background:#ecfdf5;"><td>7</td><td><strong>FINALLY</strong></td><td><code>Total Margin &minus; Dept &minus; Comp</code></td><td><strong>0.00</strong></td><td><strong>0.00</strong></td><td><strong>0.00</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>Ready to Calculate Your Invoice Margins?</h2>
+      <p>Open MarginPro directly in your browser &mdash; no login, no installation, and 100% free.</p>
+      <a href="./app.html" class="btn" style="background:#fff;color:#1e3a8a;">Launch MarginPro App Now &rarr;</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.1.0</span>
-        <span>&mdash; Invoice GST &amp; Net Profit Calculator</span>
+        <span class="footer-ver">Version 1.3.0</span>
+        <span>&mdash; Invoice Margin &amp; Auto Sale Price Calculator</span>
       </div>
-      <div class="footer-copy">
+      <div>
         Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
       </div>
     </div>
   </footer>
 
-  <div class="toast" id="toastBox"></div>
-
   <script>
-    const APP_VERSION = 'v1.1.0';
-    const DEFAULT_DEPT_PCT = 35;
-    const DEFAULT_COMP_PCT = 15;
-    const STORAGE_KEY = 'marginpro_invoice_items_v1';
-    const VIEW_KEY = 'marginpro_view_mode_v1';
-    let invoiceItems = [];
-
-    function populatePercentageDropdown(selectId, defaultVal) {
-      const sel = document.getElementById(selectId);
-      sel.innerHTML = '';
-      for (let i = 1; i <= 100; i++) {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = i + '%';
-        if (i === defaultVal) opt.selected = true;
-        sel.appendChild(opt);
-      }
-    }
-
-    function setCopyrightYear() {
+    (function () {
       const yr = new Date().getFullYear();
-      document.querySelectorAll('.js-year').forEach(el => {
-        el.textContent = yr;
-      });
-    }
+      document.querySelectorAll('.js-year').forEach(el => el.textContent = yr);
 
-    function round2(num) {
-      return Math.round((num + Number.EPSILON) * 100) / 100;
-    }
-
-    function fmt(num) {
-      return round2(num).toLocaleString('en-IN', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastBox');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function setViewMode(mode) {
-      const isMobile = mode === 'mobile';
-      document.body.classList.toggle('mode-mobile', isMobile);
-      document.getElementById('btnDesktopView').classList.toggle('active', !isMobile);
-      document.getElementById('btnMobileView').classList.toggle('active', isMobile);
-      document.getElementById('desktopFooter').style.display = isMobile ? 'none' : '';
-      document.getElementById('apkFooter').style.display = isMobile ? '' : 'none';
-      try { localStorage.setItem(VIEW_KEY, mode); } catch (e) {}
-    }
-
-    function getCurrentMetrics() {
-      const nameRaw = document.getElementById('itemName').value.trim();
-      const lending = Math.max(0, parseFloat(document.getElementById('lendingPrice').value) || 0);
-      const sale = Math.max(0, parseFloat(document.getElementById('salePrice').value) || 0);
-      const deptPct = parseInt(document.getElementById('deptPct').value, 10) || DEFAULT_DEPT_PCT;
-      const compPct = parseInt(document.getElementById('compPct').value, 10) || DEFAULT_COMP_PCT;
-
-      const lendingBasic = round2(lending / 1.18);
-      const saleBasic = round2(sale / 1.18);
-      const totalMargin = round2(saleBasic - lendingBasic);
-      const deptAmt = round2(saleBasic * (deptPct / 100));
-      const compAmt = round2(saleBasic * (compPct / 100));
-      const finallyAmt = round2(totalMargin - deptAmt - compAmt);
-
-      return {
-        name: nameRaw || ('Item #' + (invoiceItems.length + 1)),
-        lending: round2(lending),
-        lendingBasic,
-        sale: round2(sale),
-        saleBasic,
-        totalMargin,
-        deptPct,
-        deptAmt,
-        compPct,
-        compAmt,
-        finallyAmt
-      };
-    }
-
-    function calculateLive() {
-      const m = getCurrentMetrics();
-      document.getElementById('lblDeptPct').textContent = m.deptPct;
-      document.getElementById('lblCompPct').textContent = m.compPct;
-      document.getElementById('outLendingBasic').textContent = fmt(m.lendingBasic);
-      document.getElementById('outSaleBasic').textContent = fmt(m.saleBasic);
-      document.getElementById('outTotalMargin').textContent = fmt(m.totalMargin);
-      document.getElementById('outDeptAmt').textContent = fmt(m.deptAmt);
-      document.getElementById('outCompAmt').textContent = fmt(m.compAmt);
-
-      const row = document.getElementById('rowFinally');
-      const outF = document.getElementById('outFinally');
-      row.classList.remove('profit', 'breakeven', 'loss');
-
-      if (m.finallyAmt > 0.004) {
-        row.classList.add('profit');
-        outF.textContent = '+' + fmt(m.finallyAmt);
-      } else if (m.finallyAmt < -0.004) {
-        row.classList.add('loss');
-        outF.textContent = fmt(m.finallyAmt);
-      } else {
-        row.classList.add('breakeven');
-        outF.textContent = '0.00';
-      }
-    }
-
-    function loadExample(lending, sale, title) {
-      document.getElementById('itemName').value = title;
-      document.getElementById('lendingPrice').value = lending;
-      document.getElementById('salePrice').value = sale;
-      document.getElementById('deptPct').value = String(DEFAULT_DEPT_PCT);
-      document.getElementById('compPct').value = String(DEFAULT_COMP_PCT);
-      calculateLive();
-      showToast('Loaded preset: ' + lending + ' / ' + sale);
-    }
-
-    function doubleLendingToSale() {
-      const lending = Math.max(0, parseFloat(document.getElementById('lendingPrice').value) || 0);
-      document.getElementById('salePrice').value = round2(lending * 2);
-      calculateLive();
-      showToast('Sale Price set to 2x Lending Price');
-    }
-
-    function resetForm() {
-      document.getElementById('itemName').value = '';
-      document.getElementById('lendingPrice').value = '0';
-      document.getElementById('salePrice').value = '0';
-      document.getElementById('deptPct').value = String(DEFAULT_DEPT_PCT);
-      document.getElementById('compPct').value = String(DEFAULT_COMP_PCT);
-      calculateLive();
-    }
-
-    function saveItems() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(invoiceItems)); } catch (e) {}
-    }
-
-    function addItemToInvoice() {
-      const m = getCurrentMetrics();
-      if (m.lending === 0 && m.sale === 0) {
-        showToast('Please enter Lending or Sale price first');
-        return;
-      }
-      invoiceItems.push({ id: Date.now() + Math.random(), ...m });
-      saveItems();
-      renderInvoiceTable();
-      document.getElementById('itemName').value = '';
-      showToast('Added "' + m.name + '" to invoice');
-    }
-
-    function removeItem(id) {
-      invoiceItems = invoiceItems.filter(item => item.id !== id);
-      saveItems();
-      renderInvoiceTable();
-      showToast('Item removed');
-    }
-
-    function clearAllItems() {
-      if (invoiceItems.length === 0) return;
-      invoiceItems = [];
-      saveItems();
-      renderInvoiceTable();
-      showToast('All invoice items cleared');
-    }
-
-    function renderInvoiceTable() {
-      const tbody = document.getElementById('invoiceTbody');
-      const tfoot = document.getElementById('invoiceTfoot');
-      const emptyState = document.getElementById('emptyState');
-      const countBadge = document.getElementById('itemCountBadge');
-
-      countBadge.textContent = invoiceItems.length;
-      tbody.innerHTML = '';
-
-      let tLending = 0, tLendingBasic = 0, tSale = 0, tSaleBasic = 0;
-      let tMargin = 0, tDept = 0, tComp = 0, tFinally = 0;
-
-      if (invoiceItems.length === 0) {
-        tfoot.style.display = 'none';
-        emptyState.style.display = 'block';
-      } else {
-        tfoot.style.display = '';
-        emptyState.style.display = 'none';
-
-        invoiceItems.forEach((item) => {
-          tLending = round2(tLending + item.lending);
-          tLendingBasic = round2(tLendingBasic + item.lendingBasic);
-          tSale = round2(tSale + item.sale);
-          tSaleBasic = round2(tSaleBasic + item.saleBasic);
-          tMargin = round2(tMargin + item.totalMargin);
-          tDept = round2(tDept + item.deptAmt);
-          tComp = round2(tComp + item.compAmt);
-          tFinally = round2(tFinally + item.finallyAmt);
-
-          const fColor = item.finallyAmt > 0.004 ? '#059669' : (item.finallyAmt < -0.004 ? '#dc2626' : '#d97706');
-          const fPrefix = item.finallyAmt > 0.004 ? '+' : '';
-
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td class="item-col" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</td>
-            <td>${fmt(item.lending)}</td>
-            <td>${fmt(item.lendingBasic)}</td>
-            <td>${fmt(item.sale)}</td>
-            <td>${fmt(item.saleBasic)}</td>
-            <td style="font-weight:700;color:#1d4ed8;">${fmt(item.totalMargin)}</td>
-            <td>${fmt(item.deptAmt)} <small style="color:#64748b;">(${item.deptPct}%)</small></td>
-            <td>${fmt(item.compAmt)} <small style="color:#64748b;">(${item.compPct}%)</small></td>
-            <td style="font-weight:800;color:${fColor};">${fPrefix}${fmt(item.finallyAmt)}</td>
-            <td><button type="button" class="del-btn" title="Remove Item" onclick="removeItem(${item.id})">&times;</button></td>
-          `;
-          tbody.appendChild(tr);
-        });
-      }
-
-      document.getElementById('sumLending').textContent = fmt(tLending);
-      document.getElementById('sumLendingBasic').textContent = fmt(tLendingBasic);
-      document.getElementById('sumSale').textContent = fmt(tSale);
-      document.getElementById('sumSaleBasic').textContent = fmt(tSaleBasic);
-      document.getElementById('sumMargin').textContent = fmt(tMargin);
-      document.getElementById('sumDept').textContent = fmt(tDept);
-      document.getElementById('sumComp').textContent = fmt(tComp);
-      document.getElementById('sumFinally').textContent = (tFinally > 0.004 ? '+' : '') + fmt(tFinally);
-
-      // Update Grand Total Banner
-      const bar = document.getElementById('grandTotalBar');
-      const badge = document.getElementById('gtStatusBadge');
-      const amountEl = document.getElementById('gtFinalAmount');
-      const subText = document.getElementById('gtSummaryText');
-
-      bar.classList.remove('profit', 'breakeven', 'loss');
-      badge.classList.remove('profit', 'breakeven', 'loss');
-      amountEl.classList.remove('profit', 'breakeven', 'loss');
-
-      if (tFinally > 0.004) {
-        bar.classList.add('profit');
-        badge.classList.add('profit');
-        amountEl.classList.add('profit');
-        badge.textContent = 'Net Profit';
-        amountEl.textContent = '+' + fmt(tFinally);
-      } else if (tFinally < -0.004) {
-        bar.classList.add('loss');
-        badge.classList.add('loss');
-        amountEl.classList.add('loss');
-        badge.textContent = 'Net Loss';
-        amountEl.textContent = fmt(tFinally);
-      } else {
-        bar.classList.add('breakeven');
-        badge.classList.add('breakeven');
-        amountEl.classList.add('breakeven');
-        badge.textContent = 'Break-Even';
-        amountEl.textContent = '0.00';
-      }
-
-      subText.textContent = invoiceItems.length === 0
-        ? 'Combined net profit/loss across all invoice items'
-        : `${invoiceItems.length} item(s) | Total Margin: ${fmt(tMargin)} | Dept: ${fmt(tDept)} | Company: ${fmt(tComp)}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function exportCSV() {
-      if (invoiceItems.length === 0) {
-        showToast('Add at least one item before exporting CSV');
-        return;
-      }
-      const headers = [
-        'Item Name', 'Lending', 'Lending Basic', 'Sale', 'Sale Basic',
-        'Total Margin', 'Department %', 'Department Amount', 'Company %', 'Company Amount', 'Finally'
-      ];
-      let tL = 0, tLB = 0, tS = 0, tSB = 0, tM = 0, tD = 0, tC = 0, tF = 0;
-      const rows = invoiceItems.map(i => {
-        tL = round2(tL + i.lending);
-        tLB = round2(tLB + i.lendingBasic);
-        tS = round2(tS + i.sale);
-        tSB = round2(tSB + i.saleBasic);
-        tM = round2(tM + i.totalMargin);
-        tD = round2(tD + i.deptAmt);
-        tC = round2(tC + i.compAmt);
-        tF = round2(tF + i.finallyAmt);
-        return [
-          '"' + i.name.replace(/"/g, '""') + '"',
-          i.lending.toFixed(2), i.lendingBasic.toFixed(2),
-          i.sale.toFixed(2), i.saleBasic.toFixed(2),
-          i.totalMargin.toFixed(2), i.deptPct + '%', i.deptAmt.toFixed(2),
-          i.compPct + '%', i.compAmt.toFixed(2), i.finallyAmt.toFixed(2)
-        ].join(',');
-      });
-
-      rows.push([
-        '"GRAND TOTAL"',
-        tL.toFixed(2), tLB.toFixed(2), tS.toFixed(2), tSB.toFixed(2),
-        tM.toFixed(2), '', tD.toFixed(2), '', tC.toFixed(2), tF.toFixed(2)
-      ].join(','));
-
-      const csvContent = [headers.join(','), ...rows].join('\r\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'MarginPro-invoice-report.csv';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('CSV report downloaded');
-    }
-
-    // Initialize on load
-    (function init() {
-      populatePercentageDropdown('deptPct', DEFAULT_DEPT_PCT);
-      populatePercentageDropdown('compPct', DEFAULT_COMP_PCT);
-      setCopyrightYear();
-
+      const urlInput = document.getElementById('directAppUrl');
       try {
-        const savedItems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        if (Array.isArray(savedItems)) invoiceItems = savedItems;
-      } catch (e) {}
-
-      try {
-        const savedView = localStorage.getItem(VIEW_KEY);
-        if (savedView === 'mobile' || savedView === 'desktop') {
-          setViewMode(savedView);
-        }
-      } catch (e) {}
-
-      calculateLive();
-      renderInvoiceTable();
+        urlInput.value = new URL('app.html', window.location.href).href;
+      } catch (e) {
+        urlInput.value = './app.html';
+      }
     })();
+
+    function copyAppLink() {
+      const inp = document.getElementById('directAppUrl');
+      const btn = document.getElementById('copyUrlBtn');
+      const val = inp.value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => btn.textContent = 'Copy App Link', 2000);
+        });
+      } else {
+        inp.select();
+        document.execCommand('copy');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy App Link', 2000);
+      }
+    }
   </script>
 </body>
 </html>

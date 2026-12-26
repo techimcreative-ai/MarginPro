@@ -1,9 +1,9 @@
 {
-  "name": "MarginPro \u2014 Invoice GST & Net Profit Calculator",
+  "name": "MarginPro \u2014 Invoice Margin & Auto Sale Price Calculator",
   "short_name": "MarginPro",
-  "version": "1.1.0",
-  "description": "A fast, offline-ready invoice margin calculator that removes 18% inclusive GST, calculates customizable Department and Company percentage shares (1%\u2013100%), and tracks multi-item Grand Total net profit or loss across Desktop Web and Mobile APK views.",
-  "start_url": "./index.html",
+  "version": "1.3.0",
+  "description": "Free offline-ready Invoice Margin, Auto Sale Price, 18% GST Basic Split, 0%\u2013100% Department & Company Share, and Grand Total Calculator by IM Creative.",
+  "start_url": "./app.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",

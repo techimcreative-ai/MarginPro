@@ -1,59 +1,34 @@
-# MarginPro — Invoice GST & Net Profit Calculator
+# MarginPro — Invoice Margin & Auto Sale Price Calculator
 
-![Version](https://img.shields.io/badge/Version-v1.2.0-2563eb?style=flat-square)
-![Hosting](https://img.shields.io/badge/Auto--Deploy-GitHub%20Pages%20%7C%20Firebase-059669?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v1.3.0-2563eb?style=flat-square)
+![Hosting](https://img.shields.io/badge/Hosting-GitHub%20Pages%20Free-059669?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero%20(Offline%20Ready)-0f172a?style=flat-square)
 
 > **Created by IM Creative**
 
-## Overview
+## What's New in v1.3.0
 
-**MarginPro** is a complete, free, offline-ready web application and website for fast invoice margin calculation. Anyone can open it online via your live web link—no login or installation required.
+- **Auto Sale Price Engine:** Automatically calculates Sale Price as soon as you enter Lending Price or change Department/Company percentages (`Sale = Lending ÷ ((100 − Dept% − Company%) ÷ 100)`).
+- **0% to 100% Share Dropdowns:** Both Department % (default `35%`) and Company % (default `15%`) now support `0%` through `100%`.
+- **Manual Override + Safety Guard:** Type a custom Sale Price anytime to test MRP caps, snap back with **Auto Sale**, and stay protected if `Department % + Company % >= 100%`.
 
-### Live Website Links (After Enabling GitHub Pages)
-- **Official Website:** `https://<your-username>.github.io/<repo-name>/`
-- **Direct Web App Link:** `https://<your-username>.github.io/<repo-name>/app.html`
-- **Direct Mobile APK View:** `https://<your-username>.github.io/<repo-name>/app.html?view=mobile`
-- **Online User Guide:** `https://<your-username>.github.io/<repo-name>/guide.html`
+## Exact Formula
 
----
+1. **Remaining %** = `100 − (Department % + Company %)`
+2. **Factor** = `Remaining % ÷ 100`
+3. **Auto Sale Price** = `Lending Price ÷ Factor`
+4. **Lending Basic** = `Lending Price ÷ 1.18`
+5. **Sale Basic** = `Sale Price ÷ 1.18`
+6. **Total Margin** = `Sale Basic − Lending Basic`
+7. **Department Share** = `Sale Basic × (Department % ÷ 100)`
+8. **Company Share** = `Sale Basic × (Company % ÷ 100)`
+9. **FINALLY** = `Total Margin − Department Share − Company Share`
 
-## Automatic Deployment (Zero Manual Steps After Setup)
+## GitHub Pages Upload (Root Ready)
 
-This repository includes **`.github/workflows/deploy-pages.yml`**.
-Whenever you edit any file inside `public/` (either directly on GitHub.com or by running `Auto_Push_To_GitHub.bat` from your PC), **GitHub Actions automatically deploys the updated website to GitHub Pages within 30–60 seconds**—100% free, with zero API keys or secrets required.
-
----
-
-## Folder Structure
-
-```text
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml    # Automatic GitHub Pages deployment on every commit
-├── public/
-│   ├── index.html              # Official MarginPro Website (Landing Page + Shareable Link)
-│   ├── app.html                # Full MarginPro Calculator Web App (Desktop + Mobile APK View)
-│   ├── guide.html              # Online User Guide Webpage
-│   ├── manifest.json           # Web App / Mobile APK Manifest
-│   └── .nojekyll               # Fast static hosting flag
-├── firebase.json               # Optional Firebase Hosting config (points to public/)
-├── Auto_Push_To_GitHub.bat     # Optional 1-click Windows script to push local edits to GitHub
-├── README.md                   # Project documentation
-└── USER_GUIDE.md               # End-user manual
-```
+All files in this package sit directly in the repository root so **Settings → Pages → Deploy from a branch (`main` / `root`)** works immediately and auto-updates on every commit.
 
 ---
 
-## One-Time Setup on GitHub Pages (2 Minutes)
-
-1. Create a new **Public** repository on GitHub (e.g., `marginpro`).
-2. Upload all files and folders from this package (`public/`, `.github/`, `firebase.json`, `README.md`, `USER_GUIDE.md`, `Auto_Push_To_GitHub.bat`) to the `main` branch.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment → Source**, select **GitHub Actions**.
-5. Done! Your website goes live automatically, and every future change auto-deploys.
-
----
-
-**MarginPro v1.2.0** — Created by **IM Creative**
+**MarginPro v1.3.0** — Created by **IM Creative**
 &copy; 2026 IM Creative. All rights reserved.
