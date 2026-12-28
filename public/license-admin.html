@@ -1,0 +1,1636 @@
+<!--
+  PROPRIETARY & CONFIDENTIAL — Copyright (c) 2026 IM Creative, New Delhi, India.
+  All Rights Reserved. Unauthorized copying, reverse engineering, modification,
+  or redistribution is strictly prohibited under the Indian Copyright Act, 1957
+  and Information Technology Act, 2000. Legal Terms: /legal.html
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IM Creative — License Key Manager (Admin)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --canvas: #35355a;
+      --canvas-dark: #282846;
+      --card: #ffffff;
+      --ink: #313050;
+      --muted: #646982;
+      --blue: #4a90f2;
+      --blue-dark: #2563eb;
+      --blue-soft: #ebf4ff;
+      --amber: #f9a826;
+      --amber-soft: #fff7e6;
+      --green: #10b981;
+      --green-dark: #059669;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --border: #e6ebf5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bg-decor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-gear { position: absolute; opacity: 0.08; fill: #8ec5ff; }
+    .bg-gear.g1 { width: 220px; top: -50px; left: -50px; animation: spinSlow 28s linear infinite; }
+    .bg-gear.g2 { width: 170px; top: 38%; right: -45px; fill: #fbbf24; animation: spinRev 24s linear infinite; }
+    .bg-gear.g3 { width: 200px; bottom: -60px; left: 12%; animation: spinSlow 34s linear infinite; }
+
+    .page-wrap { position: relative; z-index: 1; width: 100%; max-width: 1220px; margin: 0 auto; padding: 20px 18px 42px; flex: 1; }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev  { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes floatY   { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes floatAlt { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(7px); } }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes arrowBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    @keyframes domainFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes subtleGlow {
+      0%, 100% { box-shadow: 0 5px 0 #c1d8fa, 0 10px 20px rgba(37, 99, 235, 0.16), inset 0 2px 2px rgba(255, 255, 255, 0.95); }
+      50% { box-shadow: 0 5px 0 #b2cef8, 0 12px 26px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.95); }
+    }
+
+    .reveal { animation: fadeUp 0.55s ease both; }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    /* Unified Floating White Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 34px rgba(17, 17, 40, 0.28);
+      margin-bottom: 22px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); transition: transform 0.25s ease; }
+    .brand:hover { transform: translateX(3px); }
+    .brand img { height: 46px; width: auto; object-fit: contain; display: block; }
+    .logo-fallback {
+      display: none; width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--ink));
+      color: #fff; font-weight: 800; font-size: 15px; align-items: center; justify-content: center;
+    }
+    .brand-title strong { display: block; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .brand-title span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+    /* Admin-Only Smart Menu Bar (Unified Across All 4 Pages) */
+    .admin-smart-bar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(235, 244, 255, 0.94));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(147, 197, 253, 0.85);
+      border-radius: 16px;
+      padding: 10px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(17, 17, 40, 0.24);
+      animation: fadeUp 0.4s ease both;
+    }
+    .admin-tag-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .admin-badge {
+      background: linear-gradient(135deg, #2563eb, #1e1e38);
+      color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 10px;
+      border-radius: 999px; letter-spacing: 0.5px; text-transform: uppercase;
+    }
+    .smart-nav-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .smart-pill {
+      position: relative; overflow: hidden; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+      color: var(--ink); background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #d7e4fb;
+      box-shadow: 0 3px 0 #c5d9fa, inset 0 1px 1px rgba(255,255,255,0.95);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+      cursor: pointer; font-family: inherit;
+    }
+    .smart-pill:hover {
+      transform: translateY(-2px); background: var(--blue-soft); color: var(--blue-dark);
+      box-shadow: 0 5px 0 #b0ccf9, 0 8px 16px rgba(37, 99, 235, 0.18);
+    }
+    .smart-pill:active { transform: translateY(1px); box-shadow: 0 1px 0 #b0ccf9; }
+    .smart-pill.active {
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.98));
+      color: #ffffff; border-color: rgba(191, 219, 254, 0.8);
+      box-shadow: 0 3px 0 #1d4ed8, 0 8px 16px rgba(37, 99, 235, 0.28);
+    }
+    .smart-pill.logout-pill {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.92), rgba(220, 38, 38, 0.96));
+      color: #ffffff; border-color: rgba(254, 202, 202, 0.7);
+      box-shadow: 0 3px 0 #991b1b;
+    }
+    .smart-pill.logout-pill:hover { background: linear-gradient(180deg, #f87171, #dc2626); color: #fff; }
+
+    /* Unified Pure White Cards */
+    .white-card {
+      background: var(--card); border-radius: 22px; padding: 26px;
+      box-shadow: 0 18px 40px rgba(17, 17, 40, 0.28); position: relative; overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      margin-bottom: 22px;
+    }
+    .white-card:hover { box-shadow: 0 22px 46px rgba(17, 17, 40, 0.34); }
+
+    /* Unified 3D Blur Glass Buttons */
+    .g-btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 18px; border-radius: 12px; font-family: inherit; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; text-decoration: none; border: 1.5px solid transparent;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      white-space: nowrap;
+    }
+    .g-btn::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.02)); pointer-events: none;
+    }
+    .g-btn::before {
+      content: ''; position: absolute; top: 0; left: -80%; width: 52%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: skewX(-22deg); transition: left 0.55s ease; pointer-events: none; z-index: 2;
+    }
+    .g-btn:hover::before { left: 135%; }
+    .g-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+    .g-btn:active { transform: translateY(2px); }
+    .g-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .g-btn-green {
+      background: linear-gradient(180deg, rgba(20, 198, 138, 0.92), rgba(5, 146, 102, 0.96));
+      color: #fff; border-color: rgba(167, 243, 208, 0.72); text-shadow: 0 1px 2px rgba(0, 56, 38, 0.4);
+      box-shadow: 0 5px 0 #047857, 0 10px 20px rgba(16, 185, 129, 0.28), inset 0 2px 2px rgba(255,255,255,0.45);
+    }
+    .g-btn-green:active { box-shadow: 0 2px 0 #047857; }
+
+    .g-btn-blue {
+      background: linear-gradient(180deg, rgba(74, 144, 242, 0.94), rgba(37, 99, 235, 0.97));
+      color: #fff; border-color: rgba(191, 219, 254, 0.75); text-shadow: 0 1px 2px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 4px 0 #1d4ed8, 0 8px 16px rgba(37, 99, 235, 0.24), inset 0 2px 2px rgba(255,255,255,0.42);
+    }
+    .g-btn-blue:active { box-shadow: 0 1px 0 #1d4ed8; }
+
+    .g-btn-amber {
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.94), rgba(217, 119, 6, 0.96));
+      color: #fff; border-color: rgba(254, 240, 138, 0.75); text-shadow: 0 1px 2px rgba(120, 53, 15, 0.4);
+      box-shadow: 0 4px 0 #92400e, 0 8px 16px rgba(217, 119, 6, 0.24), inset 0 2px 2px rgba(255,255,255,0.42);
+    }
+    .g-btn-amber:active { box-shadow: 0 1px 0 #92400e; }
+
+    .g-btn-red {
+      background: linear-gradient(180deg, rgba(248, 113, 113, 0.94), rgba(220, 38, 38, 0.96));
+      color: #fff; border-color: rgba(254, 202, 202, 0.75); text-shadow: 0 1px 2px rgba(127, 29, 29, 0.4);
+      box-shadow: 0 4px 0 #991b1b, 0 8px 16px rgba(220, 38, 38, 0.24), inset 0 2px 2px rgba(255,255,255,0.42);
+    }
+    .g-btn-red:active { box-shadow: 0 1px 0 #991b1b; }
+
+    .g-btn-soft {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(226, 239, 255, 0.88));
+      color: #1e3a8a; border-color: rgba(147, 197, 253, 0.85);
+      box-shadow: 0 4px 0 #b8d2fa, 0 6px 14px rgba(37, 99, 235, 0.12), inset 0 1.5px 1px rgba(255,255,255,0.95);
+    }
+    .g-btn-soft:active { box-shadow: 0 1px 0 #b8d2fa; }
+
+    .g-btn-sm { padding: 6px 11px; font-size: 11.8px; border-radius: 9px; }
+
+    /* Unified Footer */
+    footer { background: var(--canvas-dark); color: #cbd5f0; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 20px 18px; position: relative; z-index: 1; margin-top: auto; }
+    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: #93c5fd; text-decoration: none; }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+
+    /* Toast Notification */
+    .toast-box {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: #1e1e38; color: #fff; padding: 13px 18px; border-radius: 14px;
+      border: 1.5px solid #f9a826; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      font-size: 13px; max-width: 380px; display: none; animation: fadeUp 0.25s ease both;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Centered Admin Login Card */
+    .login-shell { max-width: 440px; margin: 54px auto; }
+    .login-head { text-align: center; margin-bottom: 20px; }
+    .login-head img { height: 54px; margin-bottom: 10px; }
+    .login-head h1 { font-size: 22px; font-weight: 800; color: var(--ink); }
+    .login-head p { font-size: 13px; color: var(--muted); }
+
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 13px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: #f8faff; color: var(--ink); font-family: inherit; font-size: 13.3px;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus, .field select:focus {
+      outline: none; border-color: var(--blue); background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(74, 144, 242, 0.16);
+    }
+    .err-msg { color: var(--red-dark); font-size: 12.5px; font-weight: 600; margin-top: 8px; text-align: center; min-height: 18px; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 22px; }
+    .stat-card {
+      background: var(--card); border-radius: 18px; padding: 18px 18px;
+      box-shadow: 0 12px 28px rgba(17, 17, 40, 0.24); border-bottom: 4px solid var(--blue);
+      transition: transform 0.22s ease;
+    }
+    .stat-card:hover { transform: translateY(-4px); }
+    .stat-card small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .stat-card strong { display: block; font-size: 28px; font-weight: 800; color: var(--ink); line-height: 1.2; margin-top: 4px; }
+    .st-green { border-color: var(--green); } .st-green strong { color: var(--green-dark); }
+    .st-amber { border-color: var(--amber); } .st-amber strong { color: #b45309; }
+    .st-blue { border-color: var(--blue); } .st-blue strong { color: var(--blue-dark); }
+    .st-red { border-color: var(--red); } .st-red strong { color: var(--red-dark); }
+
+    .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .card-title-row h2 { font-size: 19px; font-weight: 800; color: var(--ink); }
+    .card-title-row p { font-size: 12.5px; color: var(--muted); }
+
+    /* Client Registration Form Grid */
+    .reg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+    .reg-grid-2 { display: grid; grid-template-columns: 1.1fr 1.6fr auto; gap: 14px; align-items: end; }
+
+    .new-key-banner {
+      display: none; margin-top: 16px; background: #ecfdf5; border: 1.5px solid #86efac;
+      border-radius: 14px; padding: 14px 16px; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .new-key-banner.show { display: flex; }
+
+    /* Search & Filter Toolbar */
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .toolbar input, .toolbar select {
+      padding: 9px 13px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: #f8faff; font-family: inherit; font-size: 13px; color: var(--ink);
+    }
+    .toolbar input { min-width: 260px; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border: 1.5px solid var(--border); border-radius: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #f8faff; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 800; white-space: nowrap; }
+    tr:hover td { background: #fafcff; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Anti-Disclosure Masked Key Pill + Eye Toggle */
+    .key-cell { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .key-pill {
+      font-family: Consolas, monospace; font-size: 12.5px; font-weight: 700;
+      background: #eef4ff; color: var(--ink); border: 1px solid #cfe3ff;
+      padding: 5px 10px; border-radius: 9px; letter-spacing: 0.4px;
+      user-select: none; -webkit-user-select: none;
+    }
+    .key-pill.revealed {
+      background: #fff7e6; border-color: #f9a826; color: #92400e;
+      user-select: text; -webkit-user-select: text;
+    }
+    .eye-btn {
+      width: 31px; height: 31px; border-radius: 9px; border: 1.5px solid #cfe3ff;
+      background: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 2px 0 #c5d9fa;
+    }
+    .eye-btn:hover { background: var(--blue-soft); border-color: var(--blue); transform: translateY(-1px); }
+    .eye-btn.active { background: #fef3c7; border-color: #f9a826; }
+
+    .client-meta strong { display: block; font-size: 13.2px; color: var(--ink); }
+    .client-sub { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+    .gst-tag { display: inline-block; background: #f1f5f9; color: #334155; font-family: Consolas, monospace; font-size: 10.8px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-top: 2px; }
+
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.3px; white-space: nowrap; }
+    .b-active { background: #dcfce7; color: #166534; }
+    .b-ready  { background: #dbeafe; color: #1e40af; }
+    .b-exp    { background: #fef3c7; color: #92400e; }
+    .b-block  { background: #fee2e2; color: #991b1b; }
+    .plan-chip { display: inline-block; margin-top: 4px; background: var(--blue-soft); color: var(--blue-dark); border: 1px solid #cfe3ff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 7px; white-space: nowrap; }
+    .sub-date { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
+
+    .act-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 195px; }
+    .sec-banner {
+      background: #fff7e6; border: 1px solid #fde0a3; color: #854d0e;
+      border-radius: 12px; padding: 9px 14px; font-size: 12px; margin-bottom: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+      .reg-grid { grid-template-columns: repeat(2, 1fr); }
+      .reg-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .reg-grid { grid-template-columns: 1fr; }
+      .toolbar input { min-width: 100%; }
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(17, 17, 40, 0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 18px; z-index: 999;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 22px; padding: 24px; max-width: 600px; width: 100%;
+      max-height: 88vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      animation: fadeUp 0.25s ease both;
+    }
+    .off-code-box {
+      background: #ecfdf5; border: 1.5px solid #86efac; border-radius: 13px; padding: 14px;
+      margin-top: 14px; display: none;
+    }
+    .off-code-box.show { display: block; }
+    .off-code-val {
+      font-family: Consolas, monospace; font-size: 13px; font-weight: 800; color: #065f46;
+      background: #fff; border: 1px solid #a7f3d0; padding: 9px 12px; border-radius: 9px;
+      word-break: break-all; margin: 8px 0;
+    }
+
+    .seat-box { min-width: 175px; }
+    .seat-line { font-size: 12px; font-weight: 800; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .seat-rem { font-size: 10.8px; font-weight: 700; color: #059669; }
+    .seat-rem.full { color: #dc2626; }
+    .seat-bar-bg { width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 5px 0 6px; }
+    .seat-bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #3b82f6); border-radius: 999px; transition: width 0.3s ease; }
+    .seat-bar-fill.full { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .pc-type-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #ebf4ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .pc-type-tag.asm { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .modal-card.wide { max-width: 860px; }
+    .bound-tbl { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+    .bound-tbl th, .bound-tbl td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    .bound-tbl th { background: #f8faff; color: var(--muted); font-size: 10.5px; text-transform: uppercase; font-weight: 800; }
+    .limit-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #f8faff; border: 1.5px solid #d7e4fb; border-radius: 12px; padding: 10px 13px; margin-bottom: 14px; }
+    .limit-bar input { width: 92px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-family: inherit; font-weight: 700; font-size: 13px; }
+    .reg-grid-3 { display: grid; grid-template-columns: 1fr 1.1fr 1.2fr 1.2fr; gap: 14px; align-items: end; }
+    @media (max-width: 1024px) { .reg-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .reg-grid-3 { grid-template-columns: 1fr; } }
+  
+    body.theme-dark {
+      --canvas: #16182c;
+      --canvas-dark: #0f1120;
+      --card: #1e223a;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --blue-soft: rgba(59, 130, 246, 0.2);
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --border: rgba(148, 163, 184, 0.24);
+    }
+    body.theme-dark .navbar { background: rgba(30, 34, 58, 0.96); }
+    body.theme-dark .spec-box, body.theme-dark .mini-step, body.theme-dark .contact-tile,
+    body.theme-dark .sha-bar, body.theme-dark .smart-tip, body.theme-dark .field input,
+    body.theme-dark .field select, body.theme-dark .toolbar input, body.theme-dark .toolbar select,
+    body.theme-dark th, body.theme-dark .modal-card, body.theme-dark .limit-bar {
+      background: #252a47; color: #f1f5f9; border-color: rgba(148, 163, 184, 0.25);
+    }
+    body.theme-dark .smart-pill, body.theme-dark .g-btn-soft { background: #252a47; color: #e2e8f0; border-color: rgba(148,163,184,0.3); }
+    body.theme-dark .admin-smart-bar { background: rgba(30, 34, 58, 0.96); border-color: rgba(96, 165, 250, 0.5); }
+    body.theme-dark tr:hover td { background: rgba(59, 130, 246, 0.08); }
+    .imc-switch-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .imc-drop-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--blue-soft); color: var(--ink); font-size: 11.5px; font-weight: 700;
+    }
+    .imc-drop-pill select {
+      border: none; background: transparent; color: inherit; font-family: inherit;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; outline: none;
+    }
+    .imc-drop-pill select option { background: #272745; color: #ffffff; }
+    body.theme-dark .field input:focus, body.theme-dark .field select:focus { background: #2d3459; color: #ffffff; border-color: #60a5fa; }
+    body.theme-dark .field select option, body.theme-dark .toolbar select option { background: #1e223a; color: #f1f5f9; }
+    body.theme-light .imc-drop-pill select option { background: #ffffff; color: #272745; }
+    body.theme-dark .key-pill { background: #252c4d; color: #e2e8f0; border-color: rgba(147,197,253,0.4); }
+    body.theme-dark .key-pill.revealed { background: rgba(245, 158, 11, 0.22); color: #fde68a; border-color: #f59e0b; }
+    body.theme-dark .eye-btn { background: #252c4d; color: #f1f5f9; border-color: rgba(147,197,253,0.4); box-shadow: none; }
+    body.theme-dark .gst-tag { background: #2d3459; color: #e2e8f0; }
+    body.theme-dark .sec-banner { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    body.theme-dark .new-key-banner, body.theme-dark .off-code-box { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+    body.theme-dark .new-key-banner strong, body.theme-dark .off-code-box strong { color: #6ee7b7 !important; }
+    body.theme-dark .off-code-val, body.theme-dark #lastCreatedMasked { background: #16182c !important; color: #6ee7b7 !important; border-color: rgba(52,211,153,0.4); }
+    body.theme-dark .seat-bar-bg { background: #334155; }
+    body.theme-dark .plan-chip { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border-color: rgba(96, 165, 250, 0.45); }
+    body.theme-dark .bound-tbl th { background: #252a47; color: #cbd5e1; }
+    body.theme-dark .client-sub { color: #cbd5e1 !important; }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 44px !important; }
+    .pw-eye-btn {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--glass-sub, #f1f5f9); color: var(--ink);
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 15px; line-height: 1; transition: background 0.15s, border-color 0.15s;
+    }
+    .pw-eye-btn:hover { border-color: var(--blue); }
+    body.theme-dark .pw-eye-btn { background: #1e2440; color: #f1f5f9; border-color: rgba(148,163,184,0.35); }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-gear g1" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+    <svg class="bg-gear g2" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+    <svg class="bg-gear g3" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+  </div>
+
+  <div class="page-wrap">
+
+    <!-- ADMIN LOGIN VIEW -->
+    <div id="loginView" class="white-card login-shell reveal">
+      <div class="login-head">
+        <img src="IMC%20Logo%20200.png" alt="IM Creative" onerror="this.style.display='none'" />
+        <h1>License Key Manager</h1>
+        <p>IM Creative Admin Login Required</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label for="admEmail">Admin Email</label>
+          <input id="admEmail" type="email" required placeholder="Enter Admin Email" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="admPass">Password</label>
+          <div class="pw-wrap"><input id="admPass" type="password" required placeholder="Enter Admin Password" autocomplete="current-password" /><button type="button" class="pw-eye-btn" onclick="toggleAdminPassEye('admPass', this)" title="Show Password" aria-label="Show Password">&#128065;</button></div>
+        </div>
+        <button id="loginBtn" type="submit" class="g-btn g-btn-green" style="width:100%;padding:12px;">&#128274; Sign In to License Manager</button>
+        <div id="loginErr" class="err-msg"></div>
+      </form>
+      <div style="text-align:center;margin-top:14px;">
+        <a href="/" style="font-size:12.5px;color:var(--blue-dark);text-decoration:none;font-weight:600;">&larr; Back to Main Landing Page</a>
+      </div>
+    </div>
+
+    <!-- ADMIN PORTAL VIEW -->
+    <div id="adminView" class="hidden">
+      <div id="adminSmartBarSlot"></div>
+
+      <header class="navbar reveal">
+        <a class="brand" href="/">
+          <img src="IMC%20Logo%20200.png" alt="IM Creative Logo"
+               onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';" />
+          <div id="logoFallback" class="logo-fallback">IMC</div>
+          <div class="brand-title">
+            <strong>IM Creative — License Key Manager</strong>
+            <span>Client Registration, Masked Security &amp; Activation-Based Expiry</span>
+          </div>
+        </a>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="g-btn g-btn-amber g-btn-sm" onclick="openOfflineModal('')">&#128273; Offline Code Generator</button>
+          <a href="/dashboard.html" class="g-btn g-btn-soft g-btn-sm">&#128187; PC Dashboard</a>
+          <a href="/mobile-admin.html" class="g-btn g-btn-soft g-btn-sm">&#128241; Mobile &amp; iPhone Admin</a>
+          <a href="/tickets-admin.html" class="g-btn g-btn-soft g-btn-sm">&#127915; Support Tickets</a>
+          <a href="/" class="g-btn g-btn-soft g-btn-sm">&#127968; Main Site</a>
+          <span class="imc-switch-group">
+            <span class="imc-drop-pill">&#127765;<select id="imcThemeSel" onchange="imcSwitchTheme(this.value)"><option value="light">Light Glass</option><option value="dark">Dark Slate</option></select></span>
+            <span class="imc-drop-pill">&#127760;<select id="imcLangSel" onchange="imcSwitchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option></select></span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats-grid reveal delay-1">
+        <div class="stat-card"><small>Total Keys</small><strong id="stTotal">0</strong></div>
+        <div class="stat-card st-green"><small>Active Keys</small><strong id="stActive">0</strong></div>
+        <div class="stat-card st-blue"><small>Not Activated Yet</small><strong id="stPending">0</strong></div>
+        <div class="stat-card st-amber"><small>Active PC Seats</small><strong id="stLocked">0</strong></div>
+        <div class="stat-card st-red"><small>Blocked / Expired</small><strong id="stBlocked">0</strong></div>
+      </section>
+
+      <!-- Create New Key Form (Full Client Invoice Details) -->
+      <section class="white-card reveal delay-1">
+        <div class="card-title-row">
+          <div>
+            <h2>Nayi License Key Banayein (Client Registration)</h2>
+            <p>Key ki Expiry tabhi shuru hogi jab client kisi PC me pehli baar software activate karega. Generated Date hamesha record rahegi.</p>
+          </div>
+        </div>
+
+        <form id="createKeyForm" onsubmit="createNewLicense(event)">
+          <div class="reg-grid">
+            <div class="field">
+              <label for="fName">Client / Technician Name *</label>
+              <input id="fName" type="text" required placeholder="e.g. Rahul Sharma" />
+            </div>
+            <div class="field">
+              <label for="fContact">Contact / WhatsApp No. *</label>
+              <input id="fContact" type="tel" required placeholder="e.g. +91-9818203400" />
+            </div>
+            <div class="field">
+              <label for="fEmail">Client Email</label>
+              <input id="fEmail" type="email" placeholder="e.g. rahul@company.com" />
+            </div>
+            <div class="field">
+              <label for="fCompany">Company Name</label>
+              <input id="fCompany" type="text" placeholder="e.g. Sharma Enterprises Pvt Ltd" />
+            </div>
+          </div>
+
+          <div class="reg-grid-3">
+            <div class="field">
+              <label for="fGst">GST No. (GSTIN — Optional)</label>
+              <input id="fGst" type="text" placeholder="e.g. 07AAAAA0000A1Z5" style="text-transform:uppercase;" maxlength="15" />
+            </div>
+            <div class="field">
+              <label for="fMaxPcs">PC Limit (Single / Multi-PC Key) *</label>
+              <select id="fMaxPcs" onchange="toggleCustomPcInput()">
+                <option value="1" selected>1 PC (Single PC Lock)</option>
+                <option value="5">5 PCs (Small Office)</option>
+                <option value="10">10 PCs (Team Pack)</option>
+                <option value="20">20 PCs (Business Pack)</option>
+                <option value="50">50 PCs (Corporate Pack)</option>
+                <option value="100">100 PCs (Enterprise Pack)</option>
+                <option value="custom">Custom PC Count...</option>
+              </select>
+              <input id="fCustomPcs" type="number" min="1" max="5000" placeholder="Enter PC count (e.g. 15)" style="display:none;margin-top:6px;" />
+            </div>
+            <div class="field">
+              <label for="fValidity">Validity Plan (Starts on 1st PC Activation) *</label>
+              <select id="fValidity">
+                <option value="1">1 Day (Trial / Single Visit)</option>
+                <option value="7">7 Days (1 Week)</option>
+                <option value="15">15 Days (Half Month)</option>
+                <option value="30" selected>30 Days (1 Month)</option>
+                <option value="90">90 Days (3 Months)</option>
+                <option value="180">180 Days (6 Months)</option>
+                <option value="365">365 Days (1 Year)</option>
+                <option value="730">730 Days (2 Years)</option>
+                <option value="0">Lifetime (No Expiry)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fNote">Invoice / Billing Note (Optional)</label>
+              <input id="fNote" type="text" placeholder="e.g. Paid Rs 1000 / UPI / Office AMC" />
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px;">
+            <button id="genBtn" type="submit" class="g-btn g-btn-green">+ Generate New License Key</button>
+            <span style="font-size:12px;color:var(--muted);">&#128274; Screen safety ke liye nayi key masked dikhegi — <strong>Copy Key</strong> se seedha copy kar sakte hain.</span>
+          </div>
+        </form>
+
+        <div id="newKeyBanner" class="new-key-banner">
+          <div>
+            <strong style="color:#065f46;font-size:14px;">&#9989; Nayi License Key Ban Gayi Hai!</strong>
+            <div style="font-size:12.5px;color:#047857;margin-top:2px;">
+              Masked Key: <code id="lastCreatedMasked" style="font-weight:800;background:#fff;padding:2px 8px;border-radius:6px;"></code>
+              &nbsp;&bull;&nbsp; <span id="lastCreatedPlan"></span>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="g-btn g-btn-blue g-btn-sm" onclick="copyLastCreatedKey()">&#128203; Copy License Key</button>
+            <button type="button" class="g-btn g-btn-soft g-btn-sm" onclick="copyLastCreatedInvoice()">&#129534; Copy Invoice Details</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- All License Keys Table -->
+      <section class="white-card reveal delay-2">
+        <div class="card-title-row">
+          <div>
+            <h2>Sabhi License Keys</h2>
+            <p>Har key par Eye icon se 12 second ke liye view karein, ya bina dikhaye seedha Copy Key / Copy Invoice karein.</p>
+          </div>
+          <div class="toolbar">
+            <input id="searchInput" type="text" placeholder="Client, Company, GST, Phone, PC search karein..." oninput="renderTable()" />
+            <select id="statusFilter" onchange="renderTable()">
+              <option value="ALL">All Status</option>
+              <option value="READY">Not Activated Yet</option>
+              <option value="ACTIVE">Active (Activated)</option>
+              <option value="EXPIRED">Expired</option>
+              <option value="BLOCKED">Blocked</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sec-banner">
+          &#128737; <strong>Anti-Leak Screen Protection Active:</strong> Sabhi license keys by-default masked (<code>IMC-XXXX-****-****</code>) rehti hain. Page save, copy ya screenshot lene par bhi poori key disclose nahi hoti.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>License Key (Masked)</th>
+                <th>Client &amp; Billing Details</th>
+                <th>Generated Date</th>
+                <th>Validity &amp; Expiry</th>
+                <th>Status</th>
+                <th>Active / Remaining PCs</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="keysTbody">
+              <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:26px;">Loading license keys...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+
+
+
+  <!-- MANAGE MULTI-PC BOUND DEVICES MODAL -->
+  <div id="managePcsModal" class="modal-bg">
+    <div class="modal-card wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+        <div>
+          <h2 id="mpTitle" style="font-size:19px;font-weight:800;color:var(--ink);">&#128187; Activated PCs &amp; Seat Manager</h2>
+          <p id="mpSub" style="font-size:12.4px;color:var(--muted);"></p>
+        </div>
+        <button type="button" class="g-btn g-btn-soft g-btn-sm" onclick="closeManagePcsModal()">Close &times;</button>
+      </div>
+
+      <div class="limit-bar">
+        <strong style="font-size:12.5px;color:var(--ink);">PC Seat Limit:</strong>
+        <input id="mpLimitInput" type="number" min="1" max="5000" value="1" />
+        <button type="button" class="g-btn g-btn-blue g-btn-sm" onclick="saveUpdatedPcLimit()">Update PC Limit</button>
+        <span id="mpCountPill" class="badge b-active" style="margin-left:auto;">0 / 1 Active</span>
+        <button type="button" class="g-btn g-btn-amber g-btn-sm" onclick="unlockAllPcsInModal()">Unlock All PCs</button>
+      </div>
+
+      <div class="table-wrap" style="max-height:360px;">
+        <table class="bound-tbl">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>PC Name &amp; Type</th>
+              <th>Make / Model</th>
+              <th>Anchor 1 (Serial / Board)</th>
+              <th>Anchor 2 (Onboard MAC)</th>
+              <th>Activated / Last Used</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="mpTbody">
+            <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- OFFLINE ACTIVATION CODE GENERATOR MODAL (FOR NO-INTERNET / MISSING-DRIVER PCs) -->
+  <div id="offlineModal" class="modal-bg">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+        <h2 style="font-size:19px;font-weight:800;color:var(--ink);">&#128273; Offline Activation Code Generator</h2>
+        <button type="button" class="g-btn g-btn-soft g-btn-sm" onclick="closeOfflineModal()">Close &times;</button>
+      </div>
+      <p style="font-size:12.8px;color:var(--muted);margin-bottom:14px;">
+        Agar client PC me internet ya Wi-Fi driver nahi hai, toh unka <strong>PC ID</strong> yahan dalein. Yeh code sirf usi PC par bina internet ke software unlock karega aur net aate hi report apne aap Dashboard par sync ho jayegi.
+      </p>
+      <form onsubmit="generateOfflineActivationCode(event)">
+        <input id="offRowId" type="hidden" value="" />
+        <div class="field">
+          <label for="offClientName">Client Name (for new offline key if not selected from table)</label>
+          <input id="offClientName" type="text" placeholder="e.g. Offline Client - Delhi" />
+        </div>
+        <div class="field">
+          <label for="offPcId">Client PC ID (Exact from Activation Wizard) *</label>
+          <input id="offPcId" type="text" required placeholder="e.g. PC-B22E9B8C00C91AAE" style="font-family:Consolas,monospace;text-transform:uppercase;" />
+        </div>
+        <div class="field">
+          <label for="offValidity">Validity Plan *</label>
+          <select id="offValidity">
+            <option value="1">1 Day</option>
+            <option value="7">7 Days (1 Week)</option>
+            <option value="15">15 Days</option>
+            <option value="30" selected>30 Days (1 Month)</option>
+            <option value="90">90 Days (3 Months)</option>
+            <option value="180">180 Days (6 Months)</option>
+            <option value="365">365 Days (1 Year)</option>
+            <option value="0">Lifetime (No Expiry)</option>
+          </select>
+        </div>
+        <button id="btnGenOff" type="submit" class="g-btn g-btn-green" style="width:100%;">Generate Signed Offline Activation Code</button>
+      </form>
+
+      <div id="offCodeResult" class="off-code-box">
+        <strong style="color:#065f46;font-size:13.5px;">&#9989; Signed Offline Activation Code Ready!</strong>
+        <div id="offCodeMeta" style="font-size:12px;color:#047857;margin-top:3px;"></div>
+        <div id="offCodeVal" class="off-code-val"></div>
+        <button type="button" class="g-btn g-btn-blue g-btn-sm" onclick="copyGeneratedOfflineCode()">&#128203; Copy Offline Code (WhatsApp / Call par bhejein)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 <strong>IM Creative</strong>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://www.imcreative.co.in/" target="_blank" rel="noopener">www.imcreative.co.in</a>
+        <span>|</span>
+        <a href="tel:+919315844017">Support: +91-9315844017</a>
+        <span>|</span>
+        <a href="/legal.html" target="_blank" rel="noopener">Legal &amp; Privacy Policy</a>
+        <span>|</span>
+        <span style="color:#94a3b8;font-weight:700;">v8.7.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script src="/__/firebase/10.12.2/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.12.2/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.12.2/firebase-database-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script>
+
+    const ADMIN_HASH = 'ac86425205388c0d65113a16c20d8924f626e01241c9013bf3ecf6a6300172f9';
+    async function isAuthorizedAdmin(email) {
+      try {
+        if (!email) return false;
+        const enc = new TextEncoder().encode(String(email).trim().toLowerCase());
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return hex === ADMIN_HASH;
+      } catch (e) {
+        return false;
+      }
+    }
+    const RTDB_URL = 'https://ultra-pc-diagnostic-studio-default-rtdb.asia-southeast1.firebasedatabase.app';
+
+    function getRtdb() {
+      try { return firebase.app().database(RTDB_URL); } catch (e) { return firebase.database(); }
+    }
+
+    function mountAdminSmartBar(userEmail) {
+      const slot = document.getElementById('adminSmartBarSlot');
+      if (!slot || slot.dataset.mounted === '1') return;
+      slot.dataset.mounted = '1';
+      const activePage = 'license';
+      const navItems = [
+        { k: 'home', href: '/', label: '&#127968; Main Landing' },
+        { k: 'service', href: '/service.html', label: '&#128187; Service Studio' },
+        { k: 'dashboard', href: '/dashboard.html', label: '&#128187; PC Dashboard' },
+        { k: 'mobileadmin', href: '/mobile-admin.html', label: '&#128241; Mobile Admin' },
+        { k: 'tickets', href: '/tickets-admin.html', label: '&#127915; Support Tickets' },
+        { k: 'license', href: '/license-admin.html', label: '&#128273; License Manager' }
+      ];
+      const bar = document.createElement('div');
+      bar.className = 'admin-smart-bar';
+      const left = document.createElement('div');
+      left.className = 'admin-tag-wrap';
+      left.innerHTML = '<span class="admin-badge">Admin Smart Menu</span><span>IM Creative Admin</span>';
+      const right = document.createElement('div');
+      right.className = 'smart-nav-pills';
+      navItems.forEach(item => {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'smart-pill' + (item.k === activePage ? ' active' : '');
+        a.innerHTML = item.label;
+        right.appendChild(a);
+      });
+      const btnOut = document.createElement('button');
+      btnOut.type = 'button';
+      btnOut.className = 'smart-pill logout-pill';
+      btnOut.innerHTML = '&#128274; Logout';
+      btnOut.onclick = function() {
+        firebase.auth().signOut().then(() => {
+          if (activePage === 'dashboard' || activePage === 'license') window.location.reload();
+          else window.location.replace('/');
+        });
+      };
+      right.appendChild(btnOut);
+      bar.appendChild(left);
+      bar.appendChild(right);
+      slot.appendChild(bar);
+    }
+
+
+    // Private in-memory key vault: raw keys are NEVER written into DOM attributes when hidden!
+    const secretKeyVault = new Map();
+    const recordVault = new Map();
+    const revealTimers = new Map();
+    let allRowIds = [];
+    let lastCreatedId = '';
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.innerHTML = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3500);
+    }
+
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getTodayIst() {
+      const now = new Date();
+      const ist = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (5.5 * 3600000));
+      const y = ist.getFullYear();
+      const m = String(ist.getMonth() + 1).padStart(2, '0');
+      const d = String(ist.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function maskKey(fullKey) {
+      const parts = String(fullKey || '').split('-');
+      if (parts.length === 4) return parts[0] + '-' + parts[1] + '-****-****';
+      if (fullKey && fullKey.length > 8) return fullKey.slice(0, 8) + '-****-****';
+      return 'IMC-****-****-****';
+    }
+
+    function generateRandomKey() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const seg = () => {
+        let s = '';
+        const arr = new Uint32Array(4);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < 4; i++) s += chars[arr[i] % chars.length];
+        return s;
+      };
+      return 'IMC-' + seg() + '-' + seg() + '-' + seg();
+    }
+
+    function formatValidityLabel(days) {
+      const d = Number(days);
+      if (d === 0) return 'Lifetime';
+      if (d === 1) return '1 Day';
+      if (d === 7) return '7 Days (1 Week)';
+      if (d === 15) return '15 Days';
+      if (d === 30) return '30 Days (1 Month)';
+      if (d === 90) return '90 Days (3 Months)';
+      if (d === 180) return '180 Days (6 Months)';
+      if (d === 365) return '365 Days (1 Year)';
+      if (d === 730) return '730 Days (2 Years)';
+      return d + ' Days';
+    }
+
+    function computeRowStatus(rec) {
+      const today = getTodayIst();
+      if (!rec.active) return 'BLOCKED';
+      const exp = (rec.expiresAt || '').trim();
+      const isPending = (!exp || exp === 'PENDING');
+      if (isPending) return 'READY';
+      if (exp !== 'LIFETIME' && today > exp) return 'EXPIRED';
+      return 'ACTIVE';
+    }
+
+    function getMaxPcs(rec) {
+      const n = parseInt(rec && rec.maxPcs != null ? rec.maxPcs : 1, 10);
+      return (!isNaN(n) && n >= 1) ? n : 1;
+    }
+
+    function getBoundPcEntries(rec) {
+      const list = [];
+      if (rec && rec.boundPcs && typeof rec.boundPcs === 'object') {
+        Object.keys(rec.boundPcs).forEach(slotId => {
+          const item = rec.boundPcs[slotId];
+          if (item && typeof item === 'object') {
+            list.push(Object.assign({ slotId: slotId }, item));
+          }
+        });
+      }
+      if (list.length === 0 && rec && rec.boundPcId) {
+        list.push({
+          slotId: rec.boundPcId,
+          pcId: rec.boundPcId,
+          pcName: rec.boundPcName || 'Locked PC',
+          pcType: 'Legacy',
+          make: '-',
+          model: '-',
+          serialAnchor: '-',
+          macAnchor: '-',
+          activatedAt: rec.activatedAt || '-',
+          lastUsedAt: rec.lastUsedAt || '-',
+          legacyOnly: true
+        });
+      }
+      return list;
+    }
+
+    function toggleCustomPcInput() {
+      const sel = document.getElementById('fMaxPcs').value;
+      const inp = document.getElementById('fCustomPcs');
+      inp.style.display = (sel === 'custom') ? 'block' : 'none';
+      if (sel === 'custom') inp.focus();
+    }
+
+    function buildInvoiceText(rec) {
+      const plan = rec.validityLabel || (rec.validityDays != null ? formatValidityLabel(rec.validityDays) : (rec.expiresAt === 'LIFETIME' ? 'Lifetime' : 'Standard Plan'));
+      const maxPcs = getMaxPcs(rec);
+      const usedPcs = getBoundPcEntries(rec).length;
+      const remPcs = Math.max(0, maxPcs - usedPcs);
+      const genDate = rec.createdAt || rec.createdDate || '-';
+      const expText = (!rec.expiresAt || rec.expiresAt === 'PENDING') ? ('Starts on 1st PC Activation (' + plan + ')') : (rec.expiresAt + ' (' + plan + ')');
+      const lines = [
+        'IM Creative — Client Registration & Billing Details',
+        '--------------------------------------------------',
+        'Client Name   : ' + (rec.clientName || '-'),
+        'Company Name  : ' + (rec.companyName || '-'),
+        'GST No.       : ' + (rec.gstNo || 'Unregistered / N/A'),
+        'Contact No.   : ' + (rec.contact || '-'),
+        'Email         : ' + (rec.email || '-'),
+        'Software Plan : Ultra PC Studio (' + plan + ')',
+        'PC Seat Limit : ' + maxPcs + ' PC(s) [Active: ' + usedPcs + ' | Remaining: ' + remPcs + ']',
+        'Generated On  : ' + genDate,
+        'Validity/Exp  : ' + expText,
+        'Billing Note  : ' + (rec.note || '-')
+      ];
+      return lines.join('\n');
+    }
+
+    document.getElementById('keysTbody').addEventListener('click', function (ev) {
+      const btn = ev.target.closest('button[data-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-act');
+      const id = btn.getAttribute('data-id');
+      if (act === 'eye') toggleKeyVisibility(id);
+      else if (act === 'copyKey') copyKeyById(id);
+      else if (act === 'copyInv') copyInvoiceById(id);
+      else if (act === 'offlineCode') openOfflineModal(id);
+      else if (act === 'block') toggleBlockById(id, false);
+      else if (act === 'unblock') toggleBlockById(id, true);
+      else if (act === 'managePcs') openManagePcsModal(id);
+      else if (act === 'unlock') unlockPcById(id);
+      else if (act === 'del') deleteKeyById(id);
+    });
+
+
+    function toggleAdminPassEye(inputId, btnEl) {
+      var inp = document.getElementById(inputId);
+      if (!inp) return;
+      var show = (inp.type === 'password');
+      inp.type = show ? 'text' : 'password';
+      if (btnEl) {
+        btnEl.innerHTML = show ? '&#128584;' : '&#128065;';
+        btnEl.title = show ? 'Hide Password' : 'Show Password';
+        btnEl.setAttribute('aria-label', show ? 'Hide Password' : 'Show Password');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admEmail').value.trim();
+      const pass = document.getElementById('admPass').value;
+      const errEl = document.getElementById('loginErr');
+      const btn = document.getElementById('loginBtn');
+      errEl.textContent = '';
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        errEl.textContent = 'Firebase Auth load nahi hua. Kripya Ctrl + F5 dabakar page refresh karein.';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      firebase.auth().signInWithEmailAndPassword(email, pass)
+        .then(async cred => {
+          if (!cred.user || !(await isAuthorizedAdmin(cred.user.email))) {
+            firebase.auth().signOut();
+            errEl.textContent = 'Access Denied: Only official IM Creative Admin can login.';
+          }
+        })
+        .catch(err => {
+          errEl.textContent = err.message || 'Login failed. Please check Email & Password.';
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.innerHTML = '&#128274; Sign In to License Manager';
+        });
+    }
+
+    let dbListenerAttached = false;
+    firebase.auth().onAuthStateChanged(async user => {
+      if (user && (await isAuthorizedAdmin(user.email))) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        mountAdminSmartBar(user.email);
+        if (!dbListenerAttached) {
+          dbListenerAttached = true;
+          subscribeLicenses();
+        }
+      } else {
+        if (user) firebase.auth().signOut();
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+      }
+    });
+
+    function subscribeLicenses() {
+      getRtdb().ref('licenses').on('value', snap => {
+        const data = snap.val() || {};
+        secretKeyVault.clear();
+        recordVault.clear();
+        revealTimers.forEach(t => clearTimeout(t));
+        revealTimers.clear();
+        allRowIds = [];
+
+        const entries = Object.keys(data).map(k => ({ key: k, rec: data[k] || {} }));
+        entries.sort((a, b) => {
+          const da = String(a.rec.createdAt || a.rec.createdDate || '');
+          const db = String(b.rec.createdAt || b.rec.createdDate || '');
+          return db.localeCompare(da);
+        });
+
+        entries.forEach((item, idx) => {
+          const rowId = 'row_' + idx + '_' + Math.random().toString(36).slice(2, 7);
+          secretKeyVault.set(rowId, item.key);
+          recordVault.set(rowId, item.rec);
+          allRowIds.push(rowId);
+        });
+
+        updateStats();
+        renderTable();
+      }, err => {
+        document.getElementById('keysTbody').innerHTML =
+          '<tr><td colspan="7" style="text-align:center;color:var(--red-dark);padding:24px;">Database error: ' + escHtml(err.message) + '</td></tr>';
+      });
+    }
+
+    function updateStats() {
+      let total = allRowIds.length, active = 0, pending = 0, locked = 0, blockedOrExp = 0;
+      allRowIds.forEach(id => {
+        const rec = recordVault.get(id);
+        const st = computeRowStatus(rec);
+        if (st === 'ACTIVE') active++;
+        else if (st === 'READY') { active++; pending++; }
+        else blockedOrExp++;
+        locked += getBoundPcEntries(rec).length;
+      });
+      document.getElementById('stTotal').textContent = total;
+      document.getElementById('stActive').textContent = active;
+      document.getElementById('stPending').textContent = pending;
+      document.getElementById('stLocked').textContent = locked;
+      document.getElementById('stBlocked').textContent = blockedOrExp;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('keysTbody');
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const filter = document.getElementById('statusFilter').value;
+
+      const filtered = allRowIds.filter(id => {
+        const rec = recordVault.get(id);
+        const rawKey = secretKeyVault.get(id) || '';
+        const st = computeRowStatus(rec);
+        if (filter !== 'ALL' && st !== filter) return false;
+        if (!q) return true;
+        const hay = [
+          rawKey.slice(0, 8), rec.clientName, rec.contact, rec.email,
+          rec.companyName, rec.gstNo, rec.note, rec.boundPcName, rec.boundPcId,
+          rec.createdAt, rec.validityLabel
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:28px;">Koi license key nahi mili.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach(id => {
+        const rec = recordVault.get(id);
+        const fullKey = secretKeyVault.get(id);
+        const masked = maskKey(fullKey);
+        const st = computeRowStatus(rec);
+
+        const badgeClass = st === 'ACTIVE' ? 'b-active' : (st === 'READY' ? 'b-ready' : (st === 'EXPIRED' ? 'b-exp' : 'b-block'));
+        const badgeText = st === 'READY' ? 'NOT ACTIVATED' : st;
+
+        const genDate = rec.createdAt || rec.createdDate || 'Not Recorded';
+        const planLabel = rec.validityLabel || (rec.validityDays != null ? formatValidityLabel(rec.validityDays) : (rec.expiresAt === 'LIFETIME' ? 'Lifetime' : 'Pre-set Validity'));
+        const isPending = (!rec.expiresAt || rec.expiresAt === 'PENDING');
+
+        let expiryHtml = '';
+        if (isPending) {
+          expiryHtml = '<strong style="color:var(--blue-dark);">Starts on Activation</strong>'
+            + '<span class="plan-chip">' + escHtml(planLabel) + '</span>'
+            + '<span class="sub-date">Not used on any PC yet</span>';
+        } else {
+          expiryHtml = '<strong>' + escHtml(rec.expiresAt) + '</strong>'
+            + '<span class="plan-chip">' + escHtml(planLabel) + '</span>'
+            + (rec.activatedAt ? '<span class="sub-date">Activated: ' + escHtml(rec.activatedAt) + '</span>' : '');
+        }
+
+        let clientBits = [];
+        if (rec.companyName) clientBits.push('&#127970; ' + escHtml(rec.companyName));
+        if (rec.contact) clientBits.push('&#128222; ' + escHtml(rec.contact));
+        if (rec.email) clientBits.push('&#9993; ' + escHtml(rec.email));
+        const gstHtml = rec.gstNo ? '<div><span class="gst-tag">GST: ' + escHtml(rec.gstNo) + '</span></div>' : '';
+        const noteHtml = rec.note ? '<div class="client-sub" style="color:#475569;"><strong>Note:</strong> ' + escHtml(rec.note) + '</div>' : '';
+
+        const maxPcs = getMaxPcs(rec);
+        const boundList = getBoundPcEntries(rec);
+        const usedPcs = boundList.length;
+        const remPcs = Math.max(0, maxPcs - usedPcs);
+        const pct = Math.min(100, Math.round((usedPcs / maxPcs) * 100));
+        const isFull = usedPcs >= maxPcs;
+        let pcDetailSub = '';
+        if (usedPcs === 0) {
+          pcDetailSub = '<span class="sub-date">Abhi kisi PC par nahi chali</span>';
+        } else if (usedPcs === 1) {
+          const p0 = boundList[0];
+          const tCls = (p0.pcType === 'Assembled') ? 'pc-type-tag asm' : 'pc-type-tag';
+          pcDetailSub = '<div style="font-size:11.5px;margin-top:2px;"><strong>' + escHtml(p0.pcName || 'PC') + '</strong> '
+            + (p0.pcType ? '<span class="' + tCls + '">' + escHtml(p0.pcType) + '</span>' : '') + '</div>'
+            + '<span class="sub-date" style="font-family:Consolas,monospace;">' + escHtml(p0.serialAnchor && p0.serialAnchor !== '-' ? p0.serialAnchor : p0.pcId) + '</span>'
+            + (p0.macAnchor && p0.macAnchor !== '-' ? '<span class="sub-date" style="font-family:Consolas,monospace;">MAC: ' + escHtml(p0.macAnchor) + '</span>' : '');
+        } else {
+          const names = boundList.slice(0, 2).map(x => x.pcName || x.pcId).join(', ');
+          pcDetailSub = '<span class="sub-date">' + escHtml(names) + (usedPcs > 2 ? (' +' + (usedPcs - 2) + ' more') : '') + '</span>';
+        }
+        const pcHtml = '<div class="seat-box">'
+          + '<div class="seat-line"><span>' + usedPcs + ' / ' + maxPcs + ' PCs Active</span><span class="seat-rem' + (isFull ? ' full' : '') + '">' + remPcs + ' Bache</span></div>'
+          + '<div class="seat-bar-bg"><div class="seat-bar-fill' + (isFull ? ' full' : '') + '" style="width:' + pct + '%;"></div></div>'
+          + pcDetailSub
+          + '<div style="margin-top:6px;"><button type="button" class="g-btn g-btn-soft g-btn-sm" data-act="managePcs" data-id="' + id + '">&#128187; Manage PCs (' + usedPcs + ')</button></div>'
+          + '</div>';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>'
+            + '<div class="key-cell">'
+              + '<span id="ktxt_' + id + '" class="key-pill">' + escHtml(masked) + '</span>'
+              + '<button type="button" id="keye_' + id + '" class="eye-btn" title="View / Hide Key (Auto-hides in 12s)" data-act="eye" data-id="' + id + '">&#128065;</button>'
+            + '</div>'
+          + '</td>'
+          + '<td class="client-meta">'
+            + '<strong>' + escHtml(rec.clientName || 'Unnamed Client') + '</strong>'
+            + (clientBits.length ? '<div class="client-sub">' + clientBits.join(' &bull; ') + '</div>' : '')
+            + gstHtml
+            + noteHtml
+          + '</td>'
+          + '<td style="white-space:nowrap;"><strong>' + escHtml(genDate) + '</strong><span class="sub-date">Purchase / Gen Date</span></td>'
+          + '<td>' + expiryHtml + '</td>'
+          + '<td><span class="badge ' + badgeClass + '">' + badgeText + '</span></td>'
+          + '<td>' + pcHtml + '</td>'
+          + '<td>'
+            + '<div class="act-row">'
+              + '<button type="button" class="g-btn g-btn-blue g-btn-sm" data-act="copyKey" data-id="' + id + '">Copy Key</button>'
+              + '<button type="button" class="g-btn g-btn-soft g-btn-sm" data-act="copyInv" data-id="' + id + '">Copy Invoice</button>'
+              + '<button type="button" class="g-btn g-btn-amber g-btn-sm" data-act="offlineCode" data-id="' + id + '">Offline Code</button>'
+              + (rec.active
+                  ? '<button type="button" class="g-btn g-btn-red g-btn-sm" data-act="block" data-id="' + id + '">Block</button>'
+                  : '<button type="button" class="g-btn g-btn-green g-btn-sm" data-act="unblock" data-id="' + id + '">Unblock</button>')
+              + (usedPcs > 0
+                  ? '<button type="button" class="g-btn g-btn-amber g-btn-sm" data-act="unlock" data-id="' + id + '">' + (maxPcs > 1 ? 'Unlock All' : 'Unlock PC') + '</button>'
+                  : '')
+              + '<button type="button" class="g-btn g-btn-soft g-btn-sm" style="color:var(--red-dark);" data-act="del" data-id="' + id + '">Delete</button>'
+            + '</div>'
+          + '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleKeyVisibility(id) {
+      const txtEl = document.getElementById('ktxt_' + id);
+      const eyeEl = document.getElementById('keye_' + id);
+      const realKey = secretKeyVault.get(id);
+      if (!txtEl || !realKey) return;
+
+      if (txtEl.classList.contains('revealed')) {
+        txtEl.textContent = maskKey(realKey);
+        txtEl.classList.remove('revealed');
+        eyeEl.classList.remove('active');
+        eyeEl.innerHTML = '&#128065;';
+        if (revealTimers.has(id)) { clearTimeout(revealTimers.get(id)); revealTimers.delete(id); }
+      } else {
+        txtEl.textContent = realKey;
+        txtEl.classList.add('revealed');
+        eyeEl.classList.add('active');
+        eyeEl.innerHTML = '&#128584;';
+        if (revealTimers.has(id)) clearTimeout(revealTimers.get(id));
+        const t = setTimeout(() => {
+          const el = document.getElementById('ktxt_' + id);
+          const eb = document.getElementById('keye_' + id);
+          if (el) { el.textContent = maskKey(realKey); el.classList.remove('revealed'); }
+          if (eb) { eb.classList.remove('active'); eb.innerHTML = '&#128065;'; }
+          revealTimers.delete(id);
+        }, 12000);
+        revealTimers.set(id, t);
+      }
+    }
+
+    function copyKeyById(id) {
+      const realKey = secretKeyVault.get(id);
+      if (!realKey) return;
+      navigator.clipboard.writeText(realKey).then(() => {
+        showToast('&#9989; License Key safely copied to clipboard (screen par disclose nahi hui).');
+      });
+    }
+
+    function copyInvoiceById(id) {
+      const rec = recordVault.get(id);
+      if (!rec) return;
+      const text = buildInvoiceText(rec);
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('&#129534; Client &amp; GST Invoice details copied! Ab aap seedha invoice me paste kar sakte hain.');
+      });
+    }
+
+    function copyLastCreatedKey() {
+      if (lastCreatedId) copyKeyById(lastCreatedId);
+    }
+
+    function copyLastCreatedInvoice() {
+      if (lastCreatedId) copyInvoiceById(lastCreatedId);
+    }
+
+    function createNewLicense(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const contact = document.getElementById('fContact').value.trim();
+      const email = document.getElementById('fEmail').value.trim();
+      const companyName = document.getElementById('fCompany').value.trim();
+      const gstNo = document.getElementById('fGst').value.trim().toUpperCase();
+      const maxSel = document.getElementById('fMaxPcs').value;
+      const maxPcs = (maxSel === 'custom')
+        ? Math.max(1, Math.min(5000, parseInt(document.getElementById('fCustomPcs').value || '1', 10) || 1))
+        : (parseInt(maxSel, 10) || 1);
+      const validityDays = parseInt(document.getElementById('fValidity').value, 10);
+      const validityLabel = formatValidityLabel(validityDays);
+      const note = document.getElementById('fNote').value.trim();
+
+      if (!name || !contact) {
+        showToast('Kripya Client Name aur Contact Number zaroor bharein.');
+        return;
+      }
+
+      const newKey = generateRandomKey();
+      const today = getTodayIst();
+      const payload = {
+        clientName: name,
+        contact: contact,
+        email: email,
+        companyName: companyName,
+        gstNo: gstNo,
+        note: note,
+        active: true,
+        createdAt: today,
+        maxPcs: maxPcs,
+        validityDays: validityDays,
+        validityLabel: validityLabel,
+        activatedAt: '',
+        expiresAt: 'PENDING',
+        boundPcId: '',
+        boundPcName: '',
+        lastUsedAt: ''
+      };
+
+      const btn = document.getElementById('genBtn');
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+
+      getRtdb().ref('licenses/' + newKey).set(payload)
+        .then(() => {
+          document.getElementById('createKeyForm').reset();
+          const tmpId = 'last_' + Date.now();
+          secretKeyVault.set(tmpId, newKey);
+          recordVault.set(tmpId, payload);
+          lastCreatedId = tmpId;
+          document.getElementById('lastCreatedMasked').textContent = maskKey(newKey);
+          document.getElementById('lastCreatedPlan').textContent = maxPcs + ' PC(s) • ' + validityLabel + ' (Starts on 1st PC activation)';
+          document.getElementById('fCustomPcs').style.display = 'none';
+          document.getElementById('newKeyBanner').classList.add('show');
+          showToast('&#9989; Nayi Key ban gayi! Generated Date: ' + today + ' | Expiry activation ke din se shuru hogi.');
+        })
+        .catch(err => {
+          showToast('Error: ' + err.message);
+        })
+        .finally(() => {
+          btn.disabled = false;
+          btn.textContent = '+ Generate New License Key';
+        });
+    }
+
+    function toggleBlockById(id, makeActive) {
+      const realKey = secretKeyVault.get(id);
+      if (!realKey) return;
+      getRtdb().ref('licenses/' + realKey + '/active').set(makeActive)
+        .then(() => showToast(makeActive ? '&#9989; License Key Unblocked!' : '&#128683; License Key Blocked!'));
+    }
+
+    function unlockPcById(id) {
+      const realKey = secretKeyVault.get(id);
+      if (!realKey) return;
+      if (!confirm('Kya is key ka purana PC Lock hatana hai taaki client naye PC par chala sake? (Expiry date wahi rahegi)')) return;
+      getRtdb().ref('licenses/' + realKey).update({ boundPcId: '', boundPcName: '', boundPcs: null })
+        .then(() => showToast('&#128275; PC Lock hata diya gaya hai!'));
+    }
+
+    function deleteKeyById(id) {
+      const realKey = secretKeyVault.get(id);
+      const rec = recordVault.get(id) || {};
+      if (!realKey) return;
+      if (!confirm('Kya aap "' + (rec.clientName || 'this client') + '" ki license key hamesha ke liye delete karna chahte hain?')) return;
+      getRtdb().ref('licenses/' + realKey).remove()
+        .then(() => showToast('&#128465; License Key delete kar di gayi hai.'));
+    }
+
+    const OFF_SECRET = 'IMC-ULTRA-OFFLINE-2026-SEC-9F4A2C7E1B8D';
+    let lastGeneratedOfflineCode = '';
+
+    async function computeOfflineSig(pcId, key12, expTag, issTag) {
+      const enc = new TextEncoder();
+      const k = await crypto.subtle.importKey('raw', enc.encode(OFF_SECRET), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const payload = pcId.toUpperCase() + '|' + key12.toUpperCase() + '|' + expTag.toUpperCase() + '|' + issTag.toUpperCase();
+      const sigBuf = await crypto.subtle.sign('HMAC', k, enc.encode(payload));
+      const hex = Array.from(new Uint8Array(sigBuf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      return hex.slice(0, 10);
+    }
+
+    function openOfflineModal(rowId) {
+      document.getElementById('offRowId').value = rowId || '';
+      document.getElementById('offCodeResult').classList.remove('show');
+      lastGeneratedOfflineCode = '';
+      const nameInp = document.getElementById('offClientName');
+      const pcInp = document.getElementById('offPcId');
+      const valSel = document.getElementById('offValidity');
+
+      if (rowId && recordVault.has(rowId)) {
+        const rec = recordVault.get(rowId);
+        nameInp.value = rec.clientName || '';
+        pcInp.value = rec.boundPcId || '';
+        if (rec.validityDays != null) valSel.value = String(rec.validityDays);
+      } else {
+        nameInp.value = '';
+        pcInp.value = '';
+        valSel.value = '30';
+      }
+      document.getElementById('offlineModal').classList.add('show');
+    }
+
+    function closeOfflineModal() {
+      document.getElementById('offlineModal').classList.remove('show');
+    }
+
+    async function generateOfflineActivationCode(e) {
+      e.preventDefault();
+      const rowId = document.getElementById('offRowId').value.trim();
+      const pcId = document.getElementById('offPcId').value.trim().toUpperCase();
+      const clientName = document.getElementById('offClientName').value.trim() || 'Offline Client';
+      const days = parseInt(document.getElementById('offValidity').value, 10);
+
+      if (!/^PC-[A-F0-9]{8,20}$/.test(pcId)) {
+        showToast('Galat PC ID format! Sahi format aisa hota hai: PC-B22E9B8C00C91AAE');
+        return;
+      }
+
+      const btn = document.getElementById('btnGenOff');
+      btn.disabled = true;
+      btn.textContent = 'Generating & Locking...';
+
+      try {
+        const todayIso = getTodayIst();
+        const issTag = todayIso.replace(/-/g, '');
+        let fullKey = '';
+        let expIso = '';
+        let expTag = '';
+
+        if (rowId && secretKeyVault.has(rowId)) {
+          fullKey = secretKeyVault.get(rowId);
+          const rec = recordVault.get(rowId) || {};
+          if (rec.expiresAt && rec.expiresAt !== 'PENDING' && (rec.expiresAt === 'LIFETIME' || rec.expiresAt >= todayIso)) {
+            expIso = rec.expiresAt;
+          } else if (days <= 0) {
+            expIso = 'LIFETIME';
+          } else {
+            const dt = new Date(todayIso + 'T00:00:00Z');
+            dt.setUTCDate(dt.getUTCDate() + days);
+            expIso = dt.toISOString().slice(0, 10);
+          }
+          expTag = expIso === 'LIFETIME' ? 'LIFE' : expIso.replace(/-/g, '');
+          const updObj = {
+            expiresAt: expIso,
+            activatedAt: rec.activatedAt || todayIso,
+            offlineIssuedAt: todayIso
+          };
+          if (!rec.boundPcId) { updObj.boundPcId = pcId; updObj.boundPcName = 'Offline PC'; }
+          await getRtdb().ref('licenses/' + fullKey).update(updObj);
+          await getRtdb().ref('licenses/' + fullKey + '/boundPcs/' + pcId).set({
+            pcId: pcId,
+            pcName: 'Offline PC',
+            pcType: 'Offline Code',
+            make: '-',
+            model: '-',
+            serialAnchor: '-',
+            macAnchor: '-',
+            activatedAt: todayIso,
+            lastUsedAt: todayIso
+          });
+        } else {
+          fullKey = generateRandomKey();
+          if (days <= 0) {
+            expIso = 'LIFETIME';
+            expTag = 'LIFE';
+          } else {
+            const dt = new Date(todayIso + 'T00:00:00Z');
+            dt.setUTCDate(dt.getUTCDate() + days);
+            expIso = dt.toISOString().slice(0, 10);
+            expTag = expIso.replace(/-/g, '');
+          }
+          await getRtdb().ref('licenses/' + fullKey).set({
+            clientName: clientName,
+            contact: '',
+            email: '',
+            companyName: '',
+            gstNo: '',
+            note: 'Generated as Offline Activation Code',
+            active: true,
+            createdAt: todayIso,
+            maxPcs: 1,
+            validityDays: days,
+            validityLabel: formatValidityLabel(days),
+            activatedAt: todayIso,
+            expiresAt: expIso,
+            boundPcId: pcId,
+            boundPcName: 'Offline PC',
+            boundPcs: { [pcId]: { pcId: pcId, pcName: 'Offline PC', pcType: 'Offline Code', make: '-', model: '-', serialAnchor: '-', macAnchor: '-', activatedAt: todayIso, lastUsedAt: todayIso } },
+            lastUsedAt: ''
+          });
+        }
+
+        const key12 = fullKey.replace(/^IMC-/, '').replace(/-/g, '');
+        const sig = await computeOfflineSig(pcId, key12, expTag, issTag);
+        lastGeneratedOfflineCode = 'IMCOFF-' + key12 + '-' + expTag + '-' + issTag + '-' + sig;
+
+        document.getElementById('offCodeMeta').textContent =
+          'Locked to: ' + pcId + ' | Valid Till: ' + expIso + ' | Issued: ' + todayIso;
+        document.getElementById('offCodeVal').textContent = lastGeneratedOfflineCode;
+        document.getElementById('offCodeResult').classList.add('show');
+        showToast('&#9989; Offline Activation Code ban gaya aur PC ID par lock ho gaya!');
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Generate Signed Offline Activation Code';
+      }
+    }
+
+    function copyGeneratedOfflineCode() {
+      if (!lastGeneratedOfflineCode) return;
+      navigator.clipboard.writeText(lastGeneratedOfflineCode).then(() => {
+        showToast('&#128203; Offline Activation Code copied! Ab client ko bhej dein.');
+      });
+    }
+
+    let activeManageRowId = '';
+
+    function openManagePcsModal(rowId) {
+      activeManageRowId = rowId;
+      renderManagePcsModal();
+      document.getElementById('managePcsModal').classList.add('show');
+    }
+
+    function closeManagePcsModal() {
+      activeManageRowId = '';
+      document.getElementById('managePcsModal').classList.remove('show');
+    }
+
+    function renderManagePcsModal() {
+      if (!activeManageRowId || !recordVault.has(activeManageRowId)) return;
+      const rec = recordVault.get(activeManageRowId);
+      const realKey = secretKeyVault.get(activeManageRowId) || '';
+      const maxPcs = getMaxPcs(rec);
+      const list = getBoundPcEntries(rec);
+      const rem = Math.max(0, maxPcs - list.length);
+
+      document.getElementById('mpTitle').innerHTML = '&#128187; Activated PCs — ' + escHtml(rec.clientName || 'Client');
+      document.getElementById('mpSub').textContent = 'Key: ' + maskKey(realKey) + ' | Plan: ' + (rec.validityLabel || 'Standard') + ' | Valid Till: ' + (rec.expiresAt || 'Starts on Activation');
+      document.getElementById('mpLimitInput').value = maxPcs;
+      const pill = document.getElementById('mpCountPill');
+      pill.textContent = 'Active: ' + list.length + ' / ' + maxPcs + ' PCs (' + rem + ' Bache Hain)';
+      pill.className = 'badge ' + (rem === 0 ? 'b-block' : 'b-active');
+
+      const tbody = document.getElementById('mpTbody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:22px;">Abhi is license key par koi PC activate nahi hua hai.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = '';
+      list.forEach((p, idx) => {
+        const tCls = (p.pcType === 'Assembled') ? 'pc-type-tag asm' : 'pc-type-tag';
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td><strong>' + (idx + 1) + '</strong></td>'
+          + '<td><strong>' + escHtml(p.pcName || 'PC') + '</strong><br/><span class="' + tCls + '">' + escHtml(p.pcType || 'PC') + '</span></td>'
+          + '<td>' + escHtml([p.make, p.model].filter(x => x && x !== '-' && x !== 'N/A').join(' ') || '-') + '</td>'
+          + '<td style="font-family:Consolas,monospace;font-size:11.5px;">' + escHtml(p.serialAnchor || '-') + '</td>'
+          + '<td style="font-family:Consolas,monospace;font-size:11.5px;">' + escHtml(p.macAnchor || '-') + '</td>'
+          + '<td style="font-size:11.5px;">Act: ' + escHtml(p.activatedAt || '-') + '<br/>Last: ' + escHtml(p.lastUsedAt || '-') + (p.eulaAccepted ? ('<br/><span style="color:#059669;font-weight:700;">&#9989; EULA Agreed ' + escHtml(p.eulaVersion || '') + '</span>') : '') + '</td>'
+          + '<td><button type="button" class="g-btn g-btn-red g-btn-sm" data-mpremove="' + escHtml(p.slotId) + '" data-legacy="' + (p.legacyOnly ? '1' : '0') + '">Remove PC</button></td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('mpTbody').addEventListener('click', function (ev) {
+      const btn = ev.target.closest('button[data-mpremove]');
+      if (!btn || !activeManageRowId) return;
+      const slotId = btn.getAttribute('data-mpremove');
+      const isLeg = btn.getAttribute('data-legacy') === '1';
+      const realKey = secretKeyVault.get(activeManageRowId);
+      if (!realKey) return;
+      if (!confirm('Is PC (' + slotId + ') ko license se remove / unlock karein? 1 seat khali ho jayegi.')) return;
+      const req = isLeg
+        ? getRtdb().ref('licenses/' + realKey).update({ boundPcId: '', boundPcName: '' })
+        : getRtdb().ref('licenses/' + realKey + '/boundPcs/' + slotId).remove().then(() => {
+            const rec = recordVault.get(activeManageRowId) || {};
+            if (rec.boundPcId === slotId) return getRtdb().ref('licenses/' + realKey).update({ boundPcId: '', boundPcName: '' });
+          });
+      req.then(() => {
+        showToast('&#128275; PC slot removed! Ab 1 seat free ho gayi hai.');
+        setTimeout(() => { if (activeManageRowId) renderManagePcsModal(); }, 400);
+      });
+    });
+
+    function saveUpdatedPcLimit() {
+      if (!activeManageRowId) return;
+      const realKey = secretKeyVault.get(activeManageRowId);
+      const val = parseInt(document.getElementById('mpLimitInput').value, 10);
+      if (!realKey || isNaN(val) || val < 1 || val > 5000) {
+        showToast('Kripya 1 se 5000 ke beech valid PC limit dalein.');
+        return;
+      }
+      getRtdb().ref('licenses/' + realKey + '/maxPcs').set(val)
+        .then(() => {
+          showToast('&#9989; PC Seat Limit updated to ' + val + ' PC(s)!');
+          setTimeout(() => { if (activeManageRowId) renderManagePcsModal(); }, 350);
+        });
+    }
+
+    function unlockAllPcsInModal() {
+      if (!activeManageRowId) return;
+      const realKey = secretKeyVault.get(activeManageRowId);
+      if (!realKey) return;
+      if (!confirm('Kya is key ke SABHI activated PCs ko unlock karna hai? (Expiry date wahi rahegi)')) return;
+      getRtdb().ref('licenses/' + realKey).update({ boundPcId: '', boundPcName: '', boundPcs: null })
+        .then(() => {
+          showToast('&#128275; Sabhi PC locks hata diye gaye hain!');
+          setTimeout(() => { if (activeManageRowId) renderManagePcsModal(); }, 350);
+        });
+    }
+
+    // Auto-refresh open Manage PCs modal whenever RTDB updates
+    const origRenderTable = renderTable;
+    renderTable = function () {
+      origRenderTable();
+      if (activeManageRowId && document.getElementById('managePcsModal').classList.contains('show')) {
+        if (recordVault.has(activeManageRowId)) renderManagePcsModal();
+      }
+    };
+  </script>
+
+  <script>
+    function imcSwitchTheme(m) {
+      document.body.classList.toggle('theme-dark', m === 'dark');
+      localStorage.setItem('imc_theme', m);
+      var el = document.getElementById('imcThemeSel'); if (el) el.value = m;
+    }
+    function imcSwitchLang(l) {
+      localStorage.setItem('imc_lang', l);
+      var el = document.getElementById('imcLangSel'); if (el) el.value = l;
+      var hi = (l === 'hi');
+      var bt = document.querySelector('.brand-title strong');
+      if (bt) bt.textContent = hi ? 'IM Creative — लाइसेंस की मैनेजर' : 'IM Creative — License Key Manager';
+      var bs = document.querySelector('.brand-title span');
+      if (bs) bs.textContent = hi ? 'क्लाइंट रजिस्ट्रेशन, मास्क्ड सुरक्षा और एक्टिवेशन वैलिडिटी' : 'Client Registration, Masked Security & Activation-Based Expiry';
+      var gb = document.getElementById('genBtn');
+      if (gb && !gb.disabled) gb.textContent = hi ? '+ नई लाइसेंस की बनाएं' : '+ Generate New License Key';
+    }
+    (function(){
+      imcSwitchTheme(localStorage.getItem('imc_theme') || 'light');
+      imcSwitchLang(localStorage.getItem('imc_lang') || 'en');
+    })();
+  </script>
+</body>
+</html>

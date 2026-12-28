@@ -1,0 +1,533 @@
+<!--
+  PROPRIETARY & CONFIDENTIAL — Copyright (c) 2026 IM Creative, New Delhi, India.
+  All Rights Reserved. Legal Terms: /legal.html
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IM Creative — Admin Mobile &amp; iPhone Fleet Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #35355a;
+      --canvas-dark: #282846;
+      --glass-card: rgba(255, 255, 255, 0.96);
+      --glass-sub: rgba(244, 248, 255, 0.94);
+      --ink: #272745;
+      --muted: #646982;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --border: rgba(203, 213, 225, 0.85);
+      --shadow-3d: 0 18px 40px rgba(15, 18, 42, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.95);
+    }
+    body.theme-dark {
+      --canvas: #16182c;
+      --canvas-dark: #0f1120;
+      --glass-card: rgba(28, 32, 56, 0.96);
+      --glass-sub: rgba(38, 44, 74, 0.94);
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --blue-dark: #60a5fa;
+      --border: rgba(148, 163, 184, 0.28);
+      --shadow-3d: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: var(--canvas); color: var(--ink);
+      min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column;
+    }
+    .hidden { display: none !important; }
+    .bg-decor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-gear { position: absolute; opacity: 0.07; fill: #93c5fd; }
+    .bg-gear.g1 { width: 220px; top: -50px; left: -50px; animation: spinSlow 30s linear infinite; }
+    .bg-gear.g2 { width: 170px; top: 42%; right: -45px; fill: #fbbf24; animation: spinRev 24s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .glass-panel {
+      background: var(--glass-card); backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border); border-radius: 22px; box-shadow: var(--shadow-3d);
+      padding: 16px; display: flex; flex-direction: column; position: relative; z-index: 1;
+    }
+    .login-wrap { position: relative; z-index: 2; padding: 48px 16px; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .login-box { max-width: 460px; width: 100%; padding: 28px; }
+    .login-head { text-align: center; margin-bottom: 18px; }
+    .login-head img { height: 50px; margin-bottom: 8px; }
+    .login-head h1 { font-size: 21px; font-weight: 800; }
+    .login-head p { font-size: 12.4px; color: var(--muted); margin-top: 4px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .inp {
+      width: 100%; padding: 9px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--glass-sub);
+      color: var(--ink); font-family: inherit; font-size: 12.8px;
+    }
+    .inp:focus { outline: none; border-color: var(--blue); }
+    .btn-pri {
+      width: 100%; padding: 11px; border-radius: 12px; border: none;
+      background: linear-gradient(180deg, #14c68a, #059266); color: #fff;
+      font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+    }
+    .btn-pri:disabled { opacity: 0.55; cursor: not-allowed; }
+    .err-msg { color: var(--red-dark); font-size: 12px; font-weight: 700; margin-top: 8px; text-align: center; min-height: 18px; }
+    .shell {
+      position: relative; z-index: 1; max-width: 1480px; margin: 0 auto; padding: 14px;
+      display: grid; grid-template-columns: 265px 1fr; gap: 16px; width: 100%; flex: 1; align-items: stretch;
+    }
+    .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; text-decoration: none; color: inherit; }
+    .brand-row img { height: 38px; width: auto; }
+    .brand-row strong { font-size: 16px; font-weight: 800; display: block; line-height: 1.1; }
+    .brand-row small { font-size: 10.5px; color: var(--muted); }
+    .sec-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin: 10px 4px 6px; }
+    .nav-item {
+      display: block; text-decoration: none; width: 100%; text-align: left;
+      padding: 9px 12px; border-radius: 12px; margin-bottom: 7px;
+      background: var(--glass-sub); color: var(--ink); border: 1.5px solid var(--border);
+      font-family: inherit; font-size: 12.2px; font-weight: 700; cursor: pointer;
+    }
+    .nav-item:hover { border-color: var(--blue); }
+    .nav-item.active { background: linear-gradient(180deg, #4a90f2, #2563eb); color: #fff; border-color: #93c5fd; }
+    .logout-btn {
+      margin-top: auto; width: 100%; padding: 10px; border-radius: 12px; border: none;
+      background: linear-gradient(180deg, #f87171, #dc2626); color: #fff;
+      font-family: inherit; font-size: 12.8px; font-weight: 800; cursor: pointer;
+    }
+    .main-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    .top-bar { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+    .top-bar strong { font-size: 16.5px; font-weight: 800; display: block; }
+    .top-bar small { font-size: 11.4px; color: var(--muted); }
+    .pill-sel {
+      display: inline-flex; align-items: center; gap: 5px; background: var(--glass-sub);
+      border: 1.5px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .pill-sel select { border: none; background: transparent; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 11.5px; outline: none; }
+    body.theme-dark .pill-sel select option { background: #1e223a; color: #f1f5f9; }
+    .dev-list { display: flex; flex-direction: column; gap: 7px; max-height: 280px; overflow-y: auto; margin-bottom: 10px; }
+    .dev-card {
+      padding: 10px 11px; border-radius: 13px; border: 1.5px solid var(--border);
+      background: var(--glass-sub); cursor: pointer; text-align: left; color: var(--ink); font-family: inherit;
+    }
+    .dev-card.selected { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(59,130,246,0.22); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+    .b-ok { background: #dcfce7; color: #166534; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-crit { background: #fee2e2; color: #991b1b; }
+    .b-and { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .b-ios { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+    .on-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .on-live { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .on-off { background: #e2e8f0; color: #475569; border: 1px solid #cbd5e1; }
+    body.theme-dark .on-off { background: #334155; color: #cbd5e1; border-color: #475569; }
+    .mini-btn {
+      padding: 5px 10px; border-radius: 8px; border: none; font-family: inherit;
+      font-size: 11.2px; font-weight: 700; cursor: pointer; color: #fff; white-space: nowrap;
+    }
+    .mb-blue { background: #2563eb; } .mb-green { background: #059669; } .mb-red { background: #dc2626; } .mb-amber { background: #d97706; } .mb-soft { background: #64748b; }
+
+    .ad-banner { background: var(--glass-sub); border: 1.5px solid var(--border); border-radius: 16px; padding: 12px 14px; }
+    .ad-dock {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 9px;
+      padding: 10px; background: var(--glass-sub); border: 1.5px solid var(--border); border-radius: 16px;
+    }
+    .ad-icon-tile {
+      display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 5px;
+      border-radius: 13px; border: 1.5px solid transparent; background: var(--glass-card);
+      color: var(--ink); font-family: inherit; font-size: 10.8px; font-weight: 700; cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .ad-icon-tile:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .ad-icon-tile.active { border-color: var(--blue); background: rgba(59,130,246,0.13); }
+    .ad-ico {
+      width: 38px; height: 38px; border-radius: 12px; border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+    }
+    .ad-workspace { background: var(--glass-sub); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; min-height: 290px; }
+    .ad-empty { text-align: center; padding: 42px 16px; color: var(--muted); font-size: 13px; }
+    .ad-mod-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .ad-mod-head h3 { font-size: 15px; font-weight: 800; }
+    .ad-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 9px; margin-bottom: 12px; }
+    .ad-stat { background: var(--glass-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; }
+    .ad-stat small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .ad-stat strong { font-size: 13px; display: block; margin-top: 2px; word-break: break-word; }
+    .ad-sub-card { background: var(--glass-card); border: 1px solid var(--border); border-radius: 13px; padding: 12px; }
+    .ad-ctrl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 11px; }
+    .ad-btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .perm-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .perm-pill { font-size: 10.8px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .perm-pill.ok { background: #dcfce7; color: #166534; }
+    .perm-pill.no { background: #fee2e2; color: #991b1b; }
+    .ad-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 9px; max-height: 360px; overflow-y: auto; }
+    .ad-photo-card { background: var(--glass-card); border: 1px solid var(--border); border-radius: 11px; padding: 5px; cursor: pointer; text-align: center; }
+    .ad-photo-card img { width: 100%; height: 88px; object-fit: cover; border-radius: 7px; display: block; }
+    .ad-photo-card small { display: block; font-size: 10px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 4px; }
+    .tbl-wrap { overflow: auto; max-height: 320px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--glass-card); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--glass-sub); font-size: 10.5px; text-transform: uppercase; color: var(--muted); z-index: 2; }
+    td.wrap-col { white-space: normal; min-width: 180px; max-width: 320px; }
+    .sub { display: block; font-size: 10.5px; color: var(--muted); }
+    .log-card { background: #191b33; color: #e2e8f0; border-radius: 16px; padding: 11px 14px; border: 1.5px solid rgba(148,163,184,0.22); }
+    #liveLog { font-family: Consolas, monospace; font-size: 11.4px; height: 95px; overflow-y: auto; line-height: 1.48; white-space: pre-wrap; margin-top: 5px; }
+    .cmd-strip { font-family: Consolas, monospace; font-size: 11.5px; background: #191b33; color: #93c5fd; padding: 8px 12px; border-radius: 11px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
+    .kpi { background: var(--glass-sub); border: 1.5px solid var(--border); border-radius: 15px; padding: 10px 13px; border-top: 4px solid var(--blue); }
+    .kpi.ok { border-top-color: var(--green); } .kpi.warn { border-top-color: var(--amber); } .kpi.crit { border-top-color: var(--red); }
+    .kpi small { font-size: 10.4px; color: var(--muted); font-weight: 700; display: block; text-transform: uppercase; }
+    .kpi strong { font-size: 22px; font-weight: 800; }
+    footer { background: var(--canvas-dark); color: #cbd5f0; border-top: 1px solid rgba(255,255,255,0.08); padding: 14px 18px; position: relative; z-index: 1; margin-top: auto; }
+    .footer-inner { max-width: 1480px; margin: 0 auto; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.3px; }
+    .footer-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .footer-links a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    .toast-box { position: fixed; bottom: 20px; right: 20px; z-index: 9999; background: #1e1e38; color: #fff; padding: 11px 16px; border-radius: 13px; border: 1.5px solid #f59e0b; font-size: 12.5px; display: none; max-width: 380px; }
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 44px !important; }
+    .pw-eye-btn { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--glass-sub); color: var(--ink); cursor: pointer; }
+    @media (max-width: 980px) { .shell { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body class="theme-light">
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-gear g1" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+    <svg class="bg-gear g2" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+  </div>
+
+  <!-- ADMIN LOGIN VIEW -->
+  <div id="loginView" class="login-wrap">
+    <div class="glass-panel login-box">
+      <div class="login-head">
+        <img src="IMC%20Logo%20200.png" alt="IM Creative" onerror="this.style.display='none'" />
+        <h1>Admin Mobile &amp; iPhone Dashboard</h1>
+        <p>IM Creative Official Admin Login Required</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="field">
+          <label for="admEmail">Admin Email</label>
+          <input id="admEmail" class="inp" type="email" required placeholder="Enter Admin Email" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="admPass">Password</label>
+          <div class="pw-wrap">
+            <input id="admPass" class="inp" type="password" required placeholder="Enter Admin Password" autocomplete="current-password" />
+            <button type="button" class="pw-eye-btn" onclick="togglePassEye()" title="Show Password">&#128065;</button>
+          </div>
+        </div>
+        <button id="loginBtn" type="submit" class="btn-pri">&#128274; Sign In to Mobile Admin Fleet</button>
+        <div id="loginErr" class="err-msg"></div>
+      </form>
+      <div style="text-align:center;margin-top:12px;">
+        <a href="/dashboard.html" style="font-size:12.5px;color:var(--blue-dark);text-decoration:none;font-weight:700;">&larr; Go to PC Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MOBILE & iPHONE FLEET SHELL -->
+  <div id="adminView" class="shell hidden">
+    <aside class="glass-panel">
+      <a class="brand-row" href="/">
+        <img src="IMC%20Logo%20200.png" alt="IM Creative" onerror="this.style.display='none'" />
+        <div><strong>IM Creative</strong><small>Mobile &amp; iPhone Admin</small></div>
+      </a>
+
+      <div style="background:var(--glass-sub);border:1.5px solid var(--border);border-radius:14px;padding:10px 11px;margin-bottom:12px;">
+        <span class="badge" style="background:#2563eb;color:#fff;">ADMIN SMART MENU</span>
+        <div style="font-size:12.5px;font-weight:700;margin-top:4px;">IM Creative Admin</div>
+        <div style="font-size:11px;color:var(--muted);" id="adminEmailLbl">Verified Session</div>
+      </div>
+
+      <div class="sec-lbl">Admin Portals</div>
+      <a href="/dashboard.html" class="nav-item">&#128187; PC Live Dashboard</a>
+      <a href="/mobile-admin.html" class="nav-item active">&#128241; Mobile &amp; iPhone Admin</a>
+      <a href="/mobile-user.html" class="nav-item">&#128100; Mobile User Portal</a>
+      <a href="/tickets-admin.html" class="nav-item">&#127915; Support Tickets</a>
+      <a href="/license-admin.html" class="nav-item">&#128273; License Key Manager</a>
+      <a href="/service.html" class="nav-item">&#128295; PC Service Studio</a>
+      <a href="/" class="nav-item">&#127968; Main Site</a>
+
+      <button type="button" class="logout-btn" onclick="firebase.auth().signOut().then(()=>location.reload())">&#128274; Logout</button>
+    </aside>
+
+    <main class="main-col">
+      <header class="glass-panel top-bar">
+        <div>
+          <strong data-i18n="title">Live Mobile &amp; iPhone Admin Dashboard</strong>
+          <small data-i18n="sub">Separate Fleet Monitor &amp; Full AirDroid Remote Control for Client Android &amp; iPhone Devices</small>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="pill-sel">&#127765;<select id="themeSel" onchange="switchTheme(this.value)"><option value="light">Light Glass</option><option value="dark">Dark Slate</option></select></div>
+          <div class="pill-sel">&#127760;<select id="langSel" onchange="switchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी (Hindi)</option></select></div>
+        </div>
+      </header>
+
+      <section class="glass-panel" style="gap:12px;">
+        <div class="kpi-grid">
+          <div class="kpi"><small>Total Mobiles / iPhones</small><strong id="kTotal">0</strong></div>
+          <div class="kpi ok"><small>Online Right Now</small><strong id="kOnline">0</strong></div>
+          <div class="kpi ok"><small>Android Devices</small><strong id="kAndroid">0</strong></div>
+          <div class="kpi warn"><small>Apple iPhones</small><strong id="kIos">0</strong></div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:14px;">Connected Client Mobiles &amp; iPhones</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="qSearch" class="inp" style="width:230px;padding:6px 10px;" placeholder="Search Phone, Client, Key, Model..." oninput="renderFleetTable()" />
+            <select id="qPlat" class="inp" style="width:140px;padding:6px 10px;" onchange="renderFleetTable()">
+              <option value="ALL">All Platforms</option>
+              <option value="android">Android Only</option>
+              <option value="ios">iPhone / iOS Only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" style="max-height:240px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Device &amp; Platform</th>
+                <th>Client &amp; License</th>
+                <th>Battery &amp; Storage</th>
+                <th>Last Sync</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fleetTbody">
+              <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">Loading connected mobile &amp; iPhone fleet...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="glass-panel" style="gap:12px;flex:1;">
+        <div id="adDeviceBanner" class="ad-banner"></div>
+        <div id="adCmdStatus" class="cmd-strip">Select any client Android or iPhone above to open all AirDroid remote tools.</div>
+        <div id="adAppDock" class="ad-dock"></div>
+        <div id="adWorkspace" class="ad-workspace"></div>
+      </section>
+
+      <section class="log-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:11.2px;text-transform:uppercase;color:#93c5fd;">Admin Mobile Remote Activity Log</strong>
+          <button type="button" style="background:rgba(255,255,255,0.12);color:#fff;border:none;padding:3px 9px;border-radius:7px;font-size:11px;cursor:pointer;" onclick="document.getElementById('liveLog').textContent='[LIVE] Cleared.'">Clear</button>
+        </div>
+        <div id="liveLog">[LIVE] Admin Mobile &amp; iPhone Dashboard Ready.</div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 <strong>IM Creative</strong>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://www.imcreative.co.in/" target="_blank" rel="noopener">www.imcreative.co.in</a>
+        <span>|</span>
+        <a href="tel:+919315844017">Support: +91-9315844017</a>
+        <span>|</span>
+        <a href="/legal.html" target="_blank" rel="noopener">Legal &amp; Privacy Policy</a>
+        <span>|</span>
+        <span style="color:#94a3b8;font-weight:700;">v8.7.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastBox" class="toast-box"></div>
+
+  <script src="/__/firebase/10.12.2/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.12.2/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/10.12.2/firebase-database-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script src="/mobile-airdroid-core.js"></script>
+  <script>
+    const ADMIN_HASH = 'ac86425205388c0d65113a16c20d8924f626e01241c9013bf3ecf6a6300172f9';
+    const rtdb = ImcAirDroid.getRtdb();
+    let devicesList = [];
+    let presenceAll = {};
+    let selectedDeviceId = '';
+    let dbAttached = false;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.innerHTML = msg; el.style.display = 'block';
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 3800);
+    }
+    function addLog(msg) {
+      const el = document.getElementById('liveLog');
+      if (!el) return;
+      el.textContent += '\n[' + new Date().toTimeString().slice(0, 8) + '] ' + msg;
+      el.scrollTop = el.scrollHeight;
+    }
+    function maskKey(k) { const p = String(k || '').split('-'); return p.length === 4 ? (p[0] + '-' + p[1] + '-****-****') : 'IMC-****'; }
+
+    const engine = ImcAirDroid.createEngine({
+      requestedBy: 'ADMIN',
+      getLicenseKey: dev => (dev && dev.licenseKey) || '',
+      onLog: addLog,
+      onToast: showToast
+    });
+
+    async function isAuthorizedAdmin(email) {
+      try {
+        if (!email || !window.crypto || !crypto.subtle) return false;
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(email).trim().toLowerCase()));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('') === ADMIN_HASH;
+      } catch (e) { return false; }
+    }
+
+    function togglePassEye() {
+      const i = document.getElementById('admPass');
+      i.type = (i.type === 'password') ? 'text' : 'password';
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admEmail').value.trim();
+      const pass = document.getElementById('admPass').value;
+      const errEl = document.getElementById('loginErr');
+      const btn = document.getElementById('loginBtn');
+      errEl.textContent = ''; btn.disabled = true; btn.textContent = 'Signing in...';
+      firebase.auth().signInWithEmailAndPassword(email, pass)
+        .then(async cred => {
+          if (!cred.user || !(await isAuthorizedAdmin(cred.user.email))) {
+            firebase.auth().signOut();
+            errEl.textContent = 'Access Denied: Official IM Creative Admin only.';
+          }
+        })
+        .catch(err => { errEl.textContent = err.message || 'Login failed.'; })
+        .finally(() => { btn.disabled = false; btn.innerHTML = '&#128274; Sign In to Mobile Admin Fleet'; });
+    }
+
+    function switchTheme(m) {
+      document.body.classList.toggle('theme-dark', m === 'dark');
+      document.body.classList.toggle('theme-light', m !== 'dark');
+      localStorage.setItem('imc_theme', m);
+      document.getElementById('themeSel').value = m;
+    }
+    function switchLang(l) {
+      localStorage.setItem('imc_lang', l);
+      document.getElementById('langSel').value = l;
+      engine.setLang(l);
+      const hi = l === 'hi';
+      document.querySelector('[data-i18n="title"]').textContent = hi ? 'लाइव मोबाइल और iPhone एडमिन डैशबोर्ड' : 'Live Mobile & iPhone Admin Dashboard';
+      document.querySelector('[data-i18n="sub"]').textContent = hi ? 'सभी क्लाइंट्स के Android और iPhone के लिए अलग फ्लीट मॉनिटर और फुल एयरड्रॉइड रिमोट कंट्रोल' : 'Separate Fleet Monitor & Full AirDroid Remote Control for Client Android & iPhone Devices';
+    }
+
+    function selectAdminDevice(devId) {
+      selectedDeviceId = devId;
+      const dev = devicesList.find(x => x.deviceId === devId);
+      engine.attachDevice(devId, dev || null, presenceAll[devId] || null);
+      renderFleetTable();
+    }
+
+    function deleteAdminDevice(devId) {
+      if (!confirm('Remove mobile device ' + devId + ' from Mobile Admin Dashboard?')) return;
+      Promise.all([
+        rtdb.ref('mobile_devices/' + devId).remove(),
+        rtdb.ref('mobile_presence/' + devId).remove(),
+        rtdb.ref('mobile_commands/' + devId).remove(),
+        rtdb.ref('mobile_responses/' + devId).remove(),
+        rtdb.ref('mobile_mirror/' + devId).remove()
+      ]).then(() => {
+        if (selectedDeviceId === devId) { selectedDeviceId = ''; engine.attachDevice('', null, null); }
+        showToast('Device removed.');
+      });
+    }
+
+    function renderFleetTable() {
+      const q = (document.getElementById('qSearch').value || '').trim().toLowerCase();
+      const pf = document.getElementById('qPlat').value;
+      const tb = document.getElementById('fleetTbody');
+
+      let onlineCnt = 0, andCnt = 0, iosCnt = 0;
+      devicesList.forEach(d => {
+        const p = String(d.osPlatform || '').toLowerCase();
+        if (p === 'ios') iosCnt++; else andCnt++;
+        if (ImcAirDroid.isDeviceOnline(d, presenceAll[d.deviceId])) onlineCnt++;
+      });
+      document.getElementById('kTotal').textContent = devicesList.length;
+      document.getElementById('kOnline').textContent = onlineCnt;
+      document.getElementById('kAndroid').textContent = andCnt;
+      document.getElementById('kIos').textContent = iosCnt;
+
+      const filtered = devicesList.filter(d => {
+        const p = String(d.osPlatform || 'android').toLowerCase();
+        if (pf !== 'ALL' && p !== pf) return false;
+        if (!q) return true;
+        return [d.deviceName, d.deviceId, d.clientName, d.make, d.model, d.licenseKey, d.osName].join(' ').toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">Koi connected Android Mobile ya iPhone abhi nahi mila.</td></tr>';
+        return;
+      }
+
+      tb.innerHTML = filtered.map(d => {
+        const pres = presenceAll[d.deviceId] || {};
+        const online = ImcAirDroid.isDeviceOnline(d, pres);
+        const isIos = String(d.osPlatform || '').toLowerCase() === 'ios';
+        const st = String(d.status || 'HEALTHY').toUpperCase();
+        const stCls = st === 'CRITICAL' ? 'b-crit' : (st === 'WARNING' ? 'b-warn' : 'b-ok');
+        const bat = pres.batteryPct != null ? pres.batteryPct + '%' : (d.battery && d.battery.levelPct != null ? d.battery.levelPct + '%' : '--');
+        const selStyle = selectedDeviceId === d.deviceId ? ' style="background:rgba(59,130,246,0.13);"' : '';
+        return '<tr' + selStyle + '>'
+          + '<td><span class="badge ' + stCls + '">' + ImcAirDroid.esc(st) + '</span></td>'
+          + '<td><strong>' + ImcAirDroid.esc(d.deviceName || d.deviceId) + '</strong> '
+            + (isIos ? '<span class="badge b-ios">🍎 iPhone</span>' : '<span class="badge b-and">🤖 Android</span>')
+            + ' <span class="on-pill ' + (online ? 'on-live' : 'on-off') + '">' + (online ? '● ONLINE' : '○ OFFLINE') + '</span>'
+            + '<span class="sub" style="font-family:Consolas,monospace;">' + ImcAirDroid.esc(d.deviceId) + ' • ' + ImcAirDroid.esc(d.appVersion || '') + '</span></td>'
+          + '<td><strong>' + ImcAirDroid.esc(d.clientName || '-') + '</strong><span class="sub" style="font-family:Consolas,monospace;">' + ImcAirDroid.esc(maskKey(d.licenseKey)) + '</span></td>'
+          + '<td>🔋 <strong>' + ImcAirDroid.esc(bat) + '</strong><span class="sub">' + ImcAirDroid.esc(d.ramSummary || d.osName || '-') + '</span></td>'
+          + '<td><strong>' + ImcAirDroid.esc(pres.lastSeen || d.lastSync || '-') + '</strong></td>'
+          + '<td><div style="display:flex;gap:5px;">'
+            + '<button type="button" class="mini-btn mb-green" onclick="selectAdminDevice(\'' + ImcAirDroid.esc(d.deviceId) + '\')">Open AirDroid</button>'
+            + '<button type="button" class="mini-btn mb-red" onclick="deleteAdminDevice(\'' + ImcAirDroid.esc(d.deviceId) + '\')">Del</button>'
+          + '</div></td></tr>';
+      }).join('');
+    }
+
+    function subscribeFleet() {
+      rtdb.ref('mobile_devices').on('value', snap => {
+        const data = snap.val() || {};
+        devicesList = Object.keys(data).map(id => Object.assign({ deviceId: id }, data[id] || {}));
+        devicesList.sort((a, b) => {
+          const ao = ImcAirDroid.isDeviceOnline(a, presenceAll[a.deviceId]) ? 1 : 0;
+          const bo = ImcAirDroid.isDeviceOnline(b, presenceAll[b.deviceId]) ? 1 : 0;
+          if (ao !== bo) return bo - ao;
+          return String(b.lastSync || '').localeCompare(String(a.lastSync || ''));
+        });
+        renderFleetTable();
+        if (!selectedDeviceId && devicesList.length > 0) selectAdminDevice(devicesList[0].deviceId);
+      });
+
+      rtdb.ref('mobile_presence').on('value', snap => {
+        presenceAll = snap.val() || {};
+        renderFleetTable();
+      });
+    }
+
+    switchTheme(localStorage.getItem('imc_theme') || 'light');
+    switchLang(localStorage.getItem('imc_lang') || 'en');
+
+    firebase.auth().onAuthStateChanged(async user => {
+      if (user && (await isAuthorizedAdmin(user.email))) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminView').classList.remove('hidden');
+        document.getElementById('adminEmailLbl').textContent = user.email;
+        if (!dbAttached) { dbAttached = true; subscribeFleet(); }
+      } else {
+        if (user) firebase.auth().signOut();
+        document.getElementById('adminView').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+      }
+    });
+  </script>
+</body>
+</html>

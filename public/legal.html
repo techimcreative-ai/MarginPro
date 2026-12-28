@@ -1,0 +1,383 @@
+<!--
+  PROPRIETARY & CONFIDENTIAL — Copyright (c) 2026 IM Creative, New Delhi, India.
+  All Rights Reserved. Unauthorized copying, reverse engineering, modification,
+  or redistribution of this software or source code is strictly prohibited under
+  the Indian Copyright Act, 1957 and Information Technology Act, 2000.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IM Creative — License Agreement, Privacy Policy &amp; Legal Notice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --canvas: #35355a;
+      --canvas-dark: #282846;
+      --card: rgba(255, 255, 255, 0.97);
+      --sub: #f4f8ff;
+      --ink: #272745;
+      --muted: #5a607a;
+      --blue: #3b82f6;
+      --blue-dark: #2563eb;
+      --green: #10b981;
+      --green-dark: #059669;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --red-dark: #dc2626;
+      --border: #d8e2f2;
+    }
+    body.theme-dark {
+      --canvas: #16182c;
+      --canvas-dark: #0f1120;
+      --card: rgba(30, 34, 58, 0.97);
+      --sub: #252b4a;
+      --ink: #f1f5f9;
+      --muted: #cbd5e1;
+      --blue-dark: #60a5fa;
+      --border: rgba(148, 163, 184, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+    .bg-decor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-gear { position: absolute; opacity: 0.07; fill: #93c5fd; }
+    .bg-gear.g1 { width: 220px; top: -50px; left: -50px; animation: spinSlow 30s linear infinite; }
+    .bg-gear.g2 { width: 170px; top: 42%; right: -45px; fill: #fbbf24; animation: spinRev 24s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
+    .wrap { position: relative; z-index: 1; max-width: 1080px; width: 100%; margin: 0 auto; padding: 20px 18px 40px; flex: 1; }
+    .navbar {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 20px;
+      box-shadow: 0 14px 32px rgba(15, 18, 42, 0.28);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+    .brand img { height: 42px; width: auto; }
+    .brand strong { font-size: 16.5px; font-weight: 800; display: block; line-height: 1.15; }
+    .brand small { font-size: 11px; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px;
+      border-radius: 10px; border: 1.5px solid var(--border); background: var(--sub);
+      color: var(--ink); font-family: inherit; font-size: 12.2px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--blue); }
+    .btn-pri { background: linear-gradient(180deg, #4a90f2, #2563eb); color: #fff; border-color: #93c5fd; }
+    .pill-sel {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px;
+      border-radius: 999px; border: 1.5px solid var(--border); background: var(--sub);
+      font-size: 11.8px; font-weight: 700;
+    }
+    .pill-sel select { border: none; background: transparent; color: var(--ink); font-family: inherit; font-weight: 700; font-size: 11.8px; outline: none; cursor: pointer; }
+    .pill-sel select option { background: #ffffff; color: #272745; }
+    body.theme-dark .pill-sel select option { background: #1e223a; color: #f1f5f9; }
+
+    .hero-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 24px 26px; margin-bottom: 18px; box-shadow: 0 18px 40px rgba(15, 18, 42, 0.28);
+    }
+    .hero-card h1 { font-size: 23px; font-weight: 800; margin-bottom: 6px; }
+    .meta-strip { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .badge-ok { display: inline-block; background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-red { display: inline-block; background: #fee2e2; color: #991b1b; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    body.theme-dark .badge-ok { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    body.theme-dark .badge-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+    .tabs-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 9px 15px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--card); color: var(--ink); font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #4a90f2, #2563eb); color: #fff;
+      border-color: #93c5fd; box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+    }
+
+    .doc-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 26px 28px; box-shadow: 0 18px 40px rgba(15, 18, 42, 0.28);
+    }
+    .doc-section { display: none; }
+    .doc-section.active { display: block; }
+    .doc-section h2 { font-size: 19px; font-weight: 800; color: var(--blue-dark); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border); }
+    .doc-section h3 { font-size: 14.2px; font-weight: 800; margin: 16px 0 6px; color: var(--ink); }
+    .doc-section p { font-size: 13.2px; color: var(--ink); margin-bottom: 10px; }
+    .doc-section ul { padding-left: 20px; margin-bottom: 12px; }
+    .doc-section li { font-size: 13px; margin-bottom: 6px; color: var(--ink); }
+
+    .callout {
+      border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 12.8px; border: 1.5px solid var(--border); background: var(--sub);
+    }
+    .callout.warn { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .callout.safe { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .callout.amber { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    body.theme-dark .callout.warn { background: rgba(239,68,68,0.16); border-color: rgba(248,113,113,0.45); color: #fecaca; }
+    body.theme-dark .callout.safe { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.45); color: #a7f3d0; }
+    body.theme-dark .callout.amber { background: rgba(245,158,11,0.16); border-color: rgba(251,191,36,0.45); color: #fde68a; }
+
+    .contact-card {
+      margin-top: 18px; padding: 15px 18px; border-radius: 14px;
+      background: var(--sub); border: 1.5px solid var(--border); font-size: 12.6px;
+    }
+
+    footer { background: var(--canvas-dark); color: #cbd5f0; border-top: 1px solid rgba(255,255,255,0.08); padding: 16px 18px; position: relative; z-index: 1; margin-top: auto; }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; }
+    .footer-links { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .footer-links a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      .navbar, .tabs-bar, .bg-decor, footer { display: none !important; }
+      .doc-section { display: block !important; page-break-inside: avoid; margin-bottom: 24px; }
+      .hero-card, .doc-card { box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body class="theme-light">
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-gear g1" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+    <svg class="bg-gear g2" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+  </div>
+
+  <div class="wrap">
+    <header class="navbar">
+      <a class="brand" href="/">
+        <img src="IMC%20Logo%20200.png" alt="IM Creative" onerror="this.style.display='none'" />
+        <div>
+          <strong>IM Creative</strong>
+          <small>Official Legal Center &amp; Compliance</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn">&larr; Back to Home</a>
+        <button type="button" class="btn btn-pri" onclick="window.print()">&#128424; Print Full Legal Terms</button>
+        <span class="pill-sel">&#127765;<select id="themeSel" onchange="switchTheme(this.value)"><option value="light">Light Glass</option><option value="dark">Dark Slate</option></select></span>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <h1>IM Creative — Ultra PC Diagnostic Studio: Legal Agreements &amp; Privacy Policy</h1>
+      <p style="font-size:13.2px;color:var(--muted);">
+        Governing the installation, licensing, diagnostic operation, and remote technical support services of <strong>IMC Client PC</strong> and <strong>Ultra PC Diagnostic Studio</strong>.
+      </p>
+      <div class="meta-strip">
+        <span class="badge-ok">&#128737; Zero Data Selling Guarantee</span>
+        <span class="badge-red">&#128274; Anti-Copy &amp; Copyright Protected</span>
+        <span><strong>Entity:</strong> IM Creative (New Delhi, India)</span>
+        <span><strong>Effective Date:</strong> December 2026</span>
+      </div>
+    </section>
+
+    <nav class="tabs-bar" aria-label="Legal sections">
+      <button type="button" class="tab-btn active" data-tab="eula" onclick="openTab('eula')">1. License Agreement (EULA)</button>
+      <button type="button" class="tab-btn" data-tab="ip" onclick="openTab('ip')">2. Anti-Copy &amp; Legal Warning</button>
+      <button type="button" class="tab-btn" data-tab="privacy" onclick="openTab('privacy')">3. Privacy Policy (No Data Selling)</button>
+      <button type="button" class="tab-btn" data-tab="remote" onclick="openTab('remote')">4. Remote Support &amp; Disclaimer</button>
+      <button type="button" class="tab-btn" data-tab="refund" onclick="openTab('refund')">5. No-Refund &amp; Jurisdiction</button>
+    </nav>
+
+    <main class="doc-card">
+      <!-- SECTION 1: EULA -->
+      <section id="tab-eula" class="doc-section active">
+        <h2>1. End-User License Agreement (EULA)</h2>
+        <p>
+          This End-User License Agreement ("Agreement") is a legally binding contract between you ("User" or "Client") and <strong>IM Creative</strong>, having its office at 1474A/13, Tughlakabad, New Delhi - 110044, India ("Licensor"). By downloading, installing, ticking "Yes, I Agree", activating a License Key or Offline Code, or using <strong>IMC Client PC</strong> / <strong>Ultra PC Diagnostic Studio</strong> (collectively, the "Software"), you agree to be bound by all terms of this Agreement.
+        </p>
+
+        <h3>1.1 Grant of Limited License</h3>
+        <ul>
+          <li><strong>Licensed, Not Sold:</strong> The Software is licensed strictly for authorized use and is NOT sold. IM Creative retains 100% ownership of all software binaries, web interfaces, diagnostic engines, scripts, UI designs, logos, and documentation.</li>
+          <li><strong>Scope of License:</strong> Subject to valid license purchase and compliance with this Agreement, IM Creative grants you a limited, non-exclusive, non-transferable, non-sublicensable, and revocable right to install and operate the Software solely on the number of Windows PCs authorized under your purchased License Plan (Single-PC or Multi-PC Seat Plan) during the active validity period.</li>
+        </ul>
+
+        <h3>1.2 Hardware Binding &amp; Anti-Tamper Enforcement</h3>
+        <ul>
+          <li>Each license seat is cryptographically bound to the authorized computer's hardware identity (System/Motherboard Serial Number and Onboard Physical Network Adapter MAC ID).</li>
+          <li>Attempting to clone disk images across unauthorized computers, share a single-PC key across multiple computers, manipulate system date/time to extend license validity, or bypass activation controls constitutes an immediate breach of this Agreement.</li>
+          <li>IM Creative reserves the right to automatically suspend or permanently revoke any License Key found to be misused, shared without authorization, or tampered with.</li>
+        </ul>
+
+        <h3>1.3 Official Third-Party Utility Launches</h3>
+        <p>
+          Certain optional diagnostic buttons inside the Software open official Windows utilities (such as Microsoft Quick Assist, Device Manager, Disk Cleanup, SFC/DISM) or link directly to official third-party vendor portals (such as Microsoft Sysinternals Live, Dell/HP/Lenovo/Intel/NVIDIA/AMD official driver sites). IM Creative does not claim ownership of third-party trademarks or tools; their use is governed by the respective vendor's license terms.
+        </p>
+      </section>
+
+      <!-- SECTION 2: ANTI-COPY & IP WARNING -->
+      <section id="tab-ip" class="doc-section">
+        <h2>2. Intellectual Property Rights &amp; Strict Anti-Copy Legal Warning</h2>
+        <div class="callout warn">
+          <strong>LEGAL WARNING — UNAUTHORIZED COPYING OR REVERSE ENGINEERING IS A CRIMINAL &amp; CIVIL OFFENSE:</strong><br />
+          All source code, compiled executables (<code>IMC_Client_PC.exe</code>), web studio interfaces, database architectures, diagnostic automation algorithms, graphics, and branding of <strong>Ultra PC Diagnostic Studio</strong> are the exclusive proprietary intellectual property of <strong>IM Creative</strong>.
+        </div>
+
+        <h3>2.1 Strictly Prohibited Activities</h3>
+        <p>You shall NOT, directly or indirectly, nor permit any third party to:</p>
+        <ul>
+          <li>Copy, duplicate, reproduce, mirror, scrape, or redistribute the Software, its executable binary, HTML/JavaScript/CSS code, or diagnostic scripts.</li>
+          <li>Decompile, disassemble, reverse engineer, decrypt, unpack, debug, or attempt to extract source code, encryption keys, API logic, or database structures from the Software.</li>
+          <li>Crack, patch, keygen, bypass, or disable the Software's License Key validation, hardware binding, expiration checks, or remote security controls.</li>
+          <li>Modify, rebrand, remove copyright notices/watermarks, white-label, rent, lease, lend, resell, or offer the Software as a commercial service without prior written authorization from IM Creative.</li>
+          <li>Attempt unauthorized access to IM Creative's cloud servers, Firebase databases, admin portals, or another customer's PC or ticket data.</li>
+        </ul>
+
+        <h3>2.2 Enforcement Under Indian Law</h3>
+        <p>
+          Any violation of Section 2.1 constitutes copyright infringement and cyber-offense punishable with imprisonment and monetary damages under applicable laws of India, including:
+        </p>
+        <ul>
+          <li><strong>The Copyright Act, 1957 (India):</strong> Including Section 51 (Infringement of Copyright), Section 63 (Criminal Liability), and Section 63B (Knowing use of an infringing copy of a computer program).</li>
+          <li><strong>The Information Technology Act, 2000 (India):</strong> Including Section 43 (Penalty and compensation for unauthorized access/copying/extraction), Section 65 (Tampering with computer source documents), and Section 66 (Computer-related offenses).</li>
+        </ul>
+        <p>
+          Upon detection of any unauthorized copying, tampering, or piracy, IM Creative shall immediately block all associated licenses and reserves the full right to initiate civil injunctions, damage claims, and criminal prosecution before the competent courts and cyber-crime authorities in New Delhi, India.
+        </p>
+      </section>
+
+      <!-- SECTION 3: PRIVACY POLICY & NO DATA SELLING -->
+      <section id="tab-privacy" class="doc-section">
+        <h2>3. Privacy Policy &amp; Public Data Not Selling Guarantee</h2>
+        <div class="callout safe">
+          <strong>OUR STRICT ZERO DATA SELLING PLEDGE:</strong><br />
+          <strong>IM Creative NEVER sells, rents, leases, trades, or monetizes your personal information, business details, or computer diagnostic data to any third party, marketing agency, data broker, or advertiser — under any circumstances.</strong>
+        </div>
+
+        <p>
+          This Privacy Policy explains how IM Creative collects, uses, and protects information in accordance with the <strong>Information Technology Act, 2000</strong> and the <strong>Digital Personal Data Protection (DPDP) Act, 2023 (India)</strong>.
+        </p>
+
+        <h3>3.1 Limited Technical Information We Collect</h3>
+        <p>To verify your license, display accurate PC health reports, and deliver requested IT support, the Software collects ONLY the following minimal technical &amp; service records:</p>
+        <ul>
+          <li><strong>License &amp; Billing Details:</strong> Client name, phone/WhatsApp number, email, company name, and optional GSTIN provided during license purchase.</li>
+          <li><strong>PC Hardware &amp; Health Summary:</strong> Computer name, PC Brand/Model, Serial Number, hardware binding identifier (to protect your license seat), OS version, CPU/RAM/Disk summary, antivirus status, and diagnostic health status.</li>
+          <li><strong>Support Tickets (User-Initiated Only):</strong> Contact details, address, problem description, and optional error screenshot voluntarily submitted by you when raising a Support Ticket.</li>
+          <li><strong>Legal Consent Record:</strong> Timestamp and version confirming your acceptance of this EULA &amp; Privacy Policy during installation.</li>
+        </ul>
+
+        <h3>3.2 Private Data We NEVER Access, Read, or Upload</h3>
+        <ul>
+          <li>We <strong>NEVER</strong> read, copy, scan content of, or upload your personal documents, PDFs, photos, videos, accounting/Tally files, emails, or banking/financial records.</li>
+          <li>We <strong>NEVER</strong> collect or upload your browser saved passwords, cookies, browsing history, or personal login credentials.</li>
+          <li><strong>Local-Only Wi-Fi Export:</strong> If you use the "Local Wi-Fi Passwords" tool, your saved Wi-Fi profiles are written strictly to a local Notepad file on your own Desktop and are <strong>NEVER transmitted to any cloud server</strong>.</li>
+        </ul>
+
+        <h3>3.3 Data Security, Storage &amp; Your Rights</h3>
+        <ul>
+          <li>All cloud communication is encrypted in transit via HTTPS/TLS, and local license vault files are AES-256 encrypted on your machine.</li>
+          <li>Access to service records is strictly restricted to authorized IM Creative administrators and, solely for active assigned support tickets, to the assigned registered IM Creative technician.</li>
+          <li>You may request review, correction, or deletion of your support ticket or diagnostic report records at any time by contacting <strong>info@imcreative.co.in</strong> or calling <strong>+91-9315844017</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 4: REMOTE SUPPORT & DISCLAIMER -->
+      <section id="tab-remote" class="doc-section">
+        <h2>4. Remote Support Consent &amp; Limitation of Liability</h2>
+
+        <h3>4.1 Authorized Remote Diagnostic &amp; Repair Consent</h3>
+        <ul>
+          <li>When you raise a Support Ticket or request remote technical assistance from IM Creative, you authorize IM Creative's Service Center and your assigned registered IM Creative Technician to remotely run diagnostic checks and safe repair actions on your authorized PC through the Software's encrypted remote tunnel.</li>
+          <li><strong>Strict Isolation &amp; Transparency:</strong> An assigned technician can access ONLY the specific PC linked to their active assigned ticket. Every remote command is logged visibly in real time on your PC screen with the Technician's Registration Number and Name. Once your ticket is marked <strong>Closed</strong>, remote access is revoked automatically and immediately.</li>
+          <li>You may terminate any active session at any moment by clicking <strong>Exit Studio</strong> or closing the application.</li>
+        </ul>
+
+        <h3>4.2 Data Backup &amp; System Repair Disclaimer</h3>
+        <div class="callout amber">
+          <strong>IMPORTANT BACKUP NOTICE:</strong> Although Ultra PC Diagnostic Studio includes automated Safety Restore Points and separates standard safe cleanups from Caution actions, users are strongly advised to maintain regular backups of critical personal and business files before running deep system repairs or disk cleanups.
+        </div>
+        <ul>
+          <li>The Software is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind regarding uninterrupted operation or recovery of already failing hardware.</li>
+          <li>IM Creative shall not be liable for any indirect, incidental, special, or consequential damages, including data loss resulting from pre-existing failing hard drives/SSDs, power failures, third-party malware/ransomware, Windows OS updates, or user-confirmed Caution deletions (such as emptying Recycle Bin, removing <code>Windows.old</code>, or uninstalling user applications).</li>
+          <li>In all cases, IM Creative's total cumulative liability under this Agreement shall not exceed the actual license fee paid by you to IM Creative for the current license term.</li>
+        </ul>
+      </section>
+
+      <!-- SECTION 5: NO REFUND & JURISDICTION -->
+      <section id="tab-refund" class="doc-section">
+        <h2>5. Strict No-Refund Policy &amp; Governing Law</h2>
+
+        <div class="callout warn">
+          <strong>STRICT NO-REFUND POLICY:</strong><br />
+          All purchases of <strong>IM Creative — Ultra PC Diagnostic Studio</strong> License Keys, Multi-PC Seat Packs, and Offline Activation Codes are <strong>FINAL AND NON-REFUNDABLE</strong>. Once a License Key or Activation Code is generated or delivered, no full or partial refund, cancellation, or monetary reversal will be issued under any circumstances.
+        </div>
+
+        <h3>5.1 License Support &amp; Hardware Migration</h3>
+        <ul>
+          <li>If you face any installation, activation, or technical issue on a supported Windows 10 / Windows 11 PC, IM Creative will provide prompt technical support via WhatsApp, phone, or remote session to resolve the issue.</li>
+          <li>If your licensed PC experiences motherboard replacement or hardware failure during an active license term, you may contact IM Creative Support to request a manual PC slot reset (subject to verification; original expiry date remains unchanged).</li>
+        </ul>
+
+        <h3>5.2 Governing Law &amp; Exclusive Jurisdiction</h3>
+        <p>
+          This Agreement, Privacy Policy, and any dispute or claim arising out of or relating to the Software or services provided by IM Creative shall be governed by and construed in accordance with the laws of <strong>India</strong>. Both parties irrevocably submit to the <strong>exclusive jurisdiction of the competent courts located in New Delhi, India</strong>.
+        </p>
+
+        <h3>5.3 Updates to Legal Terms</h3>
+        <p>
+          IM Creative reserves the right to update these legal terms and Privacy Policy to reflect software upgrades or legal compliance changes. Continued use of the Software after publication of updated terms constitutes acceptance of the revised policy.
+        </p>
+      </section>
+
+      <div class="contact-card">
+        <strong>Official Legal, Privacy &amp; Grievance Contact — IM Creative</strong><br />
+        Office Address: 1474A/13, Tughlakabad, New Delhi - 110044, India<br />
+        Helpline &amp; WhatsApp: <a href="tel:+919315844017" style="color:var(--blue-dark);font-weight:700;text-decoration:none;">+91-9315844017</a> &nbsp;|&nbsp;
+        Email: <a href="mailto:info@imcreative.co.in" style="color:var(--blue-dark);font-weight:700;text-decoration:none;">info@imcreative.co.in</a> &nbsp;|&nbsp;
+        Tech Support: <a href="mailto:tech.imcreative@gmail.com" style="color:var(--blue-dark);font-weight:700;text-decoration:none;">tech.imcreative@gmail.com</a> &nbsp;|&nbsp;
+        Website: <a href="https://www.imcreative.co.in/" target="_blank" rel="noopener" style="color:var(--blue-dark);font-weight:700;text-decoration:none;">www.imcreative.co.in</a>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; 2026 <strong>IM Creative</strong>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://www.imcreative.co.in/" target="_blank" rel="noopener">www.imcreative.co.in</a>
+        <span>|</span>
+        <a href="tel:+919315844017">Support: +91-9315844017</a>
+        <span>|</span>
+        <a href="/legal.html">Legal &amp; Privacy</a>
+        <span>|</span>
+        <span style="color:#94a3b8;font-weight:700;">v8.7.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function openTab(id) {
+      document.querySelectorAll('.doc-section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + id));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === id));
+    }
+    function switchTheme(m) {
+      document.body.classList.toggle('theme-dark', m === 'dark');
+      document.body.classList.toggle('theme-light', m !== 'dark');
+      localStorage.setItem('imc_theme', m);
+      const el = document.getElementById('themeSel');
+      if (el) el.value = m;
+    }
+    (function () {
+      switchTheme(localStorage.getItem('imc_theme') || 'light');
+      const h = (window.location.hash || '').replace('#', '').toLowerCase();
+      if (['eula', 'ip', 'privacy', 'remote', 'refund'].includes(h)) openTab(h);
+    })();
+  </script>
+</body>
+</html>

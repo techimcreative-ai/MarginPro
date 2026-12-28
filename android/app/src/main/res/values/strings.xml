@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IMC Mobile Diagnose</string>
+    <string name="accessibility_service_label">IM Creative Remote Control</string>
+    <string name="accessibility_service_desc">Optional remote navigation (Back, Home, Recents, Lock Screen, Notifications) for authorized IM Creative License dashboards.</string>
+</resources>

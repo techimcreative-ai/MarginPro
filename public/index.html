@@ -1,504 +1,1542 @@
+<!--
+  PROPRIETARY & CONFIDENTIAL — Copyright (c) 2026 IM Creative, New Delhi, India.
+  All Rights Reserved. Unauthorized copying, reverse engineering, modification,
+  or redistribution is strictly prohibited under the Indian Copyright Act, 1957
+  and Information Technology Act, 2000. Legal Terms: /legal.html
+-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="description" content="MarginPro by IM Creative — Free online Invoice 18% GST Basic Split, Department &amp; Company Share (1%–100%), and Net Profit Calculator." />
-  <title>MarginPro — Invoice GST &amp; Net Profit Calculator | IM Creative</title>
-  <link rel="manifest" href="manifest.json" />
+  <title>IM Creative — Ultra PC Studio | Official Multi-Platform Download &amp; Support</title>
+  <script>
+    // Anti-URL-Manipulation Guard: Any unknown or manipulated path snaps back to Main Landing Page '/'
+    (function () {
+      var p = window.location.pathname || '/';
+      if (p !== '/' && p !== '/index.html') {
+        window.location.replace('/');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --dark: #0f172a;
-      --dark-2: #1e293b;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --green: #059669;
-      --green-soft: #ecfdf5;
+      --canvas: #35355a;
+      --canvas-dark: #282846;
+      --card: #ffffff;
+      --ink: #313050;
+      --muted: #646982;
+      --blue: #4a90f2;
+      --blue-dark: #2563eb;
+      --blue-soft: #ebf4ff;
+      --amber: #f9a826;
+      --amber-soft: #fff7e6;
+      --green: #10b981;
+      --green-dark: #059669;
+      --border: #e6ebf5;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      font-family: 'Poppins', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--canvas);
+      color: var(--ink);
       line-height: 1.6;
-      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .bg-decor { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .bg-gear { position: absolute; opacity: 0.08; fill: #8ec5ff; }
+    .bg-gear.g1 { width: 220px; top: -50px; left: -50px; animation: spinSlow 28s linear infinite; }
+    .bg-gear.g2 { width: 170px; top: 38%; right: -45px; fill: #fbbf24; animation: spinRev 24s linear infinite; }
+    .bg-gear.g3 { width: 200px; bottom: -60px; left: 12%; animation: spinSlow 34s linear infinite; }
+
+    .page-wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 20px 18px 42px; }
+
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev  { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes floatY   { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    @keyframes floatAlt { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(7px); } }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes arrowBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    @keyframes domainFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes subtleGlow {
+      0%, 100% { box-shadow: 0 5px 0 #c1d8fa, 0 10px 20px rgba(37, 99, 235, 0.16), inset 0 2px 2px rgba(255, 255, 255, 0.95); }
+      50% { box-shadow: 0 5px 0 #b2cef8, 0 12px 26px rgba(37, 99, 235, 0.28), inset 0 2px 2px rgba(255, 255, 255, 0.95); }
+    }
+
+    .reveal { animation: fadeUp 0.65s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 18px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 34px rgba(17, 17, 40, 0.28);
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); transition: transform 0.25s ease; }
+    .brand:hover { transform: translateX(3px); }
+    .brand img { height: 46px; width: auto; object-fit: contain; display: block; }
+    .logo-fallback {
+      display: none; width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--blue), var(--ink));
+      color: #fff; font-weight: 800; font-size: 15px; align-items: center; justify-content: center;
+    }
+    .brand-title strong { display: block; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+    .brand-title span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 500; }
+
+    .nav-right-group { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .text-link { position: relative; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 0; transition: color 0.2s ease; }
+    .text-link::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2.5px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--amber)); transition: width 0.28s ease;
+    }
+    .text-link:hover { color: var(--blue-dark); }
+    .text-link:hover::after { width: 100%; }
+
+    .site-glass-btn {
+      position: relative; overflow: hidden; display: inline-flex; flex-direction: column; align-items: flex-start;
+      text-decoration: none; padding: 8px 18px 9px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 239, 255, 0.78) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(147, 197, 253, 0.85);
+      animation: subtleGlow 3s ease-in-out infinite;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .site-glass-btn::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 48%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0)); pointer-events: none;
+    }
+    .site-glass-btn::after {
+      content: ''; position: absolute; top: 0; left: -80%; width: 55%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      transform: skewX(-22deg); transition: left 0.6s ease; pointer-events: none;
+    }
+    .site-glass-btn:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .site-glass-btn:hover::after { left: 135%; }
+    .site-glass-btn:active { transform: translateY(2px); }
+    .go-mini { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--muted); line-height: 1.1; margin-bottom: 1px; position: relative; z-index: 1; }
+    .domain-big {
+      font-size: 17px; font-weight: 800; line-height: 1.25;
+      background: linear-gradient(90deg, #16217a, #0052ff, #f59e0b, #16217a);
+      background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: domainFlow 4.2s linear infinite; position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .domain-arrow { display: inline-block; transition: transform 0.22s ease; -webkit-text-fill-color: var(--blue-dark); }
+    .site-glass-btn:hover .domain-arrow { transform: translate(3px, -2px); }
+
+    .bento-hero { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 22px; margin-bottom: 20px; align-items: stretch; }
+    .white-card {
+      background: var(--card); border-radius: 22px; padding: 26px;
+      box-shadow: 0 18px 40px rgba(17, 17, 40, 0.3); position: relative; overflow: hidden;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .white-card:hover { transform: translateY(-3px); box-shadow: 0 24px 48px rgba(17, 17, 40, 0.36); }
+
+    .hero-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--blue-soft); color: var(--blue-dark);
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; width: fit-content; margin-bottom: 14px;
+    }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); animation: pulseDot 1.8s infinite; }
+    .hero-title { font-size: 31px; font-weight: 800; line-height: 1.2; color: var(--ink); margin-bottom: 8px; }
+    .typed-row { min-height: 30px; font-size: 17.5px; font-weight: 700; color: var(--blue-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+    .typed-highlight { background: linear-gradient(90deg, var(--blue-dark), var(--amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .cursor { display: inline-block; width: 2.5px; height: 20px; background: var(--amber); animation: blink 0.9s infinite; }
+    .hero-desc { color: var(--muted); font-size: 13.8px; margin-bottom: 16px; }
+
+    .illus-stage {
+      background: linear-gradient(180deg, #f6faff 0%, #eef5ff 100%);
+      border: 1px dashed #c7ddff; border-radius: 18px; padding: 14px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .illus-stage svg { width: 100%; max-width: 430px; height: auto; display: block; }
+    .spin-gear { transform-box: fill-box; transform-origin: center; animation: spinSlow 12s linear infinite; }
+    .spin-gear-rev { transform-box: fill-box; transform-origin: center; animation: spinRev 9s linear infinite; }
+    .float-badge { animation: floatY 3.4s ease-in-out infinite; }
+    .float-badge-2 { animation: floatAlt 3.8s ease-in-out infinite; }
+
+    .mini-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-step { background: #f8faff; border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; transition: transform 0.22s ease, border-color 0.22s ease; }
+    .mini-step:hover { transform: translateY(-3px); border-color: var(--blue); background: #ffffff; }
+    .step-num { display: inline-flex; width: 24px; height: 24px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 12px; font-weight: 700; align-items: center; justify-content: center; margin-bottom: 5px; }
+    .mini-step strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .mini-step small { display: block; font-size: 11.3px; color: var(--muted); line-height: 1.35; }
+
+    .dl-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .dl-header h2 { font-size: 20.5px; font-weight: 800; color: var(--ink); }
+    .os-active-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue-soft); color: var(--blue-dark);
+      border: 1px solid #bfdbfe; border-radius: 999px;
+      padding: 4px 12px; font-size: 12px; font-weight: 700;
+    }
+    .dl-sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    /* 3D Blur Glass Clean Download Button */
+    .dl-btn {
+      position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 15px 22px; border-radius: 15px;
+      background: linear-gradient(180deg, rgba(20, 198, 138, 0.92) 0%, rgba(5, 146, 102, 0.96) 100%);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(167, 243, 208, 0.78);
+      color: #ffffff; text-decoration: none; font-size: 17px; font-weight: 800; letter-spacing: 0.3px;
+      text-shadow: 0 1px 3px rgba(0, 56, 38, 0.45);
+      box-shadow: 0 6px 0 #047857, 0 14px 28px rgba(16, 185, 129, 0.34), inset 0 2px 2px rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      margin-bottom: 12px; cursor: pointer;
+    }
+    .dl-btn::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 46%; background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.02)); pointer-events: none; }
+    .dl-btn::before { content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: skewX(-22deg); transition: left 0.6s ease; pointer-events: none; z-index: 2; }
+    .dl-btn span { position: relative; z-index: 3; }
+    .dl-btn:hover { transform: translateY(-3px); filter: brightness(1.04); box-shadow: 0 8px 0 #047857, 0 20px 34px rgba(16, 185, 129, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.68); }
+    .dl-btn:hover::before { left: 135%; }
+    .dl-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #047857; }
+    .dl-btn.is-soon {
+      background: linear-gradient(180deg, rgba(71, 85, 105, 0.92) 0%, rgba(49, 48, 80, 0.96) 100%);
+      border-color: rgba(148, 163, 184, 0.55);
+      box-shadow: 0 5px 0 #1e1e38, 0 12px 24px rgba(15, 23, 42, 0.25), inset 0 2px 2px rgba(255, 255, 255, 0.32);
+    }
+    .dl-btn.is-soon:hover { transform: translateY(-1px); filter: none; box-shadow: 0 6px 0 #1e1e38, 0 14px 26px rgba(15, 23, 42, 0.3); }
+    .dl-arrow { display: inline-block; animation: arrowBounce 1.6s ease-in-out infinite; }
+    .dl-btn.is-soon .dl-arrow { animation: none; }
+
+    /* Google Play Store Strip (Shown when Android OS is active) */
+    .playstore-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1.5px solid #334155;
+      color: #f8fafc;
+      border-radius: 13px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12.2px;
+    }
+    .playstore-strip.visible { display: flex; }
+    .play-left { display: flex; align-items: center; gap: 10px; }
+    .play-icon-box {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .play-left strong { display: block; font-size: 12.8px; color: #ffffff; line-height: 1.2; }
+    .play-left small { display: block; font-size: 11px; color: #94a3b8; }
+    .play-badge-tag {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Compact 4-OS Switcher Bar (Placed neatly inside Hero Card above 1-2-3 steps) */
+    .os-switcher-bar {
+      background: linear-gradient(180deg, #1b1d33 0%, #151729 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 11px 12px 12px;
+      margin: 0 0 14px;
+      box-shadow: 0 12px 26px rgba(11, 12, 28, 0.28);
+    }
+    .os-switcher-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .os-switcher-label span { color: #6ee7b7; font-size: 10.5px; }
+    .os-switcher-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .os-tab-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1.8px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 10px 6px 9px;
       display: flex;
       flex-direction: column;
-    }
-    a { text-decoration: none; color: inherit; }
-
-    /* Navbar */
-    .nav {
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      border-bottom: 1px solid #1e293b;
-    }
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #94a3b8;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .os-switcher-bar .os-icon-wrap { width: 28px; height: 28px; }
+    .os-switcher-bar .os-tab-card svg { width: 24px; height: 24px; }
+    .os-switcher-bar .os-tab-name { font-size: 12.2px; }
+    .os-switcher-bar .os-tab-state { font-size: 9px; padding: 2px 6px; }
+    .os-tab-card:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(148, 163, 184, 0.35);
+      color: #e2e8f0;
     }
-    .brand-logo {
+    .os-tab-card.active {
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.14) 0%, rgba(37, 99, 235, 0.12) 100%);
+      border-color: #f97316;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35), 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+    .os-icon-wrap {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #3b82f6, #10b981);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 900;
-      font-size: 16px;
-      color: #fff;
+      transition: transform 0.22s ease, filter 0.22s ease;
     }
-    .brand-name {
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .os-tab-card:hover .os-icon-wrap { transform: scale(1.06); }
+    .os-tab-card svg {
+      width: 32px;
+      height: 32px;
+      fill: #7c859e;
+      transition: fill 0.22s ease;
     }
-    .ver-pill {
-      font-size: 11px;
+    .os-tab-card:hover svg { fill: #cbd5e1; }
+    .os-tab-card.active svg { fill: #fb923c; }
+    .os-tab-name {
+      font-size: 14px;
       font-weight: 700;
-      background: rgba(59, 130, 246, 0.22);
-      color: #93c5fd;
-      border: 1px solid rgba(147, 197, 253, 0.35);
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+    .os-tab-state {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #94a3b8;
     }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
+    .os-tab-state.live {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
     }
-    .nav-links a {
-      font-size: 14px;
-      font-weight: 600;
-      color: #cbd5e1;
-      transition: color 0.15s;
-    }
-    .nav-links a:hover { color: #fff; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: all 0.18s ease;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff !important;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-    .btn-outline-light {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff !important;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-    .btn-outline-light:hover {
-      background: rgba(255, 255, 255, 0.16);
-    }
-    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
-
-    /* Hero */
-    .hero {
-      background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%);
-      color: #fff;
-      padding: 68px 20px 64px;
-      text-align: center;
-    }
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-    .hero-tag {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(110, 231, 183, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 4.5vw, 3.1rem);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      font-size: 17px;
-      color: #cbd5e1;
-      max-width: 680px;
-      margin: 0 auto 28px;
-    }
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
+    .os-tab-card.active .os-tab-state:not(.live) {
+      background: rgba(249, 115, 22, 0.2);
+      color: #fdba74;
     }
 
-    /* Live Shareable Web Link Box */
-    .link-card {
-      background: rgba(30, 41, 59, 0.82);
-      border: 1px solid #334155;
-      border-radius: 14px;
-      padding: 16px 18px;
-      max-width: 680px;
-      margin: 0 auto;
-      text-align: left;
+    .feat-panel {
+      background: linear-gradient(180deg, #f4f9ff 0%, #eef5ff 100%);
+      border: 1.5px solid #cfe3ff; border-radius: 16px; padding: 14px 15px; margin-bottom: 12px;
+      transition: opacity 0.18s ease;
     }
-    .link-card-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #93c5fd;
-      margin-bottom: 10px;
+    .feat-top-strip {
+      text-align: center; font-size: 11.8px; font-weight: 700; color: var(--ink);
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #d7e5fb;
     }
-    .link-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
+    .feat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+    .feat-col h3 { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; line-height: 1.3; }
+    .feat-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+    .feat-list li {
+      display: flex; align-items: flex-start; gap: 7px;
+      font-size: 12px; font-weight: 500; color: var(--ink); line-height: 1.38;
     }
-    .link-input {
-      flex: 1;
-      min-width: 220px;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 13px;
+    .chk-dot {
+      flex-shrink: 0; width: 17px; height: 17px; border-radius: 50%; margin-top: 1px;
+      background: linear-gradient(180deg, #10b981, #059669); color: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.28);
     }
-    .btn-copy {
-      background: #10b981;
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+    .client-svc-box {
+      margin-top: 11px; padding: 11px 12px; border-radius: 13px;
+      background: rgba(219, 234, 254, 0.65); border: 1.5px solid #bfdbfe;
     }
-    .btn-copy:hover { background: #059669; }
+    .client-svc-box h3 { color: #1e3a8a; margin-bottom: 7px; }
+    .wa-lic-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+      text-decoration: none; text-align: center;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d; color: #854d0e;
+      border-radius: 12px; padding: 10px 13px; font-size: 12.4px; font-weight: 600;
+      margin-bottom: 10px; transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wa-lic-bar:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(245, 158, 11, 0.22); }
+    .wa-lic-bar strong { color: #713f12; font-weight: 800; }
+    @media (max-width: 600px) { .feat-grid-2 { grid-template-columns: 1fr; } }
 
-    /* Sections */
-    .section {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 54px 20px;
-    }
-    .section-head {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-    .section-head h2 {
-      font-size: 28px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .section-head p {
-      color: var(--muted);
-      font-size: 15.5px;
-    }
+    .smart-tip { background: #f1f5f9; border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--muted); }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .feature-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: #eff6ff;
-      color: #2563eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 14px;
-    }
-    .feature-card h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .feature-card p {
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .canvas-heading { text-align: center; color: #ffffff; margin: 12px 0 22px; }
+    .canvas-heading h2 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    .canvas-heading p { color: #cbd5f0; font-size: 14px; }
 
-    /* Formula Table */
-    .formula-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 30px; }
+    .sample-card {
+      background: var(--card); border-radius: 20px; padding: 22px 18px; text-align: center;
+      box-shadow: 0 14px 32px rgba(17, 17, 40, 0.28); border: 2px solid transparent;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .table-wrap { width: 100%; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 560px; }
-    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
-    th { background: #f1f5f9; font-weight: 700; color: #334155; }
-    code {
-      background: #eff6ff;
-      color: #1d4ed8;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 700;
-      font-size: 13px;
+    .sample-card:hover { transform: translateY(-7px); border-color: var(--amber); box-shadow: 0 22px 42px rgba(17, 17, 40, 0.42); }
+    .sample-card h3 { font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.28; margin-bottom: 4px; }
+    .sample-sub { font-size: 11.5px; font-weight: 600; color: var(--blue-dark); margin-bottom: 14px; }
+    .card-art { height: 116px; display: flex; align-items: center; justify-content: center; margin: 6px 0 14px; }
+    .card-art svg { width: 118px; height: 110px; transition: transform 0.3s ease; }
+    .sample-card:hover .card-art svg { transform: scale(1.07); }
+    .sample-card p { font-size: 12.8px; color: var(--muted); }
+
+    .support-card { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 28px; align-items: center; }
+    .support-left h2 { font-size: 24px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+    .support-left p { font-size: 13.8px; color: var(--muted); margin-bottom: 18px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .contact-tile {
+      display: block; text-decoration: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(244,248,255,0.9));
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
+      box-shadow: 0 3px 0 #e2e8f4; transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .contact-tile:hover { transform: translateY(-3px); border-color: var(--blue); }
+    .contact-tile small { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+    .contact-tile strong { font-size: 13.3px; color: var(--ink); word-break: break-word; }
+    .contact-tile:hover strong { color: var(--blue-dark); }
+
+    .remote-tip { background: var(--blue-soft); border: 1px solid #cfe3ff; color: #1e3a8a; border-radius: 12px; padding: 11px 14px; font-size: 12.8px; }
+
+    .wa-panel { text-align: center; }
+    .wa-img-box { border-radius: 16px; overflow: hidden; box-shadow: 0 12px 26px rgba(17, 17, 40, 0.16); margin-bottom: 16px; background: #140f8c; }
+    .wa-img-box img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; }
+    .wa-img-box:hover img { transform: scale(1.02); }
+    .wa-fallback { display: none; padding: 28px 20px; color: #ffffff; }
+
+    .wa-cta {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 15px 20px; border-radius: 14px;
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.92) 0%, rgba(21, 128, 61, 0.95) 100%);
+      border: 1.5px solid rgba(187, 247, 208, 0.72);
+      color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px;
+      text-shadow: 0 1px 3px rgba(5, 46, 22, 0.45);
+      box-shadow: 0 6px 0 #14532d, 0 14px 26px rgba(22, 163, 74, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.52);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .wa-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 0 #14532d, 0 18px 32px rgba(22, 163, 74, 0.44); }
+    .wa-cta:active { transform: translateY(3px); box-shadow: 0 2px 0 #14532d; }
+
+    footer { background: var(--canvas-dark); color: #cbd5f0; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 22px 18px; position: relative; z-index: 1; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a { color: #93c5fd; text-decoration: none; }
+    .footer-links a:hover { color: #ffffff; text-decoration: underline; }
+
+    /* Toast Popup for Upcoming Platforms */
+    .toast-box {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      background: #1e1e38; color: #fff; padding: 14px 18px; border-radius: 14px;
+      border: 1.5px solid #f97316; box-shadow: 0 14px 32px rgba(0,0,0,0.38);
+      font-size: 13px; max-width: 360px; display: none; line-height: 1.45;
     }
 
-    /* CTA Banner */
-    .cta-box {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #fff;
-      border-radius: 18px;
-      padding: 36px 24px;
-      text-align: center;
-      margin-top: 10px;
-    }
-    .cta-box h2 { font-size: 26px; font-weight: 800; margin-bottom: 10px; }
-    .cta-box p { color: #dbeafe; margin-bottom: 22px; font-size: 15.5px; }
+    @media (max-width: 980px) { .bento-hero, .support-card { grid-template-columns: 1fr; } .cards-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 680px) { .navbar { justify-content: center; text-align: center; } .nav-right-group { justify-content: center; gap: 14px; } .os-switcher-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .cards-4, .mini-steps, .contact-grid { grid-template-columns: 1fr; } .hero-title { font-size: 25px; } }
 
-    /* Footer */
-    .footer {
-      background: var(--dark);
-      color: #cbd5e1;
-      border-top: 1px solid #1e293b;
-      padding: 20px;
-      margin-top: auto;
-      font-size: 13px;
+    .admin-smart-bar {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(235, 244, 255, 0.95));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(147, 197, 253, 0.85); border-radius: 16px;
+      padding: 10px 18px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(17, 17, 40, 0.24); animation: fadeUp 0.4s ease both;
     }
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .admin-tag-wrap { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .admin-badge { background: linear-gradient(135deg, #2563eb, #1e1e38); color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .smart-nav-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .smart-pill {
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 11px; font-size: 12.5px; font-weight: 700;
+      color: var(--ink); background: rgba(255, 255, 255, 0.92); border: 1.5px solid #d7e4fb;
+      box-shadow: 0 3px 0 #c5d9fa, inset 0 1px 1px rgba(255,255,255,0.95);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+      cursor: pointer; font-family: inherit;
     }
-    .footer strong { color: #fff; }
-    .footer-ver {
-      background: #1e293b;
-      color: #93c5fd;
-      border: 1px solid #334155;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
+    .smart-pill:hover { transform: translateY(-2px); background: var(--blue-soft); color: var(--blue-dark); }
+    .smart-pill.active { background: linear-gradient(180deg, #3b82f6, #2563eb); color: #fff; border-color: #bfdbfe; box-shadow: 0 3px 0 #1d4ed8; }
+    .smart-pill.logout-pill { background: linear-gradient(180deg, #ef4444, #dc2626); color: #fff; border-color: #fecaca; box-shadow: 0 3px 0 #991b1b; }
+  
+    body.theme-dark {
+      --canvas: #16182c;
+      --canvas-dark: #0f1120;
+      --card: #1e223a;
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --blue-soft: rgba(59, 130, 246, 0.2);
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --border: rgba(148, 163, 184, 0.24);
     }
+    body.theme-dark .navbar { background: rgba(30, 34, 58, 0.96); }
+    body.theme-dark .mini-step, body.theme-dark .contact-tile, body.theme-dark .smart-tip {
+      background: #252a47; color: #f1f5f9; border-color: rgba(148, 163, 184, 0.25);
+    }
+    body.theme-dark .smart-pill { background: #252a47; color: #e2e8f0; border-color: rgba(148,163,184,0.3); }
+    body.theme-dark .admin-smart-bar { background: rgba(30, 34, 58, 0.96); border-color: rgba(96, 165, 250, 0.5); }
+    .imc-switch-group { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .imc-drop-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--blue-soft); color: var(--ink); font-size: 11.5px; font-weight: 700;
+    }
+    .imc-drop-pill select {
+      border: none; background: transparent; color: inherit; font-family: inherit;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; outline: none;
+    }
+    .imc-drop-pill select option { background: #272745; color: #ffffff; }
+    body.theme-dark .mini-step:hover { background: #2e3558; border-color: #60a5fa; }
+    body.theme-dark .remote-tip { background: rgba(59, 130, 246, 0.16); border-color: rgba(96, 165, 250, 0.45); color: #bfdbfe; }
+    body.theme-dark .site-glass-btn { background: linear-gradient(180deg, #272e4f, #1c223d); border-color: rgba(96, 165, 250, 0.55); box-shadow: 0 5px 0 #13172b; }
+    body.theme-dark .domain-big { background: linear-gradient(90deg, #93c5fd, #34d399, #fbbf24, #93c5fd); background-size: 240% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    body.theme-dark .status-pill, body.theme-dark .os-active-pill { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border-color: rgba(96, 165, 250, 0.4); }
+    body.theme-dark .sample-sub { color: #93c5fd; }
+    body.theme-dark .contact-tile { box-shadow: 0 3px 0 #14182b; }
+    body.theme-light .imc-drop-pill select option { background: #ffffff; color: #272745; }
+    body.theme-dark .feat-panel { background: linear-gradient(180deg, #232844 0%, #1d223b 100%); border-color: rgba(96, 165, 250, 0.35); }
+    body.theme-dark .feat-top-strip { border-bottom-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+    body.theme-dark .client-svc-box { background: rgba(37, 99, 235, 0.18); border-color: rgba(96, 165, 250, 0.42); }
+    body.theme-dark .client-svc-box h3 { color: #93c5fd; }
+    body.theme-dark .wa-lic-bar { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
+    body.theme-dark .wa-lic-bar strong { color: #fef08a; }
   </style>
 </head>
 <body>
 
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="./index.html" class="brand">
-        <div class="brand-logo">MP</div>
-        <div class="brand-name">MarginPro <span class="ver-pill">v1.2.0</span></div>
+  <div class="bg-decor" aria-hidden="true">
+    <svg class="bg-gear g1" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+    <svg class="bg-gear g2" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+    <svg class="bg-gear g3" viewBox="0 0 100 100"><path d="M43 6h14l3 11a34 34 0 0 1 9 4l10-6 10 10-6 10a34 34 0 0 1 4 9l11 3v14l-11 3a34 34 0 0 1-4 9l6 10-10 10-10-6a34 34 0 0 1-9 4l-3 11H43l-3-11a34 34 0 0 1-9-4l-10 6-10-10 6-10a34 34 0 0 1-4-9L2 57V43l11-3a34 34 0 0 1 4-9l-6-10 10-10 10 6a34 34 0 0 1 9-4L43 6zm7 28a16 16 0 1 0 0 32 16 16 0 0 0 0-32z"/></svg>
+  </div>
+
+  <div class="page-wrap">
+    <div id="adminSmartBarSlot"></div>
+
+    <header class="navbar reveal">
+      <a class="brand" href="http://www.imcreative.co.in/" target="_blank" rel="noopener">
+        <img src="IMC%20Logo%20200.png" alt="IM Creative Logo"
+             onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';" />
+        <div id="logoFallback" class="logo-fallback">IMC</div>
+        <div class="brand-title">
+          <strong>IM Creative</strong>
+          <span>IT Consultancy &amp; Services</span>
+        </div>
       </a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#formula">Formula</a>
-        <a href="./guide.html">User Guide</a>
-        <a href="./app.html" class="btn btn-primary btn-sm">Open Web App &rarr;</a>
+
+      <div class="nav-right-group">
+        <nav class="nav-links">
+          <a class="text-link" href="#download-section">Download</a>
+          <a class="text-link" href="#services-section">IT Services</a>
+          <a class="text-link" href="/mobile-user.html">&#128241; Mobile / iPhone Portal</a>
+          <a class="text-link" href="#support-section">Support</a>
+          <span class="imc-switch-group">
+            <span class="imc-drop-pill">&#127765;<select id="imcThemeSel" onchange="imcSwitchTheme(this.value)"><option value="light">Light Glass</option><option value="dark">Dark Slate</option></select></span>
+            <span class="imc-drop-pill">&#127760;<select id="imcLangSel" onchange="imcSwitchLang(this.value)"><option value="en">English</option><option value="hi">हिंदी</option></select></span>
+          </span>
+        </nav>
+
+        <a class="site-glass-btn" href="http://www.imcreative.co.in/" target="_blank" rel="noopener">
+          <span class="go-mini">Go to main site</span>
+          <span class="domain-big">www.imcreative.co.in <span class="domain-arrow">&#8599;</span></span>
+        </a>
+      </div>
+    </header>
+
+    <section id="download-section" class="bento-hero">
+
+      <div class="white-card hero-card reveal delay-1">
+        <div>
+          <div class="status-pill">
+            <span class="live-dot"></span>
+            <span id="badgeText">Official Verified Release &bull; Multi-Platform</span>
+          </div>
+
+          <h1 class="hero-title">Ultra PC Studio<br />Client PC Solution</h1>
+
+          <div class="typed-row" aria-live="polite">
+            <span id="typedText" class="typed-highlight">Handling Tough Tech Tasks</span>
+            <span class="cursor"></span>
+          </div>
+
+          <p class="hero-desc" id="heroDescText">
+            Official licensed diagnostic and technical support software by <strong>IM Creative</strong>.
+            Select your operating system below to download and launch your licensed Service Studio.
+          </p>
+
+          <div class="illus-stage">
+            <svg viewBox="0 0 460 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IM Creative Tech Diagnostic Illustration">
+              <ellipse cx="230" cy="118" rx="165" ry="74" fill="#dcecff" opacity="0.7" />
+              <circle cx="88" cy="60" r="28" fill="none" stroke="#9ec5fe" stroke-width="2" stroke-dasharray="5 5" />
+              <circle cx="378" cy="70" r="24" fill="none" stroke="#9ec5fe" stroke-width="2" stroke-dasharray="5 5" />
+              <g class="spin-gear" fill="#4a90f2">
+                <path d="M84 37h8l2 6a17 17 0 0 1 5 2l5-3 6 6-3 5a17 17 0 0 1 2 5l6 2v8l-6 2a17 17 0 0 1-2 5l3 5-6 6-5-3a17 17 0 0 1-5 2l-2 6h-8l-2-6a17 17 0 0 1-5-2l-5 3-6-6 3-5a17 17 0 0 1-2-5l-6-2v-8l6-2a17 17 0 0 1 2-5l-3-5 6-6 5 3a17 17 0 0 1 5-2l2-6zm4 15a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" />
+              </g>
+              <g class="spin-gear-rev" fill="#f9a826">
+                <path d="M374 51h7l1.5 5a14 14 0 0 1 4 1.5l4-2.5 5 5-2.5 4a14 14 0 0 1 1.5 4l5 1.5v7l-5 1.5a14 14 0 0 1-1.5 4l2.5 4-5 5-4-2.5a14 14 0 0 1-4 1.5l-1.5 5h-7l-1.5-5a14 14 0 0 1-4-1.5l-4 2.5-5-5 2.5-4a14 14 0 0 1-1.5-4l-5-1.5v-7l5-1.5a14 14 0 0 1 1.5-4l-2.5-4 5-5 4 2.5a14 14 0 0 1 4-1.5l1.5-5zm3.5 13a8 8 0 1 0 0 16 8 8 0 0 0 0-16z" />
+              </g>
+              <rect x="132" y="42" width="196" height="128" rx="12" fill="#313050" />
+              <rect x="142" y="52" width="176" height="106" rx="6" fill="#ffffff" />
+              <rect x="142" y="52" width="176" height="18" rx="6" fill="#4a90f2" />
+              <circle cx="153" cy="61" r="3" fill="#ffbc3b" />
+              <circle cx="163" cy="61" r="3" fill="#ffffff" opacity="0.85" />
+              <circle cx="173" cy="61" r="3" fill="#34d399" />
+              <rect x="154" y="80" width="76" height="32" rx="6" fill="#ebf4ff" />
+              <rect x="162" y="88" width="44" height="6" rx="3" fill="#4a90f2" />
+              <rect x="162" y="99" width="58" height="5" rx="2.5" fill="#93c5fd" />
+              <rect x="238" y="80" width="68" height="32" rx="6" fill="#fff7e6" />
+              <rect x="246" y="88" width="38" height="6" rx="3" fill="#f9a826" />
+              <rect x="246" y="99" width="50" height="5" rx="2.5" fill="#fcd34d" />
+              <rect x="154" y="120" width="152" height="28" rx="6" fill="#ecfdf5" />
+              <circle cx="168" cy="134" r="7" fill="#10b981" />
+              <path d="M165 134l2 2 4-4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" />
+              <rect x="182" y="129" width="72" height="5" rx="2.5" fill="#059669" />
+              <rect x="182" y="137" width="110" height="4" rx="2" fill="#6ee7b7" />
+              <path d="M112 172h236l12 14a6 6 0 0 1-5 10H105a6 6 0 0 1-5-10l12-14z" fill="#6aa9f8" />
+              <rect x="196" y="176" width="68" height="6" rx="3" fill="#dbeafe" />
+              <g class="float-badge">
+                <rect x="34" y="120" width="84" height="42" rx="12" fill="#ffffff" stroke="#cfe3ff" stroke-width="1.5" />
+                <circle cx="56" cy="141" r="11" fill="#4a90f2" />
+                <path d="M56 135v10m-4-4l4 4 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="74" y="135" width="34" height="5" rx="2.5" fill="#313050" />
+                <rect x="74" y="144" width="24" height="4" rx="2" fill="#94a3b8" />
+              </g>
+              <g class="float-badge-2">
+                <rect x="344" y="122" width="84" height="42" rx="12" fill="#ffffff" stroke="#fde0a3" stroke-width="1.5" />
+                <circle cx="366" cy="143" r="11" fill="#f9a826" />
+                <path d="M362 143l3 3 5.5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="384" y="137" width="34" height="5" rx="2.5" fill="#313050" />
+                <rect x="384" y="146" width="26" height="4" rx="2" fill="#94a3b8" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+<!-- AnyDesk-Style 4-OS Switcher Bar -->
+    <div class="os-switcher-bar reveal delay-2" role="tablist" aria-label="Select Operating System">
+      <div class="os-switcher-label">Select Operating System <span>4 Platforms</span></div>
+          <div class="os-switcher-grid">
+        <button type="button" class="os-tab-card active" id="osTab-windows" role="tab" aria-selected="true" onclick="selectOsPlatform('windows')">
+          <div class="os-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3.5l8.5-1.2v8.2H2V3.5zm9.6-1.3L22 0.7v9.8H11.6V2.2zM2 11.6h8.5v8.2L2 18.6v-7zm9.6 0H22v9.8l-10.4-1.5v-8.3z"/></svg>
+          </div>
+          <span class="os-tab-name">Windows</span>
+          <span class="os-tab-state live" id="osState-windows">Available</span>
+        </button>
+
+        <button type="button" class="os-tab-card" id="osTab-macos" role="tab" aria-selected="false" onclick="selectOsPlatform('macos')">
+          <div class="os-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.3c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.15 1.85-1.02 2.96 1.07.08 2.17-.53 2.84-1.34z"/></svg>
+          </div>
+          <span class="os-tab-name">macOS</span>
+          <span class="os-tab-state" id="osState-macos">Coming Soon</span>
+        </button>
+
+        <button type="button" class="os-tab-card" id="osTab-linux" role="tab" aria-selected="false" onclick="selectOsPlatform('linux')">
+          <div class="os-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2.3 0-4 1.8-4 4.3 0 1.3.3 2.5-.2 3.7-.7 1.6-2.3 3.2-2.3 5.5 0 1.4.6 2.6 1.5 3.4-.5.4-.8 1-.8 1.6 0 1.1 1.2 1.5 2.7 1.5 1.1 0 2-.3 2.5-.8.4.1.8.1 1.2.1s.8 0 1.2-.1c.5.5 1.4.8 2.5.8 1.5 0 2.7-.4 2.7-1.5 0-.6-.3-1.2-.8-1.6.9-.8 1.5-2 1.5-3.4 0-2.3-1.6-3.9-2.3-5.5-.5-1.2-.2-2.4-.2-3.7C16 3.8 14.3 2 12 2zm-1.4 4.4c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm2.8 0c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zM12 9.4c1.2 0 2.2.7 2.2 1.4 0 .6-1 1.2-2.2 1.2s-2.2-.6-2.2-1.2c0-.7 1-1.4 2.2-1.4zm0 3.8c1.9 0 3.4 1.7 3.4 3.8 0 1.2-.5 2.2-1.3 2.8-.6-.4-1.3-.6-2.1-.6s-1.5.2-2.1.6c-.8-.6-1.3-1.6-1.3-2.8 0-2.1 1.5-3.8 3.4-3.8z"/></svg>
+          </div>
+          <span class="os-tab-name">Linux</span>
+          <span class="os-tab-state" id="osState-linux">Coming Soon</span>
+        </button>
+
+        <button type="button" class="os-tab-card" id="osTab-android" role="tab" aria-selected="false" onclick="selectOsPlatform('android')">
+          <div class="os-icon-wrap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.81 10.81 0 0 0 1 18h22a10.81 10.81 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          </div>
+          <span class="os-tab-name">Android</span>
+          <span class="os-tab-state" id="osState-android">Coming Soon</span>
+        </button>
       </div>
     </div>
-  </nav>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-tag">100% Free &bull; Offline-Ready &bull; Desktop &amp; Mobile APK View</div>
-      <h1>Invoice GST &amp; Net Profit Calculator</h1>
-      <p>
-        Instantly remove 18% inclusive GST, calculate customizable Department &amp; Company percentage shares (1%&ndash;100%), and track multi-item Grand Total net profit or loss right from your browser.
-      </p>
-      <div class="hero-actions">
-        <a href="./app.html" class="btn btn-primary">&#128187; Launch MarginPro Web App</a>
-        <a href="./app.html?view=mobile" class="btn btn-outline-light">&#128241; Open Mobile APK View</a>
-        <a href="./guide.html" class="btn btn-outline-light">&#128214; User Guide</a>
-      </div>
-
-      <div class="link-card">
-        <div class="link-card-title">Direct Online App Web Link (Share with Anyone)</div>
-        <div class="link-row">
-          <input type="text" id="directAppUrl" class="link-input" readonly value="./app.html" />
-          <button type="button" class="btn-copy" id="copyUrlBtn" onclick="copyAppLink()">Copy App Link</button>
+        <div class="mini-steps">
+          <div class="mini-step">
+            <span class="step-num">1</span>
+            <strong id="step1Title">Download &amp; Open</strong>
+            <small id="step1Sub">Double-click downloaded file &amp; click Yes.</small>
+          </div>
+          <div class="mini-step">
+            <span class="step-num">2</span>
+            <strong id="step2Title">Enter License Key</strong>
+            <small id="step2Sub">Paste active key to unlock Service Page.</small>
+          </div>
+          <div class="mini-step">
+            <span class="step-num">3</span>
+            <strong id="step3Title">Auto-Updates</strong>
+            <small id="step3Sub">New versions install automatically.</small>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <section class="section" id="features">
-    <div class="section-head">
-      <h2>Built for Fast Invoice Data Entry</h2>
-      <p>Clean, accurate, and zero-dependency — works smoothly on desktop browsers and mobile WebView APKs.</p>
-    </div>
-    <div class="grid-3">
-      <div class="feature-card">
-        <div class="feature-icon">&divide;</div>
-        <h3>Exact 18% GST Basic Split</h3>
-        <p>Converts gross Lending and Sale prices to pre-GST basic values using the exact <strong>&divide; 1.18</strong> divisor with 2-decimal precision.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">%</div>
-        <h3>1% to 100% Share Dropdowns</h3>
-        <p>Customizable dropdown selectors for <strong>Department %</strong> (default 35%) and <strong>Company %</strong> (default 15%) calculated on Sale Basic.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#931;</div>
-        <h3>Multi-Item Invoice Grand Total</h3>
-        <p>Add unlimited items to an invoice table and immediately view column-wise totals plus a color-coded <strong>GRAND TOTAL (FINALLY)</strong> banner.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#128241;</div>
-        <h3>Dual Layout Switcher</h3>
-        <p>Toggle effortlessly between wide <strong>Desktop Web View</strong> and centered <strong>Mobile APK View</strong> without losing your entered numbers.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#128196;</div>
-        <h3>CSV Export &amp; Print Ready</h3>
-        <p>Download clean Excel-ready <code>.csv</code> reports including the Grand Total row, or print formatted invoice sheets in one click.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">&#128274;</div>
-        <h3>100% Private &amp; Auto-Saved</h3>
-        <p>All calculations run locally in your browser with automatic local save. No business data is ever uploaded to any external server.</p>
-      </div>
-    </div>
-  </section>
+      <div class="white-card reveal delay-2">
+        <div class="dl-header">
+          <h2 id="dlCardHeading">Download Official Software</h2>
+          <span class="os-active-pill" id="osActiveBadge">Windows</span>
+        </div>
+        <p class="dl-sub" id="dlCardSub">Direct verified release on IM Creative's official site.</p>
 
-  <section class="section" id="formula" style="padding-top: 10px;">
-    <div class="section-head">
-      <h2>Exact Calculation Formula</h2>
-      <p>Verified against your invoice spreadsheet logic down to the exact decimal.</p>
-    </div>
-    <div class="formula-box">
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Step</th>
-              <th>Field</th>
-              <th>Formula</th>
-              <th>Example (200 / 400)</th>
-              <th>Example (500 / 1,500)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>1</td><td><strong>Lending Basic</strong></td><td><code>Lending &divide; 1.18</code></td><td>169.49</td><td>423.73</td></tr>
-            <tr><td>2</td><td><strong>Sale Basic</strong></td><td><code>Sale &divide; 1.18</code></td><td>338.98</td><td>1,271.19</td></tr>
-            <tr><td>3</td><td><strong>Total Margin</strong></td><td><code>Sale Basic &minus; Lending Basic</code></td><td>169.49</td><td>847.46</td></tr>
-            <tr><td>4</td><td><strong>Department (35%)</strong></td><td><code>Sale Basic &times; Dept %</code></td><td>118.64</td><td>444.92</td></tr>
-            <tr><td>5</td><td><strong>Company (15%)</strong></td><td><code>Sale Basic &times; Company %</code></td><td>50.85</td><td>190.68</td></tr>
-            <tr style="background:#ecfdf5;"><td>6</td><td><strong>FINALLY (Net)</strong></td><td><code>Total Margin &minus; Dept &minus; Company</code></td><td><strong>0.00</strong></td><td><strong style="color:#059669;">+211.86</strong></td></tr>
-          </tbody>
-        </table>
+        <!-- Clean Crisp Download Button -->
+        <a id="dlBtn" class="dl-btn" href="#" aria-disabled="true" onclick="handleDownloadClick(event)">
+          <span class="dl-arrow" id="dlArrow">&#11015;</span>
+          <span id="dlBtnText">Download</span>
+        </a>
+
+        <!-- Google Play Store & Official APK Strip (Auto-shown for Android tab) -->
+        <div id="playStoreStrip" class="playstore-strip">
+          <div class="play-left">
+            <span class="play-icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z" fill="#38bdf8"/>
+                <path d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.6 0 2.1l-3.6 2.1-.1 0z" fill="#fbbf24"/>
+                <path d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z" fill="#f87171"/>
+                <path d="M16.1 9.3L5.2 3.2c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z" fill="#34d399"/>
+              </svg>
+            </span>
+            <div>
+              <strong id="playStripTitle">Google Play Store &amp; Official APK</strong>
+              <small id="playStripSub">Direct Verified APK Download &amp; Google Play Store Ready</small>
+            </div>
+          </div>
+          <span class="play-badge-tag" id="playStripTag">APK &bull; Play Store</span>
+        </div>
+
+        <!-- Dynamic OS-Specific Features, Hardware Tests & Included Client Services -->
+        <div class="feat-panel" id="featPanel">
+          <div class="feat-top-strip" id="featCompatLine">
+            Windows 10 / Windows 11 (64-bit &amp; 32-bit) &nbsp;&bull;&nbsp; 100% Safe &amp; Licensed
+          </div>
+          <div class="feat-grid-2">
+            <div class="feat-col">
+              <h3 id="featFixHead">Issues You Can Fix<br/>(1-Click Repair)</h3>
+              <ul class="feat-list" id="featFixList">
+                <li><span class="chk-dot">&#10003;</span><span>Slow PC, Junk &amp; Startup Speed Boost</span></li>
+                <li><span class="chk-dot">&#10003;</span><span>Antivirus Quick &amp; USB Pendrive Scan</span></li>
+                <li><span class="chk-dot">&#10003;</span><span>Printer Queue, Internet &amp; LAN Sharing Fix</span></li>
+                <li><span class="chk-dot">&#10003;</span><span>Missing Drivers &amp; Safe App Updates</span></li>
+                <li><span class="chk-dot">&#10003;</span><span>System File Repair &amp; Safety Restore Backup</span></li>
+              </ul>
+            </div>
+            <div class="feat-col">
+              <h3 id="featTestHead">Hardware Tests Included</h3>
+              <ul class="feat-list" id="featTestList">
+                <li><span class="chk-dot">&#10003;</span><span>16-Point Health Check + Before/After Report</span></li>
+                <li><span class="chk-dot">&#10003;</span><span>Speaker (L/R), Mic, LCD Screen &amp; Keyboard Test</span></li>
+                <li><span class="chk-dot">&#10003;</span><span>Disk Health &amp; Memory Diagnostic</span></li>
+              </ul>
+              <div class="client-svc-box">
+                <h3 id="featSvcHead">Included Client Services</h3>
+                <ul class="feat-list" id="featSvcList">
+                  <li><span class="chk-dot">&#10003;</span><span>In-App Support Ticket &amp; Live Technician Tracking</span></li>
+                  <li><span class="chk-dot">&#10003;</span><span>Instant Remote IT Support (Quick Assist)</span></li>
+                  <li><span class="chk-dot">&#10003;</span><span>Single-PC, Multi-PC Office &amp; AMC Plans</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a id="waLicBar" class="wa-lic-bar" href="https://wa.me/919315844017?text=Hello%20IM%20Creative%2C%20I%20would%20like%20to%20purchase%20a%20License%20Key%20for%20Ultra%20PC%20Studio." target="_blank" rel="noopener">
+          <span>&#128274; <span id="waLicPrompt">Need a License Key? Instant Activation on WhatsApp:</span> <strong>+91-9315844017</strong></span>
+        </a>
+
+        <div class="smart-tip" id="smartTipLine">
+          <strong>Windows First-Run Tip:</strong> If Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong> to launch the official software safely.
+        </div>
+        <div class="smart-tip" style="margin-top:8px;text-align:center;">
+          &#128737; Protected by <strong>IM Creative</strong> Copyright &amp; <strong>Zero Data Selling</strong> Policy. By downloading or activating, you accept our <a href="/legal.html" target="_blank" rel="noopener" style="color:var(--blue-dark);font-weight:700;text-decoration:none;">License Agreement (EULA), Privacy Policy &amp; Strict No-Refund Terms</a>.
+        </div>
       </div>
+
+    </section>
+    <div id="services-section" class="canvas-heading reveal">
+      <h2>Trusted IT Consultancy &amp; Technical Services</h2>
+      <p>Complete individual &amp; business IT solutions by IM Creative, New Delhi</p>
     </div>
 
-    <div class="cta-box" style="margin-top: 40px;">
-      <h2>Ready to Calculate Your Invoice Margins?</h2>
-      <p>Open MarginPro directly in your browser — no login, no installation, and 100% free.</p>
-      <a href="./app.html" class="btn" style="background:#fff;color:#1e3a8a;">Launch MarginPro App Now &rarr;</a>
-    </div>
-  </section>
+    <section class="cards-4">
+      <div class="sample-card reveal">
+        <div>
+          <h3>Handling Tough<br />Tech Tasks</h3>
+          <div class="sample-sub">Computer Services &amp; Repair</div>
+          <div class="card-art">
+            <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="56" r="42" fill="#ebf4ff" />
+              <g class="spin-gear" fill="#4a90f2">
+                <path d="M56 14h8l1.5 5a15 15 0 0 1 4 1.5l4-2.5 5 5-2.5 4a15 15 0 0 1 1.5 4l5 1.5v8l-5 1.5a15 15 0 0 1-1.5 4l2.5 4-5 5-4-2.5a15 15 0 0 1-4 1.5l-1.5 5h-8l-1.5-5a15 15 0 0 1-4-1.5l-4 2.5-5-5 2.5-4a15 15 0 0 1-1.5-4l-5-1.5v-8l5-1.5a15 15 0 0 1 1.5-4l-2.5-4 5-5 4 2.5a15 15 0 0 1 4-1.5L56 14zm4 14a9 9 0 1 0 0 18 9 9 0 0 0 0-18z"/>
+              </g>
+              <rect x="26" y="48" width="68" height="42" rx="7" fill="#313050" />
+              <rect x="31" y="53" width="58" height="31" rx="4" fill="#ffffff" />
+              <rect x="38" y="60" width="28" height="5" rx="2.5" fill="#f9a826" />
+              <rect x="38" y="69" width="44" height="4" rx="2" fill="#93c5fd" />
+              <rect x="18" y="92" width="84" height="7" rx="3.5" fill="#6aa9f8" />
+            </svg>
+          </div>
+        </div>
+        <p>Complete desktop and laptop troubleshooting, hardware repair, and speed optimisation by skilled experts.</p>
+      </div>
 
-  <footer class="footer">
+      <div class="sample-card reveal delay-1">
+        <div>
+          <h3>Ideas For Better<br />Tech Repair</h3>
+          <div class="sample-sub">Live PC Diagnostics</div>
+          <div class="card-art">
+            <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="56" r="42" fill="#fff7e6" />
+              <rect x="36" y="18" width="48" height="76" rx="10" fill="#313050" />
+              <rect x="41" y="25" width="38" height="62" rx="6" fill="#6aa9f8" />
+              <rect x="20" y="34" width="42" height="18" rx="6" fill="#f9a826" />
+              <rect x="27" y="41" width="28" height="4" rx="2" fill="#ffffff" />
+              <rect x="52" y="56" width="46" height="18" rx="6" fill="#ffffff" stroke="#cfe3ff" />
+              <rect x="60" y="63" width="30" height="4" rx="2" fill="#4a90f2" />
+              <circle cx="88" cy="30" r="10" fill="#4a90f2" />
+              <path d="M84 30l3 3 5-5.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+        <p>Instant hardware health checks, RAM &amp; storage scan, and live reporting through Ultra PC Studio.</p>
+      </div>
+
+      <div class="sample-card reveal delay-2">
+        <div>
+          <h3>Quality Service<br />In Tech Repair</h3>
+          <div class="sample-sub">Networking &amp; Office AMC</div>
+          <div class="card-art">
+            <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="56" r="42" fill="#ebf4ff" />
+              <path d="M34 52a14 14 0 0 1 26-7 16 16 0 0 1 28 11c0 8-6 14-14 14H36c-7 0-12-5-12-12 0-5 4-9 10-6z" fill="#4a90f2" />
+              <path d="M52 57v-10m-4 4l4-4 4 4M68 47v10m-4-4l4 4 4-4" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="34" cy="84" r="10" fill="#f9a826" />
+              <circle cx="60" cy="88" r="10" fill="#10b981" />
+              <circle cx="86" cy="84" r="10" fill="#313050" />
+              <path d="M56 88l3 3 5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+        <p>Reliable office networking, Wi-Fi &amp; printer sharing, and Annual Maintenance Contracts (AMC) for zero downtime.</p>
+      </div>
+
+      <div class="sample-card reveal delay-3">
+        <div>
+          <h3>Simplifying Tech<br />Simplifying You</h3>
+          <div class="sample-sub">Custom PCs &amp; Remote Support</div>
+          <div class="card-art">
+            <svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="56" r="42" fill="#ebf4ff" />
+              <rect x="24" y="26" width="72" height="50" rx="8" fill="#313050" />
+              <rect x="30" y="32" width="60" height="38" rx="4" fill="#f9a826" />
+              <rect x="36" y="40" width="32" height="22" rx="4" fill="#ffffff" />
+              <rect x="40" y="45" width="22" height="4" rx="2" fill="#4a90f2" />
+              <rect x="40" y="52" width="16" height="4" rx="2" fill="#93c5fd" />
+              <rect x="72" y="40" width="14" height="22" rx="4" fill="#ebf4ff" />
+              <rect x="48" y="76" width="24" height="9" fill="#6aa9f8" />
+              <rect x="36" y="85" width="48" height="6" rx="3" fill="#4a90f2" />
+            </svg>
+          </div>
+        </div>
+        <p>Branded &amp; custom-assembled workstations, genuine IT hardware, and fast remote support whenever you need it.</p>
+      </div>
+    </section>
+
+    <section id="support-section" class="white-card support-card reveal">
+      <div class="support-left">
+        <h2>Contact IM Creative Technical Support</h2>
+        <p>Need a License Key, remote PC assistance, or AMC support? Reach our team directly by phone, WhatsApp, or email.</p>
+
+        <div class="contact-grid">
+          <a class="contact-tile" href="tel:+919315844017">
+            <small>Helpline &amp; WhatsApp</small>
+            <strong>+91-9315844017</strong>
+          </a>
+          <a class="contact-tile" href="mailto:tech.imcreative@gmail.com">
+            <small>Technical Support Email</small>
+            <strong>tech.imcreative@gmail.com</strong>
+          </a>
+          <a class="contact-tile" href="mailto:info@imcreative.co.in">
+            <small>General &amp; Sales Email</small>
+            <strong>info@imcreative.co.in</strong>
+          </a>
+          <div class="contact-tile">
+            <small>Office Address</small>
+            <strong>1474A/13, Tughlakabad, New Delhi - 110044</strong>
+          </div>
+        </div>
+
+        <div class="remote-tip">
+          &#9889; <strong>Instant Remote Session:</strong> Press <strong>Ctrl + Win + Q</strong> on your Windows keyboard to launch Microsoft Quick Assist when guided by our support engineer.
+        </div>
+      </div>
+
+      <div class="wa-panel">
+        <div class="wa-img-box">
+          <img src="WhatsAppQR%20copy.png" alt="IM Creative Customer Support on WhatsApp +91-9315844017"
+               onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='WhatsAppQR%20copy.jpg';}else{this.style.display='none';document.getElementById('waFallback').style.display='block';}" />
+          <div id="waFallback" class="wa-fallback">
+            <h3>IM Creative WhatsApp Support</h3>
+            <p>Instant technical help &amp; License Key support on <strong>+91-9315844017</strong></p>
+          </div>
+        </div>
+        <a class="wa-cta" href="https://wa.me/919315844017?text=Hello%20IM%20Creative%20Support%2C%20I%20need%20technical%20assistance%20for%20Ultra%20PC%20Studio." target="_blank" rel="noopener">
+          <span>&#128172; Start WhatsApp Support (+91-9315844017)</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
     <div class="footer-inner">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <strong>MarginPro</strong>
-        <span class="footer-ver">Version 1.2.0</span>
-        <span>&mdash; Invoice GST &amp; Net Profit Calculator</span>
-      </div>
-      <div>
-        Created by <strong>IM Creative</strong> &nbsp;|&nbsp; &copy; <span class="js-year">2026</span> IM Creative. All rights reserved.
+      <div>&copy; 2026 <strong>IM Creative</strong>. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="https://www.imcreative.co.in/" target="_blank" rel="noopener">www.imcreative.co.in</a>
+        <span>|</span>
+        <a href="tel:+919315844017">Support: +91-9315844017</a>
+        <span>|</span>
+        <a href="/legal.html" target="_blank" rel="noopener">Legal &amp; Privacy Policy</a>
+        <span>|</span>
+        <span id="footerVer" style="color:#94a3b8;font-weight:700;">v8.7.0</span>
       </div>
     </div>
   </footer>
 
+  <div id="platformToast" class="toast-box"></div>
+
   <script>
-    (function () {
-      const yr = new Date().getFullYear();
-      document.querySelectorAll('.js-year').forEach(el => el.textContent = yr);
+    const phrases = [
+      'Handling Tough Tech Tasks',
+      'Quality Service In Tech Repair',
+      'Simplifying Tech, Simplifying You',
+      'Happy Tech, Happy Life'
+    ];
+    let pIndex = 0, cIndex = phrases[0].length, deleting = true;
+    const typedEl = document.getElementById('typedText');
 
-      const urlInput = document.getElementById('directAppUrl');
-      try {
-        const resolved = new URL('app.html', window.location.href).href;
-        urlInput.value = resolved;
-      } catch (e) {
-        urlInput.value = './app.html';
-      }
-    })();
-
-    function copyAppLink() {
-      const inp = document.getElementById('directAppUrl');
-      const btn = document.getElementById('copyUrlBtn');
-      const val = inp.value;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => {
-          btn.textContent = 'Copied!';
-          setTimeout(() => btn.textContent = 'Copy App Link', 2000);
-        });
+    function runTypewriter() {
+      const current = phrases[pIndex];
+      if (!deleting) {
+        cIndex++;
+        typedEl.textContent = current.slice(0, cIndex);
+        if (cIndex === current.length) { deleting = true; return setTimeout(runTypewriter, 2000); }
+        return setTimeout(runTypewriter, 65);
       } else {
-        inp.select();
-        document.execCommand('copy');
-        btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = 'Copy App Link', 2000);
+        cIndex--;
+        typedEl.textContent = current.slice(0, cIndex);
+        if (cIndex === 0) { deleting = false; pIndex = (pIndex + 1) % phrases.length; return setTimeout(runTypewriter, 320); }
+        return setTimeout(runTypewriter, 35);
       }
     }
+    setTimeout(runTypewriter, 1800);
+
+    // Live release URLs per OS (populated from /version.json)
+    const OS_RELEASES = {
+      windows: { available: true, url: '#' },
+      macos:   { available: false, url: '' },
+      linux:   { available: false, url: '' },
+      android: { available: false, url: '', playStoreUrl: '' }
+    };
+
+    const OS_CONTENT = {
+      en: {
+        windows: {
+          label: 'Windows',
+          heroTitle: 'Ultra PC Studio<br />Client PC Solution',
+          dlSub: "Direct verified Windows release on IM Creative's official site.",
+          step1Title: 'Download & Open', step1Sub: 'Double-click downloaded file & click Yes.',
+          step2Title: 'Enter License Key', step2Sub: 'Paste active key to unlock Service Page.',
+          step3Title: 'Auto-Updates', step3Sub: 'New versions install automatically.',
+          compat: 'Windows 10 / Windows 11 (64-bit & 32-bit)  •  100% Safe & Licensed',
+          fixHead: 'Issues You Can Fix<br/>(1-Click Repair)',
+          fixItems: [
+            'Slow PC, Junk & Startup Speed Boost',
+            'Antivirus Quick & USB Pendrive Scan',
+            'Printer Queue, Internet & LAN Sharing Fix',
+            'Missing Drivers & Safe App Updates',
+            'System File Repair & Safety Restore Backup'
+          ],
+          testHead: 'Hardware Tests Included',
+          testItems: [
+            '16-Point Health Check + Before/After Report',
+            'Speaker (L/R), Mic, LCD Screen & Keyboard Test',
+            'Disk Health & Memory Diagnostic'
+          ],
+          svcHead: 'Included Client Services',
+          svcItems: [
+            'In-App Support Ticket & Live Technician Tracking',
+            'Instant Remote IT Support (Quick Assist)',
+            'Single-PC, Multi-PC Office & AMC Plans'
+          ],
+          tipHtml: '<strong>Windows First-Run Tip:</strong> If Windows SmartScreen appears, click <strong>More info &rarr; Run anyway</strong> to launch the official software safely.',
+          toastHtml: '<strong>Windows Release Ready</strong><br/>Your official Windows installer download is starting.'
+        },
+        macos: {
+          label: 'macOS',
+          heroTitle: 'Ultra PC Studio<br />for macOS (MacBook &amp; iMac)',
+          dlSub: 'Native Apple Silicon (M1–M4) &amp; Intel Mac diagnostic edition.',
+          step1Title: 'Download & Install', step1Sub: 'Open .dmg installer & drag to Applications.',
+          step2Title: 'Enter License Key', step2Sub: 'Activate with your IM Creative License Key.',
+          step3Title: 'Auto-Updates', step3Sub: 'Seamless macOS updates in background.',
+          compat: 'macOS 12 Monterey to macOS 15 Sequoia (M1–M4 & Intel)  •  100% Safe & Licensed',
+          fixHead: 'Issues You Can Fix<br/>(1-Click Mac Repair)',
+          fixItems: [
+            'Mac Speed Boost, App Cache & Junk Cleanup',
+            'Wi-Fi Drop, DNS Reset & Network Lag Fix',
+            'Login Startup Items & Background App Control',
+            'macOS Disk First Aid & Permission Repair',
+            'Safari/Chrome Cache & Security Health Audit'
+          ],
+          testHead: 'Mac Hardware Tests Included',
+          testItems: [
+            'Battery Health, Cycle Count & Thermal Check',
+            'Speaker (L/R), Mic, Retina Display & Keyboard Test',
+            'Apple SSD SMART Health & Memory Pressure Scan'
+          ],
+          svcHead: 'Included Client Services',
+          svcItems: [
+            'In-App Support Ticket & Live Technician Tracking',
+            'Instant Remote Mac Technical Assistance',
+            'Single-Mac, Studio Fleet & Office AMC Plans'
+          ],
+          tipHtml: '<strong>macOS Install Tip:</strong> Open the downloaded <strong>.dmg</strong> file, drag <strong>IMC Client PC</strong> to <strong>Applications</strong>, and on first launch Right-Click &rarr; <strong>Open</strong>.',
+          toastHtml: '<strong>&#127822; macOS Edition — Coming Soon</strong><br/>macOS (M1–M4 & Intel) build is in our upgrade pipeline right after Linux. Windows is live now!'
+        },
+        linux: {
+          label: 'Linux',
+          heroTitle: 'Ultra PC Studio<br />for Linux Workstations',
+          dlSub: 'Lightweight diagnostic & repair studio for Ubuntu, Debian, Mint &amp; Fedora.',
+          step1Title: 'Download Package', step1Sub: 'Install .deb package or run portable AppImage.',
+          step2Title: 'Enter License Key', step2Sub: 'Unlock Studio with your IM Creative Key.',
+          step3Title: 'Auto-Updates', step3Sub: 'Verified Linux updates automatically.',
+          compat: 'Ubuntu, Debian, Linux Mint, Fedora & RHEL (64-bit)  •  100% Safe & Licensed',
+          fixHead: 'Issues You Can Fix<br/>(1-Click Linux Repair)',
+          fixItems: [
+            'System Cache, Journal Logs & Package Junk Cleanup',
+            'NetworkManager, DNS & Wi-Fi Connection Fix',
+            'Broken Packages, Dependencies & Update Repair',
+            'Systemd Startup Services & RAM/Swap Optimization',
+            'Firewall Status & Root Security Audit Check'
+          ],
+          testHead: 'Linux Hardware Tests Included',
+          testItems: [
+            '16-Point Linux Hardware & Kernel Health Report',
+            'Audio Output, Mic, Display & Keyboard Test',
+            'NVMe/SSD SMART Health & RAM Diagnostic'
+          ],
+          svcHead: 'Included Client Services',
+          svcItems: [
+            'In-App Support Ticket & Live Technician Tracking',
+            'Instant Remote Linux Workstation Assistance',
+            'Developer PC, Linux Server & Office AMC Plans'
+          ],
+          tipHtml: '<strong>Linux Install Tip:</strong> Double-click the downloaded <strong>.deb</strong> package to install (or run <code>sudo apt install ./IMC_Client_Linux_*.deb</code>) and launch <strong>IMC Client PC</strong>.',
+          toastHtml: '<strong>&#128039; Linux Edition — Next Upgrade Step</strong><br/>Ubuntu, Debian & Fedora support is being built next! Meanwhile, Windows version is active.'
+        },
+        android: {
+          label: 'Android',
+          heroTitle: 'Mobile Diagnose App<br />for Android Smartphones',
+          dlSub: 'Complete phone health, battery &amp; hardware check — Google Play Store &amp; Official APK.',
+          step1Title: 'Play Store / APK', step1Sub: 'Install from Google Play Store or official APK.',
+          step2Title: 'Activate App', step2Sub: 'Sign in or enter your IM Creative License Key.',
+          step3Title: '1-Tap Phone Check', step3Sub: 'Run full battery, sensor & speed diagnostics.',
+          compat: 'Android 9.0+ Phones & Tablets (Google Play Store & Official APK)  •  100% Safe',
+          fixHead: 'Issues You Can Fix<br/>(1-Tap Mobile Care)',
+          fixItems: [
+            'Phone Storage Junk & Heavy App Cache Cleaner',
+            'Background Battery Drain & RAM Speed Booster',
+            'Wi-Fi Speed, Mobile Data & DNS Ping Fix',
+            'Harmful App & App-Permission Privacy Check',
+            'Device Overheating & Storage Health Alert'
+          ],
+          testHead: 'Phone Hardware Tests Included',
+          testItems: [
+            'Battery Health, Charging Speed & Temp Report',
+            'Touch Screen, Dead Pixel, Speaker, Mic & Vibration',
+            'Front/Rear Camera, Fingerprint, GPS & Sensors'
+          ],
+          svcHead: 'Google Play & Client Services',
+          svcItems: [
+            'Official Google Play Store & Verified APK Release',
+            'In-App Support Ticket & Live Technician Chat',
+            'Personal Phone, Family & Business Device Plans'
+          ],
+          tipHtml: '<strong>Google Play Store &amp; APK Note:</strong> Our Android Mobile Diagnose App will be published on <strong>Google Play Store</strong> as well as direct APK download here in the final stage.',
+          toastHtml: '<strong>&#128241; Android App (Google Play Store & APK)</strong><br/>Mobile Diagnose App will be launched in the final phase on Google Play Store & direct APK!'
+        }
+      },
+      hi: {
+        windows: {
+          label: 'Windows',
+          heroTitle: 'अल्ट्रा पीसी स्टूडियो<br />क्लाइंट पीसी सॉल्यूशन',
+          dlSub: 'IM Creative की आधिकारिक वेबसाइट से सुरक्षित Windows सॉफ्टवेयर।',
+          step1Title: 'डाउनलोड और ओपन', step1Sub: 'डाउनलोड की गई फाइल खोलें और Yes दबाएं।',
+          step2Title: 'लाइसेंस की डालें', step2Sub: 'सर्विस पेज अनलॉक करने के लिए एक्टिव की डालें।',
+          step3Title: 'ऑटो-अपडेट्स', step3Sub: 'नए वर्जन अपने आप इंस्टॉल होते रहेंगे।',
+          compat: 'Windows 10 / Windows 11 (64-bit और 32-bit)  •  100% सुरक्षित और लाइसेंस्ड',
+          fixHead: '1-क्लिक में ठीक होने वाली समस्याएं',
+          fixItems: [
+            'स्लो पीसी, जंक सफाई और स्टार्टअप स्पीड बूस्ट',
+            'एंटीवायरस क्विक और USB पेनड्राइव स्कैन',
+            'प्रिंटर क्यू, इंटरनेट और LAN शेयरिंग फिक्स',
+            'मिसिंग ड्राइवर और सेफ ऐप अपडेट्स',
+            'सिस्टम फाइल रिपेयर और सेफ्टी रिस्टोर बैकअप'
+          ],
+          testHead: 'शामिल हार्डवेयर टेस्ट',
+          testItems: [
+            '16-पॉइंट हेल्थ चेक + पहले/बाद की तुलना रिपोर्ट',
+            'स्पीकर (L/R), माइक, LCD स्क्रीन और कीबोर्ड टेस्ट',
+            'डिस्क हेल्थ और मेमोरी जांच'
+          ],
+          svcHead: 'शामिल क्लाइंट सेवाएं',
+          svcItems: [
+            'ऐप के अंदर सपोर्ट टिकट और लाइव टेक्नीशियन ट्रैकिंग',
+            'तुरंत रिमोट IT सहायता (Quick Assist)',
+            'सिंगल-पीसी, मल्टी-पीसी ऑफिस और AMC प्लान'
+          ],
+          tipHtml: '<strong>Windows सुझाव:</strong> पहली बार चलाने पर SmartScreen दिखे तो <strong>More info &rarr; Run anyway</strong> पर क्लिक करें।',
+          toastHtml: '<strong>Windows सॉफ्टवेयर तैयार है</strong><br/>आपका आधिकारिक Windows डाउनलोड शुरू हो रहा है।'
+        },
+        macos: {
+          label: 'macOS',
+          heroTitle: 'अल्ट्रा पीसी स्टूडियो<br />macOS (MacBook और iMac) के लिए',
+          dlSub: 'Apple Silicon (M1–M4) और Intel Mac के लिए विशेष संस्करण।',
+          step1Title: 'डाउनलोड और इंस्टॉल', step1Sub: '.dmg फाइल खोलें और Applications में डालें।',
+          step2Title: 'लाइसेंस की डालें', step2Sub: 'अपनी IM Creative लाइसेंस की से एक्टिवेट करें।',
+          step3Title: 'ऑटो-अपडेट्स', step3Sub: 'macOS पर नए अपडेट्स अपने आप मिलेंगे।',
+          compat: 'macOS 12 Monterey से macOS 15 Sequoia (M1–M4 और Intel)  •  100% सुरक्षित',
+          fixHead: '1-क्लिक में ठीक होने वाली Mac समस्याएं',
+          fixItems: [
+            'Mac स्पीड बूस्ट, ऐप कैश और जंक सफाई',
+            'Wi-Fi ड्रॉप, DNS रीसेट और नेटवर्क सुधार',
+            'लॉगिन स्टार्टअप ऐप्स और बैकग्राउंड कंट्रोल',
+            'macOS डिस्क फर्स्ट एड और परमिशन रिपेयर',
+            'ब्राउज़र कैश और सिक्योरिटी हेल्थ जांच'
+          ],
+          testHead: 'शामिल Mac हार्डवेयर टेस्ट',
+          testItems: [
+            'बैटरी हेल्थ, साइकिल काउंट और हीटिंग जांच',
+            'स्पीकर (L/R), माइक, रेटिना स्क्रीन और कीबोर्ड टेस्ट',
+            'Apple SSD हेल्थ और मेमोरी स्कैन'
+          ],
+          svcHead: 'शामिल क्लाइंट सेवाएं',
+          svcItems: [
+            'ऐप के अंदर सपोर्ट टिकट और लाइव टेक्नीशियन ट्रैकिंग',
+            'तुरंत रिमोट Mac तकनीकी सहायता',
+            'सिंगल-Mac, स्टूडियो और ऑफिस AMC प्लान'
+          ],
+          tipHtml: '<strong>macOS सुझाव:</strong> डाउनलोड की गई <strong>.dmg</strong> फ़ाइल खोलें, ऐप को <strong>Applications</strong> में ड्रैग करें और पहली बार Right-Click &rarr; <strong>Open</strong> करें।',
+          toastHtml: '<strong>&#127822; macOS वर्जन — जल्द आ रहा है</strong><br/>Linux के बाद macOS (M1–M4 और Intel) वर्जन तैयार किया जाएगा।'
+        },
+        linux: {
+          label: 'Linux',
+          heroTitle: 'अल्ट्रा पीसी स्टूडियो<br />Linux कंप्यूटर के लिए',
+          dlSub: 'Ubuntu, Debian, Linux Mint और Fedora के लिए हल्का और तेज़ संस्करण।',
+          step1Title: 'पैकेज डाउनलोड करें', step1Sub: '.deb फाइल इंस्टॉल करें या AppImage चलाएं।',
+          step2Title: 'लाइसेंस की डालें', step2Sub: 'अपनी IM Creative की से स्टूडियो अनलॉक करें।',
+          step3Title: 'ऑटो-अपडेट्स', step3Sub: 'नए Linux अपडेट्स अपने आप मिलेंगे।',
+          compat: 'Ubuntu, Debian, Linux Mint, Fedora और RHEL (64-bit)  •  100% सुरक्षित',
+          fixHead: '1-क्लिक में ठीक होने वाली Linux समस्याएं',
+          fixItems: [
+            'सिस्टम कैश, लॉग्स और पैकेज जंक सफाई',
+            'NetworkManager, DNS और Wi-Fi कनेक्शन फिक्स',
+            'ब्रोकन पैकेज और सिस्टम अपडेट रिपेयर',
+            'स्टार्टअप सर्विसेज और RAM/Swap स्पीड सुधार',
+            'फ़ायरवॉल और सिक्योरिटी ऑडिट जांच'
+          ],
+          testHead: 'शामिल Linux हार्डवेयर टेस्ट',
+          testItems: [
+            '16-पॉइंट Linux हार्डवेयर और कर्नेल हेल्थ रिपोर्ट',
+            'ऑडियो, माइक, डिस्प्ले और कीबोर्ड टेस्ट',
+            'NVMe/SSD हेल्थ और RAM जांच'
+          ],
+          svcHead: 'शामिल क्लाइंट सेवाएं',
+          svcItems: [
+            'ऐप के अंदर सपोर्ट टिकट और लाइव टेक्नीशियन ट्रैकिंग',
+            'तुरंत रिमोट Linux सहायता',
+            'डेवलपर PC, Linux सर्वर और ऑफिस AMC प्लान'
+          ],
+          tipHtml: '<strong>Linux सुझाव:</strong> डाउनलोड की गई <strong>.deb</strong> फ़ाइल पर डबल-क्लिक करके इंस्टॉल करें और मेन्यू से <strong>IMC Client PC</strong> खोलें।',
+          toastHtml: '<strong>&#128039; Linux वर्जन — अगले चरण में आ रहा है</strong><br/>Ubuntu, Debian और Fedora के लिए सॉफ्टवेयर अगले स्टेप में तैयार होगा।'
+        },
+        android: {
+          label: 'Android',
+          heroTitle: 'मोबाइल डायग्नोज़ ऐप<br />Android स्मार्टफोन के लिए',
+          dlSub: 'फ़ोन की बैटरी, स्टोरेज और हार्डवेयर जांच — Google Play Store और आधिकारिक APK।',
+          step1Title: 'Play Store / APK', step1Sub: 'Google Play Store या आधिकारिक APK से इंस्टॉल करें।',
+          step2Title: 'ऐप एक्टिवेट करें', step2Sub: 'अपनी IM Creative लाइसेंस की से अनलॉक करें।',
+          step3Title: '1-टैप फ़ोन जांच', step3Sub: 'बैटरी, सेंसर और स्पीड की पूरी रिपोर्ट देखें।',
+          compat: 'Android 9.0+ फ़ोन और टैबलेट (Google Play Store और आधिकारिक APK)  •  100% सुरक्षित',
+          fixHead: '1-टैप में ठीक होने वाली मोबाइल समस्याएं',
+          fixItems: [
+            'फ़ोन स्टोरेज जंक और भारी ऐप कैश सफाई',
+            'बैकग्राउंड बैटरी ड्रेन और RAM स्पीड बूस्टर',
+            'Wi-Fi स्पीड, मोबाइल डेटा और DNS पिंग सुधार',
+            'हानिकारक ऐप्स और प्राइवेसी परमिशन जांच',
+            'फ़ोन ओवरहीटिंग और स्टोरेज हेल्थ अलर्ट'
+          ],
+          testHead: 'शामिल फ़ोन हार्डवेयर टेस्ट',
+          testItems: [
+            'बैटरी हेल्थ, चार्जिंग स्पीड और तापमान रिपोर्ट',
+            'टच स्क्रीन, डेड पिक्सेल, स्पीकर, माइक और वाइब्रेशन टेस्ट',
+            'फ्रंट/बैक कैमरा, फिंगरप्रिंट, GPS और सेंसर जांच'
+          ],
+          svcHead: 'Google Play और क्लाइंट सेवाएं',
+          svcItems: [
+            'आधिकारिक Google Play Store और वेरिफाइड APK रिलीज़',
+            'ऐप के अंदर सपोर्ट टिकट और लाइव टेक्नीशियन चैट',
+            'पर्सनल फ़ोन, फ़ैमिली और बिज़नेस डिवाइस प्लान'
+          ],
+          tipHtml: '<strong>Google Play Store सूचना:</strong> हमारा Android मोबाइल ऐप अंतिम चरण में <strong>Google Play Store</strong> और यहाँ डायरेक्ट APK दोनों पर उपलब्ध होगा।',
+          toastHtml: '<strong>&#128241; Android मोबाइल ऐप (Google Play Store)</strong><br/>मोबाइल ऐप सबसे अंतिम चरण में Google Play Store और APK पर लॉन्च होगा!'
+        }
+      }
+    };
+
+    let currentOs = 'windows';
+    let currentLang = localStorage.getItem('imc_lang') || 'en';
+    let toastTimer = null;
+
+    function showPlatformToast(html) {
+      const box = document.getElementById('platformToast');
+      box.innerHTML = html;
+      box.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { box.style.display = 'none'; }, 4200);
+    }
+
+    function renderFeatList(ulId, items) {
+      const ul = document.getElementById(ulId);
+      if (!ul || !items) return;
+      ul.innerHTML = items.map(function (txt) {
+        return '<li><span class="chk-dot">&#10003;</span><span>' + txt + '</span></li>';
+      }).join('');
+    }
+
+    function selectOsPlatform(osKey) {
+      if (!OS_CONTENT.en[osKey]) osKey = 'windows';
+      currentOs = osKey;
+
+      ['windows', 'macos', 'linux', 'android'].forEach(function (k) {
+        const tab = document.getElementById('osTab-' + k);
+        if (tab) {
+          const active = (k === osKey);
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
+
+      const langPack = OS_CONTENT[currentLang] || OS_CONTENT.en;
+      const d = langPack[osKey] || langPack.windows;
+      const rel = OS_RELEASES[osKey] || { available: false, url: '' };
+
+      const badge = document.getElementById('osActiveBadge');
+      if (badge) badge.textContent = d.label;
+
+      const ht = document.querySelector('.hero-title');
+      if (ht) ht.innerHTML = d.heroTitle;
+
+      const ds = document.getElementById('dlCardSub');
+      if (ds) ds.innerHTML = d.dlSub;
+
+      const s1t = document.getElementById('step1Title'); if (s1t) s1t.textContent = d.step1Title;
+      const s1s = document.getElementById('step1Sub'); if (s1s) s1s.textContent = d.step1Sub;
+      const s2t = document.getElementById('step2Title'); if (s2t) s2t.textContent = d.step2Title;
+      const s2s = document.getElementById('step2Sub'); if (s2s) s2s.textContent = d.step2Sub;
+      const s3t = document.getElementById('step3Title'); if (s3t) s3t.textContent = d.step3Title;
+      const s3s = document.getElementById('step3Sub'); if (s3s) s3s.textContent = d.step3Sub;
+
+      const fc = document.getElementById('featCompatLine'); if (fc) fc.textContent = d.compat;
+      const fh = document.getElementById('featFixHead'); if (fh) fh.innerHTML = d.fixHead;
+      const th = document.getElementById('featTestHead'); if (th) th.textContent = d.testHead;
+      const svh = document.getElementById('featSvcHead'); if (svh) svh.textContent = d.svcHead;
+      renderFeatList('featFixList', d.fixItems);
+      renderFeatList('featTestList', d.testItems);
+      renderFeatList('featSvcList', d.svcItems);
+
+      const tip = document.getElementById('smartTipLine');
+      if (tip) tip.innerHTML = d.tipHtml;
+
+      // Google Play Store strip visibility for Android
+      const playStrip = document.getElementById('playStoreStrip');
+      if (playStrip) {
+        playStrip.classList.toggle('visible', osKey === 'android');
+      }
+
+      // WhatsApp License link tailored per OS
+      const waBar = document.getElementById('waLicBar');
+      if (waBar) {
+        const msg = 'Hello IM Creative, I would like a License Key for Ultra PC Studio (' + d.label + ').';
+        waBar.href = 'https://wa.me/919315844017?text=' + encodeURIComponent(msg);
+      }
+
+      // Clean Download Button text: strictly "Download" when live!
+      const btn = document.getElementById('dlBtn');
+      const btnText = document.getElementById('dlBtnText');
+      const arrow = document.getElementById('dlArrow');
+      if (rel.available && rel.url && rel.url !== '#') {
+        btn.href = rel.url;
+        btn.classList.remove('is-soon');
+        btn.removeAttribute('aria-disabled');
+        if (arrow) arrow.innerHTML = '&#11015;';
+        if (btnText) btnText.textContent = (currentLang === 'hi') ? 'डाउनलोड' : 'Download';
+      } else if (rel.available) {
+        // Windows before /version.json finishes loading
+        btn.href = '#';
+        btn.classList.remove('is-soon');
+        if (arrow) arrow.innerHTML = '&#11015;';
+        if (btnText) btnText.textContent = (currentLang === 'hi') ? 'डाउनलोड' : 'Download';
+      } else {
+        btn.href = '#download-section';
+        btn.classList.add('is-soon');
+        btn.setAttribute('aria-disabled', 'true');
+        if (arrow) arrow.innerHTML = '&#9203;';
+        if (btnText) btnText.textContent = (currentLang === 'hi') ? 'डाउनलोड (जल्द आ रहा है)' : 'Download (Coming Soon)';
+      }
+    }
+
+    function handleDownloadClick(e) {
+      const rel = OS_RELEASES[currentOs] || { available: false, url: '' };
+      const langPack = OS_CONTENT[currentLang] || OS_CONTENT.en;
+      const d = langPack[currentOs] || langPack.windows;
+      if (!rel.available) {
+        e.preventDefault();
+        showPlatformToast(d.toastHtml);
+        return false;
+      }
+      if (!rel.url || rel.url === '#') {
+        e.preventDefault();
+        showPlatformToast(
+          currentLang === 'hi'
+            ? '<strong>डाउनलोड लिंक लोड हो रहा है...</strong><br/>कृपया 2 सेकंड बाद पुनः क्लिक करें या WhatsApp (+91-9315844017) पर संपर्क करें।'
+            : '<strong>Loading Official Release...</strong><br/>Please click again in a moment or contact WhatsApp support (+91-9315844017).'
+        );
+        return false;
+      }
+      return true;
+    }
+
+    function detectInitialOs() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qOs = (params.get('os') || window.location.hash.replace('#', '') || '').toLowerCase();
+        if (['windows', 'macos', 'linux', 'android'].includes(qOs)) return qOs;
+        const ua = (navigator.userAgent || '').toLowerCase();
+        if (ua.includes('android')) return 'android';
+        if (ua.includes('mac os') || ua.includes('macintosh')) return 'macos';
+        if (ua.includes('linux') && !ua.includes('android')) return 'linux';
+      } catch (e) {}
+      return 'windows';
+    }
+
+    async function loadVersion() {
+      try {
+        const res = await fetch('/version.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('unavailable');
+        const data = await res.json();
+
+        const ver = data.latestVersion || '8.6.1';
+        const dlUrl = data.downloadUrl || '#';
+
+        const fv = document.getElementById('footerVer');
+        if (fv) fv.textContent = 'v' + ver;
+
+        if (dlUrl && dlUrl !== '#') {
+          OS_RELEASES.windows = { available: true, url: dlUrl };
+        }
+        if (data.platforms) {
+          ['windows', 'macos', 'linux', 'android'].forEach(function (k) {
+            const p = data.platforms[k];
+            if (p && p.downloadUrl) {
+              OS_RELEASES[k] = {
+                available: true,
+                url: p.downloadUrl,
+                playStoreUrl: p.playStoreUrl || ''
+              };
+              const st = document.getElementById('osState-' + k);
+              if (st) {
+                st.textContent = (currentLang === 'hi') ? 'उपलब्ध' : 'Available';
+                st.classList.add('live');
+              }
+              if (k === 'android') {
+                const pTag = document.getElementById('playStripTag');
+                if (pTag) pTag.textContent = p.playStoreUrl ? 'Play Store Live' : 'APK Live';
+              }
+            }
+          });
+        }
+        selectOsPlatform(currentOs);
+      } catch (err) {
+        selectOsPlatform(currentOs);
+      }
+    }
+
+    selectOsPlatform(detectInitialOs());
+    loadVersion();
+  </script>
+
+  <!-- Silent Admin Session Check (Completely invisible to clients / public users) -->
+  <script src="/__/firebase/10.12.2/firebase-app-compat.js"></script>
+  <script src="/__/firebase/10.12.2/firebase-auth-compat.js"></script>
+  <script src="/__/firebase/init.js"></script>
+  <script>
+    (function () {
+      try {
+        if (typeof firebase === 'undefined' || !firebase.auth) return;
+        const ADMIN_HASH = 'ac86425205388c0d65113a16c20d8924f626e01241c9013bf3ecf6a6300172f9';
+        async function isAuthAdmin(email) {
+          if (!email || !window.crypto || !crypto.subtle) return false;
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(email).trim().toLowerCase()));
+          const hex = Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+          return hex === ADMIN_HASH;
+        }
+        firebase.auth().onAuthStateChanged(async function (user) {
+          if (!user || !(await isAuthAdmin(user.email))) return;
+          const slot = document.getElementById('adminSmartBarSlot');
+          if (!slot || slot.dataset.mounted === '1') return;
+          slot.dataset.mounted = '1';
+          const bar = document.createElement('div');
+          bar.className = 'admin-smart-bar';
+          const left = document.createElement('div');
+          left.className = 'admin-tag-wrap';
+          left.innerHTML = '<span class="admin-badge">Admin Smart Menu</span><span>IM Creative Admin</span>';
+          const right = document.createElement('div');
+          right.className = 'smart-nav-pills';
+          const p = [
+            ['/', '&#127968; Main Landing', true],
+            ['/service.html', '&#128187; Service Studio', false],
+            ['/' + 'dash' + 'board.html', '&#128187; PC Dashboard', false],
+            ['/mobile-admin.html', '&#128241; Mobile &amp; iPhone Admin', false],
+            ['/' + 'tickets-' + 'admin.html', '&#127915; Support Tickets', false],
+            ['/' + 'license-' + 'admin.html', '&#128273; License Manager', false]
+          ];
+          p.forEach(function (it) {
+            const a = document.createElement('a');
+            a.href = it[0];
+            a.className = 'smart-pill' + (it[2] ? ' active' : '');
+            a.innerHTML = it[1];
+            right.appendChild(a);
+          });
+          const btnOut = document.createElement('button');
+          btnOut.type = 'button';
+          btnOut.className = 'smart-pill logout-pill';
+          btnOut.innerHTML = '&#128274; Logout';
+          btnOut.onclick = function () { firebase.auth().signOut().then(function () { window.location.reload(); }); };
+          right.appendChild(btnOut);
+          bar.appendChild(left);
+          bar.appendChild(right);
+          slot.appendChild(bar);
+        });
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    const IMC_IDX_UI = {
+      en: {
+        dlHead: 'Download Official Software',
+        servHead: 'Trusted IT Consultancy & Technical Services',
+        supHead: 'Contact IM Creative Technical Support',
+        navDl: 'Download', navSv: 'IT Services', navSp: 'Support',
+        waPrompt: 'Need a License Key? Instant Activation on WhatsApp:',
+        playTitle: 'Google Play Store & Official APK',
+        playSub: 'Direct Verified APK Download & Google Play Store Ready',
+        playTag: 'Coming Last',
+        stateAvail: 'Available',
+        stateSoon: 'Coming Soon',
+        statePlay: 'Play Store Soon'
+      },
+      hi: {
+        dlHead: 'आधिकारिक सॉफ्टवेयर डाउनलोड करें',
+        servHead: 'विश्वसनीय IT कंसल्टेंसी और तकनीकी सेवाएं',
+        supHead: 'IM Creative तकनीकी सहायता से संपर्क करें',
+        navDl: 'डाउनलोड', navSv: 'IT सेवाएं', navSp: 'सहायता',
+        waPrompt: 'लाइसेंस की चाहिए? WhatsApp पर तुरंत एक्टिवेशन:',
+        playTitle: 'Google Play Store और आधिकारिक APK',
+        playSub: 'मोबाइल ऐप Play Store और डायरेक्ट डाउनलोड दोनों पर उपलब्ध होगा',
+        playTag: 'अंतिम चरण में',
+        stateAvail: 'उपलब्ध',
+        stateSoon: 'जल्द आ रहा है',
+        statePlay: 'Play Store जल्द'
+      }
+    };
+    function imcSwitchTheme(m) {
+      document.body.classList.toggle('theme-dark', m === 'dark');
+      document.body.classList.toggle('theme-light', m !== 'dark');
+      localStorage.setItem('imc_theme', m);
+      var el = document.getElementById('imcThemeSel'); if (el) el.value = m;
+    }
+    function imcSwitchLang(l) {
+      currentLang = (l === 'hi') ? 'hi' : 'en';
+      localStorage.setItem('imc_lang', currentLang);
+      var el = document.getElementById('imcLangSel'); if (el) el.value = currentLang;
+      var d = IMC_IDX_UI[currentLang] || IMC_IDX_UI.en;
+      var dh = document.getElementById('dlCardHeading'); if (dh) dh.textContent = d.dlHead;
+      var sh = document.querySelector('#services-section h2'); if (sh) sh.textContent = d.servHead;
+      var sp = document.querySelector('.support-left h2'); if (sp) sp.textContent = d.supHead;
+      var wp = document.getElementById('waLicPrompt'); if (wp) wp.textContent = d.waPrompt;
+      var pt = document.getElementById('playStripTitle'); if (pt) pt.textContent = d.playTitle;
+      var ps = document.getElementById('playStripSub'); if (ps) ps.textContent = d.playSub;
+      var pg = document.getElementById('playStripTag'); if (pg) pg.textContent = d.playTag;
+
+      ['windows', 'macos', 'linux', 'android'].forEach(function (k) {
+        var st = document.getElementById('osState-' + k);
+        if (!st) return;
+        if (OS_RELEASES[k] && OS_RELEASES[k].available) {
+          st.textContent = d.stateAvail;
+        } else if (k === 'android') {
+          st.textContent = d.statePlay;
+        } else {
+          st.textContent = d.stateSoon;
+        }
+      });
+
+      var nlinks = document.querySelectorAll('.nav-links .text-link');
+      if (nlinks.length >= 3) { nlinks[0].textContent = d.navDl; nlinks[1].textContent = d.navSv; nlinks[2].textContent = d.navSp; }
+      selectOsPlatform(currentOs);
+    }
+    (function(){
+      imcSwitchTheme(localStorage.getItem('imc_theme') || 'light');
+      imcSwitchLang(localStorage.getItem('imc_lang') || 'en');
+    })();
   </script>
 </body>
 </html>

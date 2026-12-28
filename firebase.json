@@ -4,7 +4,83 @@
     "ignore": [
       "firebase.json",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.bat",
+      "**/*.ps1"
+    ],
+    "redirects": [
+      {
+        "source": "/download",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/download.html",
+        "destination": "/",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/dashboard",
+        "destination": "/dashboard.html"
+      },
+      {
+        "source": "/license-admin",
+        "destination": "/license-admin.html"
+      },
+      {
+        "source": "/tickets",
+        "destination": "/tickets-admin.html"
+      },
+      {
+        "source": "/tickets-admin",
+        "destination": "/tickets-admin.html"
+      },
+      {
+        "source": "/service",
+        "destination": "/service.html"
+      },
+      {
+        "source": "/legal",
+        "destination": "/legal.html"
+      },
+      {
+        "source": "/privacy",
+        "destination": "/legal.html"
+      },
+      {
+        "source": "/terms",
+        "destination": "/legal.html"
+      },
+      {
+        "source": "/eula",
+        "destination": "/legal.html"
+      },
+      {
+        "source": "/mobile",
+        "destination": "/mobile-user.html"
+      },
+      {
+        "source": "/mobile-user",
+        "destination": "/mobile-user.html"
+      },
+      {
+        "source": "/mobile-dashboard",
+        "destination": "/mobile-user.html"
+      },
+      {
+        "source": "/iphone",
+        "destination": "/mobile-user.html"
+      },
+      {
+        "source": "/mobile-admin",
+        "destination": "/mobile-admin.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
     ],
     "headers": [
       {
@@ -16,14 +92,34 @@
           },
           {
             "key": "X-Frame-Options",
-            "value": "SAMEORIGIN"
+            "value": "DENY"
           },
           {
             "key": "Referrer-Policy",
             "value": "strict-origin-when-cross-origin"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/version.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
           }
         ]
       }
     ]
+  },
+  "database": {
+    "rules": "database.rules.json"
   }
 }

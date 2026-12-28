@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>IM Creative — Mobile Diagnose &amp; Remote Studio</title>
+  <style>
+    :root {
+      --bg: #0f1325;
+      --card: #1a2038;
+      --card2: #222947;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --blue-d: #1d4ed8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      background: linear-gradient(180deg, #0d1121 0%, #161c36 100%);
+      color: var(--ink); overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      min-height: 100dvh;
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: calc(18px + env(safe-area-inset-top, 0px));
+      padding-right: calc(16px + env(safe-area-inset-right, 0px));
+      padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      padding-left: calc(16px + env(safe-area-inset-left, 0px));
+    }
+    .app-shell { width: 100%; max-width: 440px; margin: auto; display: flex; flex-direction: column; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 13px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+    }
+    .brand h1 { margin: 0; font-size: 15.5px; line-height: 1.2; }
+    .brand small { color: var(--muted); font-size: 11px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+    .pill.warn { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(251, 191, 36, 0.45); }
+    .pill.crit { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(248, 113, 113, 0.45); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .card h2 { margin: 0 0 7px; font-size: 15px; }
+    .card p { margin: 0 0 10px; font-size: 12.2px; color: var(--muted); line-height: 1.45; }
+    .input {
+      width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--card2); color: var(--ink); font-size: 14px; font-weight: 600;
+      margin-bottom: 10px; outline: none; font-family: inherit;
+    }
+    .input:focus { border-color: var(--blue); }
+    .btn {
+      width: 100%; border: none; border-radius: 12px; padding: 12px 13px;
+      font-size: 13.5px; font-weight: 800; color: #fff; cursor: pointer;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      box-shadow: 0 4px 0 #1e3a8a; font-family: inherit; margin-bottom: 8px;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #1e3a8a; }
+    .btn.green { background: linear-gradient(180deg, #10b981, #059669); box-shadow: 0 4px 0 #065f46; }
+    .btn.slate { background: var(--card2); border: 1px solid var(--border); box-shadow: none; color: #e2e8f0; }
+    .btn.amber { background: linear-gradient(180deg, #f59e0b, #d97706); box-shadow: 0 4px 0 #92400e; }
+    .btn.red { background: linear-gradient(180deg, #ef4444, #dc2626); box-shadow: 0 4px 0 #991b1b; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .stat-box { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; }
+    .stat-box small { display: block; font-size: 10.5px; color: var(--muted); margin-bottom: 2px; }
+    .stat-box strong { font-size: 13.5px; color: #fff; }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 11px; }
+    .tab {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      border-radius: 10px; padding: 8px 2px; font-size: 10.8px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .tab.active { background: var(--blue-d); color: #fff; border-color: #60a5fa; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .perm-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--card2); border: 1px solid var(--border); border-radius: 11px;
+      padding: 9px 11px; margin-bottom: 7px; font-size: 12px;
+    }
+    .perm-row strong { display: block; font-size: 12.2px; }
+    .perm-row small { display: block; font-size: 10.5px; color: var(--muted); }
+    .perm-btn {
+      border: none; border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; background: #2563eb; color: #fff;
+    }
+    .perm-btn.ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 9px; background: var(--card2);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px; margin-bottom: 10px; font-size: 12px;
+    }
+    .check-row input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--green); flex-shrink: 0; }
+    .link-btn {
+      background: none; border: none; color: #60a5fa; font-weight: 700; font-size: 12px;
+      padding: 0; text-decoration: underline; cursor: pointer; margin-bottom: 10px; display: inline-block; text-align: left;
+    }
+    .err-box { background: rgba(239,68,68,0.16); border: 1px solid rgba(248,113,113,0.45); color: #fecaca; border-radius: 11px; padding: 10px; font-size: 12px; margin-bottom: 10px; display: none; }
+    .ok-box { background: rgba(16,185,129,0.16); border: 1px solid rgba(52,211,153,0.45); color: #a7f3d0; border-radius: 11px; padding: 10px; font-size: 12px; margin-bottom: 10px; display: none; }
+    .dev-id-chip {
+      font-family: monospace; font-size: 11.8px; background: #0f172a; border: 1px dashed #475569;
+      border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; color: #93c5fd;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .modal-bg { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.86); z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #141a30; border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 480px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 13px 15px; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 14.5px; }
+    .modal-body { padding: 14px 15px; overflow-y: auto; font-size: 12.2px; color: #cbd5e1; line-height: 1.55; }
+    .modal-foot { padding: 12px 15px; border-top: 1px solid var(--border); display: flex; gap: 8px; }
+    #touchOverlay { position: fixed; inset: 0; z-index: 1200; display: none; flex-direction: column; background: #ef4444; }
+    #touchOverlay.open { display: flex; }
+    #touchGrid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(6, 1fr); gap: 5px; padding: 12px; }
+    .t-cell { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 6px; }
+    .t-cell.hit { background: rgba(16, 185, 129, 0.85); border-color: #fff; }
+    .touch-bar { background: rgba(15, 23, 42, 0.94); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; }
+    .touch-bar button { border: none; border-radius: 8px; padding: 7px 11px; font-weight: 700; cursor: pointer; background: #2563eb; color: #fff; }
+    .foot { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+  <div class="topbar">
+    <div class="brand">
+      <img src="imc_logo.png" alt="IM Creative" style="width:40px;height:40px;object-fit:contain;background:transparent;" onerror="this.style.display='none';document.getElementById('imcLogoFb').style.display='flex';" />
+      <div id="imcLogoFb" class="brand-icon" style="display:none;">IMC</div>
+      <div>
+        <h1>IM Creative Mobile</h1>
+        <small id="subDeviceName">Android Remote &amp; Diagnose Studio</small>
+      </div>
+    </div>
+    <span class="pill" id="topBadge">Locked</span>
+  </div>
+
+  <!-- ACTIVATION VIEW -->
+  <div id="activationView">
+    <div class="card">
+      <h2>Activate with IM Creative License Key</h2>
+      <p>No Google account needed — enter your <strong>IMC-XXXX-XXXX-XXXX</strong> License Key or Offline Code (<strong>IMCOFF-...</strong>) to activate &amp; connect to your Online Mobile Dashboard.</p>
+      <div class="dev-id-chip">
+        <span>Device ID: <strong id="actDeviceId">Loading...</strong></span>
+        <button type="button" onclick="copyDevId()" style="background:#2563eb;color:#fff;border:none;border-radius:7px;padding:4px 8px;font-size:11px;font-weight:700;">Copy</button>
+      </div>
+      <div id="actErr" class="err-box"></div>
+      <input id="licInput" class="input" placeholder="IMC-XXXX-XXXX-XXXX or IMCOFF-..." autocomplete="off" />
+
+      <button type="button" class="link-btn" onclick="openLegalModal()">
+        &#128196; Read License Agreement (EULA), Privacy Policy (No Data Selling) &amp; Strict No-Refund Terms
+      </button>
+
+      <label class="check-row">
+        <input type="checkbox" id="eulaCheck" onchange="toggleActBtn()" />
+        <span><strong>Yes, I Agree:</strong> I accept IM Creative's License Agreement (EULA), Zero Data Selling Privacy Policy &amp; Strict No-Refund Terms.</span>
+      </label>
+
+      <button type="button" id="actBtn" class="btn green" disabled onclick="doActivate()">Activate &amp; Start Background Studio</button>
+      <button type="button" class="btn slate" onclick="grantAllRuntime()">&#128275; Grant All Required Permissions Now</button>
+      <button type="button" class="btn slate" onclick="openWa()">Need a License Key? WhatsApp +91-9315844017</button>
+    </div>
+  </div>
+
+  <!-- LICENSED STUDIO VIEW -->
+  <div id="studioView" style="display:none;">
+    <div class="tabs">
+      <button type="button" class="tab active" onclick="switchTab('tRemote', this)">Remote</button>
+      <button type="button" class="tab" onclick="switchTab('tDiag', this)">Diagnose</button>
+      <button type="button" class="tab" onclick="switchTab('tTests', this)">HW Tests</button>
+      <button type="button" class="tab" onclick="switchTab('tSensors', this)">Sensors</button>
+      <button type="button" class="tab" onclick="switchTab('tSupport', this)">Support</button>
+    </div>
+
+    <!-- TAB 1: REMOTE CONNECTION & PERMISSIONS HUB -->
+    <div id="tRemote" class="pane active">
+      <div class="card">
+        <h2>&#128225; Persistent Background Engine</h2>
+        <p>Background connection stays <strong>ONLINE</strong> even if you close this app or lock your phone screen. It stops <strong>ONLY</strong> on <em>Settings &rarr; Force Stop</em> or <em>Phone Restart</em> (no startup auto-launch).</p>
+        <div class="dev-id-chip">
+          <span>ID: <strong id="liveDeviceId">--</strong></span>
+          <span class="pill" id="bgStatePill">Checking...</span>
+        </div>
+        <button type="button" class="btn green" onclick="openWebDashboard()">&#127760; Open Online Mobile Dashboard</button>
+        <div style="font-size:11px;color:var(--muted);text-align:center;">Website: <strong>ultra-pc-diagnostic-studio.web.app/mobile</strong> (Login with License Key)</div>
+      </div>
+
+      <div class="card">
+        <h2>&#128275; One-Tap Permissions Setup (AirDroid Suite)</h2>
+        <p>Grant these permissions once so Files, Photos, Camera, SMS, Calls, Find Phone &amp; Screen Mirror work smoothly even in background:</p>
+
+        <div class="perm-row">
+          <div><strong>1. Core Permissions</strong><small>Camera, Mic, GPS, Contacts, Calls, SMS, Media</small></div>
+          <button type="button" id="pCoreBtn" class="perm-btn" onclick="grantAllRuntime()">Grant All</button>
+        </div>
+        <div class="perm-row">
+          <div><strong>2. Unrestricted Battery</strong><small>Keep connection alive when screen is OFF</small></div>
+          <button type="button" id="pBatBtn" class="perm-btn" onclick="askBattery()">Allow</button>
+        </div>
+        <div class="perm-row">
+          <div><strong>3. All Files Access</strong><small>Browse &amp; transfer all folders from Web</small></div>
+          <button type="button" id="pFilesBtn" class="perm-btn" onclick="askAllFiles()">Allow</button>
+        </div>
+        <div class="perm-row">
+          <div><strong>4. Live Screen Mirror</strong><small>View phone screen live on Web Dashboard</small></div>
+          <button type="button" id="pMirrorBtn" class="perm-btn" onclick="askMirror()">Enable</button>
+        </div>
+        <div class="perm-row">
+          <div><strong>5. Remote Navigation</strong><small>Optional: Back / Home / Recents / Lock</small></div>
+          <button type="button" id="pAccBtn" class="perm-btn" onclick="askAccessibility()">Setup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: FULL CHECKUP -->
+    <div id="tDiag" class="pane">
+      <div class="card">
+        <h2>1-Tap Complete Mobile Health Checkup</h2>
+        <p>Checks Battery Health &amp; Temp, RAM, Storage, Wi-Fi/Network Ping, Cameras &amp; Sensors — syncs to your dedicated Mobile Dashboard.</p>
+        <button type="button" id="runDiagBtn" class="btn green" onclick="runFullDiag()">&#9889; Run Full Mobile Checkup</button>
+        <div id="diagMsg" class="ok-box"></div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="stat-box"><small>Battery</small><strong id="stBat">--</strong></div>
+          <div class="stat-box"><small>Battery Temp</small><strong id="stTemp">--</strong></div>
+          <div class="stat-box"><small>RAM Usage</small><strong id="stRam">--</strong></div>
+          <div class="stat-box"><small>Free Storage</small><strong id="stDisk">--</strong></div>
+          <div class="stat-box"><small>Network &amp; Ping</small><strong id="stNet">--</strong></div>
+          <div class="stat-box"><small>Cameras</small><strong id="stCam">--</strong></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Report &amp; Storage Tools</h2>
+        <div class="grid-2">
+          <button type="button" class="btn" onclick="shareReport()">&#128196; Share HTML Report</button>
+          <button type="button" class="btn amber" onclick="openStorage()">&#128465; Storage Manager</button>
+        </div>
+        <div style="font-size:11.2px;color:var(--muted);margin-top:4px;" id="licMetaLine">License Active</div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HARDWARE TESTS -->
+    <div id="tTests" class="pane">
+      <div class="card">
+        <h2>Interactive Mobile Hardware Tests</h2>
+        <div id="hwResult" class="ok-box"></div>
+        <button type="button" class="btn" onclick="openTouchTest()">&#128241; Screen Multi-Touch &amp; Dead Pixel Test</button>
+        <div class="grid-2">
+          <button type="button" class="btn green" onclick="testAudio('speaker')">&#128266; Speaker Test</button>
+          <button type="button" class="btn green" onclick="testAudio('earpiece')">&#128222; Earpiece Test</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn amber" onclick="testMic()">&#127908; Microphone Test</button>
+          <button type="button" class="btn slate" onclick="testVib()">&#128243; Vibration Test</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn slate" onclick="toggleFlash(true)">&#128294; Flash ON</button>
+          <button type="button" class="btn slate" onclick="toggleFlash(false)">&#128294; Flash OFF</button>
+        </div>
+        <button type="button" class="btn slate" onclick="testCams()">&#128247; Check Front, Back Camera &amp; Flash</button>
+      </div>
+    </div>
+
+    <!-- TAB 4: SENSORS -->
+    <div id="tSensors" class="pane">
+      <div class="card">
+        <h2>Live Phone Sensors Monitor</h2>
+        <div class="grid-2">
+          <div class="stat-box"><small>Accelerometer</small><strong id="snAccel">--</strong></div>
+          <div class="stat-box"><small>Gyroscope</small><strong id="snGyro">--</strong></div>
+          <div class="stat-box"><small>Light Sensor</small><strong id="snLight">--</strong></div>
+          <div class="stat-box"><small>Proximity</small><strong id="snProx">--</strong></div>
+        </div>
+        <button type="button" class="btn slate" style="margin-top:10px;" onclick="refreshSensors()">&#128260; Refresh Sensors Now</button>
+      </div>
+    </div>
+
+    <!-- TAB 5: SUPPORT -->
+    <div id="tSupport" class="pane">
+      <div class="card">
+        <h2>IM Creative Support Desk</h2>
+        <div id="tktMsg" class="ok-box"></div>
+        <div id="tktErr" class="err-box"></div>
+        <input id="tktName" class="input" placeholder="Your Name" />
+        <input id="tktPhone" class="input" placeholder="WhatsApp / Mobile Number" />
+        <textarea id="tktProb" class="input" rows="3" placeholder="Describe your phone problem..."></textarea>
+        <button type="button" class="btn green" onclick="sendTicket()">Submit Support Ticket</button>
+        <button type="button" class="btn slate" onclick="openWa()">Chat on WhatsApp (+91-9315844017)</button>
+        <button type="button" class="btn slate" onclick="openLegalUrl()">View Full Legal &amp; Privacy Policy Online</button>
+        <button type="button" class="btn slate" style="color:#fca5a5;" onclick="doLogout()">Switch / Remove License</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">&copy; 2026 IM Creative. All rights reserved. | www.imcreative.co.in | +91-9315844017 | v__APP_VERSION__</div>
+  </main>
+
+  <div id="legalModal" class="modal-bg">
+    <div class="modal-box">
+      <div class="modal-head">IM Creative — License Agreement (EULA), Privacy Policy &amp; Terms</div>
+      <div class="modal-body">
+        <p><strong>1. Licensed Ownership:</strong> IMC Mobile Diagnose &amp; Remote Studio is proprietary software of <strong>IM Creative</strong> (New Delhi, India), licensed strictly by your active IM Creative License Key.</p>
+        <p><strong>2. Zero Data Selling Guarantee:</strong> IM Creative strictly does <strong>NOT</strong> sell, rent, or trade your personal data, files, photos, contacts, or messages to any third party. Remote access works strictly for your authorized License Key and support requests.</p>
+        <p><strong>3. Strict No-Refund Policy:</strong> All software licenses and activation keys issued by IM Creative are strictly non-refundable once issued or activated.</p>
+        <p><strong>4. Background Behavior:</strong> Once opened, the service stays online across app close and screen off so you can diagnose or locate your phone from your online dashboard. It stops on Force Stop or device restart and does not auto-start on boot.</p>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn green" style="margin:0;" onclick="acceptLegalFromModal()">Yes, I Agree &amp; Continue</button>
+        <button type="button" class="btn slate" style="margin:0;width:auto;" onclick="closeLegalModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="touchOverlay">
+    <div class="touch-bar">
+      <span id="touchStatus">Tap boxes to test touch • Color: RED</span>
+      <div>
+        <button type="button" onclick="nextScreenColor()">Next Color</button>
+        <button type="button" style="background:#ef4444;" onclick="closeTouchTest()">Done</button>
+      </div>
+    </div>
+    <div id="touchGrid"></div>
+  </div>
+
+  <script>
+    const hasNative = (typeof window.ImcAndroid !== 'undefined');
+    let deviceIdGlobal = 'MOB-PREVIEW';
+    let sensorTimer = null;
+    const screenColors = ['#ef4444', '#22c55e', '#3b82f6', '#ffffff', '#000000'];
+    const screenNames = ['RED', 'GREEN', 'BLUE', 'WHITE', 'BLACK'];
+    let colorIdx = 0;
+
+    function callNative(fn, ...args) {
+      if (!hasNative || typeof window.ImcAndroid[fn] !== 'function') return { ok: false, error: 'Native Android bridge unavailable.' };
+      try { const r = window.ImcAndroid[fn](...args); return typeof r === 'string' ? JSON.parse(r) : r; }
+      catch (e) { return { ok: false, error: String(e) }; }
+    }
+
+    function setPermBtn(id, ok, yesLbl, noLbl) {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.textContent = ok ? yesLbl : noLbl;
+      b.className = 'perm-btn' + (ok ? ' ok' : '');
+    }
+
+    function refreshPermHub() {
+      const p = hasNative ? callNative('getPermissionsReport') : {};
+      const coreOk = !!(p.camera && p.microphone && p.location && p.contacts && p.calls && p.sms && p.media && p.notifications);
+      setPermBtn('pCoreBtn', coreOk, 'Granted ✓', 'Grant All');
+      setPermBtn('pBatBtn', !!p.batteryUnrestricted, 'Unrestricted ✓', 'Allow');
+      setPermBtn('pFilesBtn', !!p.allFiles, 'Granted ✓', 'Allow');
+      setPermBtn('pMirrorBtn', !!p.mirrorReady, 'Mirror Ready ✓', 'Enable');
+      setPermBtn('pAccBtn', !!p.accessibilityEnabled, 'Active ✓', 'Setup');
+      const bg = document.getElementById('bgStatePill');
+      if (bg) {
+        bg.textContent = p.backgroundRunning ? '● ONLINE (BG)' : 'Starting...';
+        bg.className = 'pill' + (p.backgroundRunning ? '' : ' warn');
+      }
+    }
+
+    function grantAllRuntime() { if (hasNative) window.ImcAndroid.requestAllRuntimePermissions(); }
+    function askBattery() { if (hasNative) window.ImcAndroid.requestBatteryExemption(); }
+    function askAllFiles() { if (hasNative) window.ImcAndroid.requestAllFilesAccess(); }
+    function askMirror() { if (hasNative) window.ImcAndroid.requestScreenMirrorPermission(); }
+    function askAccessibility() { if (hasNative) window.ImcAndroid.openAccessibilitySettings(); }
+    function openWebDashboard() {
+      const u = 'https://ultra-pc-diagnostic-studio.web.app/mobile';
+      if (hasNative) window.ImcAndroid.openExternalUrl(u); else window.open(u, '_blank');
+    }
+
+    function initApp() {
+      const st = hasNative ? callNative('getLicenseStatus') : { licensed: false, deviceId: 'MOB-DEMO1234', deviceName: 'Android Preview' };
+      deviceIdGlobal = st.deviceId || 'MOB-UNKNOWN';
+      document.getElementById('actDeviceId').textContent = deviceIdGlobal;
+      document.getElementById('liveDeviceId').textContent = deviceIdGlobal;
+      document.getElementById('subDeviceName').textContent = st.deviceName || 'Android Device';
+
+      if (st.licensed) {
+        document.getElementById('activationView').style.display = 'none';
+        document.getElementById('studioView').style.display = 'block';
+        document.getElementById('topBadge').textContent = 'ONLINE';
+        document.getElementById('licMetaLine').textContent =
+          'Client: ' + (st.clientName || 'Licensed') + ' • Valid: ' + (st.expiresAt || 'LIFETIME') + ' • ID: ' + deviceIdGlobal;
+        if (hasNative) window.ImcAndroid.startBackgroundAgent();
+        refreshPermHub();
+        refreshSensors();
+        if (!sensorTimer) sensorTimer = setInterval(() => { refreshSensors(); refreshPermHub(); }, 2500);
+      } else {
+        document.getElementById('activationView').style.display = 'block';
+        document.getElementById('studioView').style.display = 'none';
+        document.getElementById('topBadge').textContent = 'Locked';
+        if (st.reason && st.reason !== 'No active license found.') showErr('actErr', st.reason);
+      }
+    }
+
+    function toggleActBtn() { document.getElementById('actBtn').disabled = !document.getElementById('eulaCheck').checked; }
+    function openLegalModal() { document.getElementById('legalModal').classList.add('open'); }
+    function closeLegalModal() { document.getElementById('legalModal').classList.remove('open'); }
+    function acceptLegalFromModal() { document.getElementById('eulaCheck').checked = true; toggleActBtn(); closeLegalModal(); }
+    function showErr(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
+    function showOk(id, msg) { const el = document.getElementById(id); el.textContent = msg; el.style.display = 'block'; }
+    function copyDevId() { if (navigator.clipboard) navigator.clipboard.writeText(deviceIdGlobal).catch(() => {}); alert('Device ID copied: ' + deviceIdGlobal); }
+
+    function doActivate() {
+      const key = (document.getElementById('licInput').value || '').trim();
+      const agreed = document.getElementById('eulaCheck').checked;
+      document.getElementById('actErr').style.display = 'none';
+      if (!key) { showErr('actErr', 'Please enter your License Key or Offline Code.'); return; }
+      const btn = document.getElementById('actBtn');
+      btn.disabled = true; btn.textContent = 'Activating...';
+      setTimeout(() => {
+        const res = callNative('activateLicense', key, agreed);
+        btn.textContent = 'Activate & Start Background Studio';
+        toggleActBtn();
+        if (res.ok) initApp(); else showErr('actErr', res.error || 'Activation failed.');
+      }, 60);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+      if (id === 'tSensors') refreshSensors();
+      if (id === 'tRemote') refreshPermHub();
+    }
+
+    function runFullDiag() {
+      const btn = document.getElementById('runDiagBtn');
+      btn.disabled = true; btn.textContent = 'Scanning Phone Health...';
+      setTimeout(() => {
+        const d = callNative('runFullDiagnostic');
+        btn.disabled = false; btn.textContent = '⚡ Run Full Mobile Checkup';
+        if (!d.ok) { alert(d.error || 'Diagnostic failed'); return; }
+        const b = d.battery || {}, m = d.memory || {}, n = d.network || {}, c = d.cameras || {};
+        document.getElementById('stBat').textContent = (b.levelPct ?? '--') + '% (' + (b.health || 'OK') + ')';
+        document.getElementById('stTemp').textContent = (b.tempC ?? '--') + ' °C';
+        document.getElementById('stRam').textContent = (m.ramUsedPct ?? '--') + '% of ' + (m.totalRamGb ?? '--') + ' GB';
+        document.getElementById('stDisk').textContent = (m.freeStorageGb ?? '--') + ' / ' + (m.totalStorageGb ?? '--') + ' GB';
+        document.getElementById('stNet').textContent = (n.type || 'Offline') + (n.pingMs >= 0 ? (' • ' + n.pingMs + 'ms') : '');
+        document.getElementById('stCam').textContent = 'Back ' + (c.backCount || 0) + ' • Front ' + (c.frontCount || 0);
+        const tb = document.getElementById('topBadge');
+        tb.textContent = d.status || 'HEALTHY';
+        tb.className = 'pill ' + (d.status === 'CRITICAL' ? 'crit' : (d.status === 'WARNING' ? 'warn' : ''));
+        showOk('diagMsg', 'Checkup Complete (' + d.status + ') • Synced to Dedicated Mobile Dashboard!');
+      }, 80);
+    }
+
+    function shareReport() { const r = callNative('shareHtmlReport'); if (!r.ok) alert(r.error || 'Run checkup first.'); }
+    function openStorage() { if (hasNative) window.ImcAndroid.openStorageSettings(); }
+    function testAudio(mode) { const r = callNative('playAudioTest', mode); showOk('hwResult', r.ok ? (r.mode + ' chime played cleanly!') : ('Audio error: ' + r.error)); }
+    function testVib() { const r = callNative('testVibration'); showOk('hwResult', r.ok ? 'Vibration triggered!' : ('Error: ' + r.error)); }
+    function toggleFlash(on) { const r = callNative('toggleTorch', on); showOk('hwResult', r.ok ? r.message : ('Error: ' + r.error)); }
+    function testMic() {
+      showOk('hwResult', 'Listening to Microphone (0.5s)... speak or clap');
+      setTimeout(() => {
+        const r = callNative('sampleMicrophoneLevel');
+        showOk('hwResult', r.ok ? ('Mic: ' + (r.detected ? 'PASS (Voice Detected)' : 'Quiet') + ' • ' + r.db + ' dB') : (r.error || 'Permission needed.'));
+      }, 60);
+    }
+    function testCams() {
+      const r = callNative('checkCameras');
+      showOk('hwResult', r.ok ? ('Back: ' + r.backCount + ' • Front: ' + r.frontCount + ' • Flash: ' + (r.hasFlash ? 'Yes' : 'No')) : ('Error: ' + r.error));
+    }
+    function refreshSensors() {
+      const s = callNative('getSensorsSnapshot');
+      if (!s || s.error) return;
+      document.getElementById('snAccel').textContent = s.hasAccel ? s.accel : 'N/A';
+      document.getElementById('snGyro').textContent = s.hasGyro ? s.gyro : 'N/A';
+      document.getElementById('snLight').textContent = s.hasLight ? (s.lightLux + ' lux') : 'N/A';
+      document.getElementById('snProx').textContent = s.hasProx ? (s.proximityCm + ' cm') : 'N/A';
+    }
+    function openTouchTest() {
+      const ov = document.getElementById('touchOverlay'), grid = document.getElementById('touchGrid');
+      grid.innerHTML = ''; colorIdx = 0; ov.style.background = screenColors[0]; let hits = 0;
+      for (let i = 0; i < 24; i++) {
+        const c = document.createElement('div'); c.className = 't-cell';
+        const mark = () => { if (!c.classList.contains('hit')) { c.classList.add('hit'); hits++; document.getElementById('touchStatus').textContent = 'Touched ' + hits + '/24 • ' + screenNames[colorIdx]; } };
+        c.addEventListener('touchstart', mark, { passive: true }); c.addEventListener('mousedown', mark); grid.appendChild(c);
+      }
+      document.getElementById('touchStatus').textContent = 'Tap all 24 boxes • Color: RED'; ov.classList.add('open');
+    }
+    function nextScreenColor() { colorIdx = (colorIdx + 1) % screenColors.length; document.getElementById('touchOverlay').style.background = screenColors[colorIdx]; document.getElementById('touchStatus').textContent = 'Dead Pixel • ' + screenNames[colorIdx]; }
+    function closeTouchTest() { document.getElementById('touchOverlay').classList.remove('open'); showOk('hwResult', 'Screen & Multi-Touch check completed.'); }
+    function sendTicket() {
+      document.getElementById('tktMsg').style.display = 'none'; document.getElementById('tktErr').style.display = 'none';
+      const r = callNative('submitSupportTicket', document.getElementById('tktName').value, document.getElementById('tktPhone').value, document.getElementById('tktProb').value);
+      if (r.ok) { showOk('tktMsg', 'Ticket Submitted! ID: ' + r.ticketId); document.getElementById('tktProb').value = ''; }
+      else showErr('tktErr', r.error || 'Ticket failed.');
+    }
+    function openWa() { const u = 'https://wa.me/919315844017?text=Hello%20IM%20Creative%2C%20I%20need%20help%20with%20IMC%20Mobile%20Studio.'; if (hasNative) window.ImcAndroid.openExternalUrl(u); else window.open(u, '_blank'); }
+    function openLegalUrl() { const u = 'https://ultra-pc-diagnostic-studio.web.app/legal.html'; if (hasNative) window.ImcAndroid.openExternalUrl(u); else window.open(u, '_blank'); }
+    function doLogout() { if (!confirm('Remove license from this phone?')) return; callNative('logoutLicense'); initApp(); }
+    initApp();
+  </script>
+</body>
+</html>

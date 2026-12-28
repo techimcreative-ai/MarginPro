@@ -1,0 +1,58 @@
+========================================================================
+IM CREATIVE — GOOGLE PLAY STORE LAUNCH GUIDE (EASY STEP-BY-STEP)
+========================================================================
+
+Your GitHub Actions workflow automatically generates BOTH Android files:
+1. IMC_Mobile_Diagnose_v8.6.1.apk  --> For direct website download & instant install on Android phones
+2. IMC_Mobile_Diagnose_v8.6.1.aab  --> Official Android App Bundle for Google Play Store upload
+
+------------------------------------------------------------------------
+STEP 1: CREATE GOOGLE PLAY DEVELOPER ACCOUNT (ONE-TIME)
+------------------------------------------------------------------------
+1. Open https://play.google.com/console/signup
+2. Sign in with your official IM Creative Gmail account.
+3. Pay the one-time $25 USD Google Play registration fee and complete identity verification.
+
+------------------------------------------------------------------------
+STEP 2: SAVE YOUR PERMANENT SIGNING KEYSTORE (RECOMMENDED BEFORE PLAY STORE)
+------------------------------------------------------------------------
+Before publishing to Google Play Store, save these 4 optional Secrets in your
+Private GitHub Repository -> Settings -> Secrets and variables -> Actions:
+  - ANDROID_KEYSTORE_BASE64  (Base64 text of your .jks upload keystore)
+  - ANDROID_KEYSTORE_PASS    (Keystore password)
+  - ANDROID_KEY_ALIAS        (Key alias, e.g. imcreative)
+  - ANDROID_KEY_PASS         (Key password)
+
+(Note: Even without these secrets, GitHub Actions automatically builds and signs
+your direct-install APK and AAB cleanly so website downloads work right away!)
+
+------------------------------------------------------------------------
+STEP 3: FILL GOOGLE PLAY CONSOLE DETAILS (COPY-PASTE READY)
+------------------------------------------------------------------------
+- App Name:             IMC Mobile Diagnose
+- Package ID:           in.co.imcreative.mobile
+- Category:             Tools
+- Privacy Policy URL:   https://ultra-pc-diagnostic-studio.web.app/legal.html
+- Support Email:        info@imcreative.co.in
+- Support Website:      https://ultra-pc-diagnostic-studio.web.app/
+- Target API Level:     Android 15 (API 35) — 100% Play Store Compliant
+- App Access:           Provide 1 demo License Key (e.g. IMC-XXXX-XXXX-XXXX)
+                        in Google Play "App Access" instructions for Google reviewers.
+
+DATA SAFETY FORM ANSWERS:
+- Does your app collect or share required user data? -> Yes (Diagnostic hardware health & support tickets)
+- Is data encrypted in transit? -> Yes (HTTPS / TLS only, usesCleartextTraffic=false)
+- Do you sell user data to third parties? -> No (Strict Zero Data Selling Policy)
+- Data types collected: App/Device diagnostics & user-submitted support tickets only.
+
+------------------------------------------------------------------------
+STEP 4: UPLOAD .AAB FILE & LINK PLAY STORE URL ON YOUR WEBSITE
+------------------------------------------------------------------------
+1. Download IMC_Mobile_Diagnose_v8.6.1.aab from your GitHub Public Releases page.
+2. Upload it in Google Play Console -> Production / Closed Testing -> Create new release.
+3. Once approved on Google Play, copy your Play Store app link:
+   https://play.google.com/store/apps/details?id=in.co.imcreative.mobile
+4. Add it as a GitHub Secret named PLAY_STORE_URL (optional) — your website's
+   Android tab will automatically link the Google Play Store strip to your live listing!
+
+Official Support: IM Creative | +91-9315844017 | www.imcreative.co.in

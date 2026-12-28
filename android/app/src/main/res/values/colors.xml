@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="imc_bg">#0D1121</color>
+    <color name="imc_primary">#2563EB</color>
+    <color name="imc_accent">#10B981</color>
+</resources>
